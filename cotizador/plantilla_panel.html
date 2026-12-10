@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisión de cotización</title>
+<meta name="claude:search" content="Panel de revisión de una solicitud de cotización minera. El dueño ve cada ítem con el producto propuesto, proveedor, link, semáforo de confianza, costo, precio de venta con margen y ganancia, y aprueba con un visto bueno. Genera la cotización para el cliente y la lista de compras a proveedores. Parecido a una hoja de visación o aprobación de compras.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an owner's sign-off sheet, read in a minute
+   IDEA the purchase approval form a supervisor stamps before buying
+   PICTURE the totals strip (sell, cost, profit) over a ledger of items with traffic lights and check boxes
+   COLOUR white ground, rock-dark ink, copper #b4532a leads, oxide teal for OK, signal red for blocks
+   TYPE Barlow Condensed + Barlow
+   LAYOUT totals band on top, item ledger full width, outputs below; on phone items become cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#16191c,#eceae6);--mut:light-dark(#5d646b,#a3a8ad);--line:light-dark(#dcdfe2,#2c3135);--cu:light-dark(#b4532a,#e07a4a);--pan:light-dark(#f6f7f8,#1a1d20);--ok:light-dark(#157a55,#4fc99a);--am:light-dark(#b07800,#e3b341);--no:light-dark(#c0262d,#ff6b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.fig b{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;letter-spacing:-.01em}
+h1{font-size:clamp(30px,4.5vw,44px);margin:0}
+h2{font-size:24px;margin:0 0 10px}
+a{color:var(--cu)}
+.top{background:var(--cu);color:#fff;padding:20px max(5vw,16px)}
+.top .m{opacity:.92;margin-top:4px}
+.box{max-width:1240px;margin:0 auto;padding:20px max(5vw,16px)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px}
+.fig{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.fig span{display:block;color:var(--mut);font-size:14px}
+.fig b{display:block;font-size:clamp(26px,3.4vw,36px);white-space:nowrap}
+.fig b .sem{display:inline-flex;font-size:inherit;margin-right:14px}.fig b .sem i{width:16px;height:16px}.fig b .verde{color:var(--ok)}.fig b .amarillo{color:var(--am)}.fig b .rojo{color:var(--no)}
+.fig.main{border-color:var(--cu);border-width:2px}.fig.main b{color:var(--cu)}
+.res{background:var(--pan);border-radius:8px;padding:12px 14px;margin-top:12px;white-space:pre-line}
+.it{display:grid;grid-template-columns:52px minmax(0,1.4fr) minmax(0,1fr) minmax(0,.9fr);gap:8px 16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.it.off{opacity:.62}
+.ck{width:44px;height:44px;accent-color:var(--ok);margin:0;cursor:pointer}
+.ck:disabled{cursor:not-allowed}
+.req{color:var(--mut);font-size:14px}
+.prod b{font-weight:600}
+.sem{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;white-space:nowrap}
+.sem i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.verde i{background:var(--ok)}.amarillo i{background:var(--am)}.rojo i{background:var(--no)}
+.verde{color:var(--ok)}.amarillo{color:var(--am)}.rojo{color:var(--no)}
+ul.fl{margin:6px 0 0;padding-left:18px;font-size:14px}
+ul.fl .b{color:var(--no);font-weight:600}
+.nums{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:15px;font-variant-numeric:tabular-nums}
+.nums span:nth-child(even){text-align:right;white-space:nowrap}
+.nums .v{font-weight:700}
+select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px;min-height:44px;width:100%;margin-top:6px}
+.sin{border-left:4px solid var(--no);padding:8px 12px;margin:8px 0;background:var(--pan)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.btn{min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--cu);background:var(--cu);color:#fff;font:600 16px Barlow,sans-serif;cursor:pointer}
+.btn.alt{background:transparent;color:var(--cu)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid color-mix(in srgb,var(--cu) 55%,transparent);outline-offset:2px}
+pre{background:var(--pan);border-radius:8px;padding:14px;overflow-x:auto;font-size:14px;white-space:pre-wrap}
+#msg{color:var(--ok);min-height:1.4em}
+.note{color:var(--mut);font-size:14px}
+@media(max-width:820px){.it{grid-template-columns:52px minmax(0,1fr)}.it>:not(.ck){grid-column:2}}
+@media print{.top{background:none;color:#000}.acts,#msg,select{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><h1 id="tit">Revisión de cotización</h1><div class="m" id="sub"></div></header>
+<main>
+  <section class="box">
+    <div class="figs" id="figs"></div>
+    <div class="res" id="res"></div>
+  </section>
+  <section class="box">
+    <h2>Ítems: marca los que apruebas</h2>
+    <p class="note">Verde = proveedor y datos verificados. Amarillo = revisar alertas. Rojo = bloqueado, no se puede aprobar sin cambiar de opción.</p>
+    <div id="items"></div>
+    <div id="sin"></div>
+  </section>
+  <section class="box">
+    <div class="acts">
+      <button class="btn" id="b-cli" type="button">Cotización para el cliente</button>
+      <button class="btn alt" id="b-oc" type="button">Lista de compras a proveedores</button>
+      <button class="btn alt" id="b-copy" type="button">Copiar</button>
+      <button class="btn alt" id="b-print" type="button">Imprimir / PDF</button>
+    </div>
+    <div id="msg" role="status"></div>
+    <pre id="out">Elige qué generar.</pre>
+  </section>
+</main>
+<script>
+{
+const P = /*__PROPUESTA__*/{};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clp = n => '$' + Math.round(n).toLocaleString('es-CL');
+const safeUrl = u => /^https:\/\//i.test(u || '') ? u : '#';
+const S = P.solicitud || {};
+const KEY = 'revision-' + P.id;
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) s.forEach((v, i) => { if (P.items[i]) Object.assign(P.items[i], v); }); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P.items.map(i => ({elegida:i.elegida, aprobado:i.aprobado})))); } catch (e) {} };
+const op = it => it.opciones[it.elegida];
+const bloqueado = it => op(it).eval.semaforo === 'rojo';
+
+$('tit').textContent = `Revisión ${S.cliente || 'cliente'}${S.referencia ? ' · ' + S.referencia : ''}`;
+$('sub').textContent = [P.id, P.fecha, S.lugar_entrega && 'Entrega: ' + S.lugar_entrega, S.plazo_dias && 'Plazo: ' + S.plazo_dias + ' días', `Margen ${P.margen_pct}%`].filter(Boolean).join(' · ');
+$('res').textContent = P.resumen_agente || 'Sin resumen del agente.';
+
+function tot() {
+  const ap = P.items.filter(i => i.aprobado && !bloqueado(i)).map(i => op(i).precio);
+  const neto = ap.reduce((a, p) => a + p.venta_neto, 0), iva = Math.round(neto * P.iva_pct / 100);
+  return {n: ap.length, neto, iva, total: neto + iva, des: ap.reduce((a, p) => a + p.desembolso, 0), gan: ap.reduce((a, p) => a + p.ganancia_neta, 0)};
+}
+function renderFigs() {
+  const t = tot(), cnt = c => P.items.filter(i => op(i).eval.semaforo === c).length;
+  $('figs').innerHTML = `
+    <div class="fig main"><span>Venta al cliente (con IVA)</span><b>${clp(t.total)}</b></div>
+    <div class="fig"><span>Ganancia neta</span><b>${clp(t.gan)}</b></div>
+    <div class="fig"><span>Pago a proveedores</span><b>${clp(t.des)}</b></div>
+    <div class="fig"><span>Aprobados</span><b>${t.n} de ${P.items.length + P.sin_oferta.length}</b></div>
+    <div class="fig"><span>Semáforo</span><b><span class="sem verde"><i></i>${cnt('verde')}</span> <span class="sem amarillo"><i></i>${cnt('amarillo')}</span> <span class="sem rojo"><i></i>${cnt('rojo')}</span></b></div>`;
+}
+function renderItems() {
+  $('items').innerHTML = P.items.map((it, k) => {
+    const o = op(it), e = o.eval, p = o.precio, bl = bloqueado(it);
+    const flags = [...e.bloqueos.map(b => `<li class="b">${esc(b)}</li>`), ...e.alertas.map(a => `<li>${esc(a)}</li>`)].join('');
+    const alt = it.opciones.length > 1 ? `<select data-k="${k}" aria-label="Opción ítem ${it.n}">${it.opciones.map((x, j) => `<option value="${j}" ${j === it.elegida ? 'selected' : ''}>${esc(x.proveedor_nombre)} · ${clp(x.precio.venta_neto)} · ${x.eval.semaforo} ${x.eval.puntaje}</option>`).join('')}</select>` : '';
+    const v = o.vendedor_ml ? `<div class="req">Vendedor: ${esc(o.vendedor_ml.nombre || '?')} · ${esc(o.vendedor_ml.tipo || '?')} · ${esc(o.vendedor_ml.pct_positivas ?? '?')}% positivas · ${esc(o.vendedor_ml.ventas ?? '?')} ventas</div>` : '';
+    return `<div class="it ${it.aprobado && !bl ? '' : 'off'}">
+      <input type="checkbox" class="ck" data-k="${k}" ${it.aprobado && !bl ? 'checked' : ''} ${bl ? 'disabled' : ''} aria-label="Aprobar ítem ${it.n}">
+      <div class="prod">
+        <div class="req">${it.n}. Pedido: ${esc(it.descripcion)} · ${esc(it.cantidad)} ${esc(it.unidad)}</div>
+        <b>${esc(o.producto)}</b>${o.marca_modelo ? ` · ${esc(o.marca_modelo)}` : ''}
+        <div><a href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener">${esc(o.proveedor_nombre)}: ver producto</a> · ${esc(o.entrega === 'retiro_tienda_copiapo' ? 'Retiro en tienda' : o.entrega === 'despacho_copiapo' ? 'Despacho' : 'Entrega sin confirmar')}${o.dias_entrega != null ? ' en ' + esc(o.dias_entrega) + (o.dias_entrega == 1 ? ' día' : ' días') : ''}</div>
+        ${v}${it.comentario ? `<div class="req">${esc(it.comentario)}</div>` : ''}${alt}
+      </div>
+      <div><span class="sem ${e.semaforo}"><i></i>${e.semaforo[0].toUpperCase() + e.semaforo.slice(1)} · ${e.puntaje}/100</span>${flags ? `<ul class="fl">${flags}</ul>` : ''}</div>
+      <div class="nums">
+        <span>Precio proveedor</span><span>${clp(o.precio_unitario)} c/u</span>
+        <span>Envío</span><span>${clp(o.costo_envio || 0)}</span>
+        <span>Costo neto</span><span>${clp(p.costo_neto)}</span>
+        <span>Venta c/u neto</span><span>${clp(p.venta_unitario_neto)}</span>
+        <span class="v">Venta neta</span><span class="v">${clp(p.venta_neto)}</span>
+        <span>Ganancia</span><span>${clp(p.ganancia_neta)}</span>
+      </div>
+    </div>`;
+  }).join('');
+  $('sin').innerHTML = P.sin_oferta.length ? '<h2 style="margin-top:18px">Sin oferta confiable</h2>' + P.sin_oferta.map(s => `<div class="sin"><b>${esc(s.descripcion)}</b>${s.cantidad ? ' · ' + esc(s.cantidad) : ''}<div class="req">${esc(s.motivo)}</div></div>`).join('') : '';
+}
+const render = () => { renderFigs(); renderItems(); };
+
+$('items').addEventListener('change', e => {
+  const k = e.target.dataset.k; if (k == null) return; const it = P.items[k];
+  if (e.target.matches('.ck')) it.aprobado = e.target.checked;
+  if (e.target.matches('select')) { it.elegida = Number(e.target.value); it.aprobado = op(it).eval.semaforo === 'verde'; }
+  save(); render();
+});
+
+function txtCliente() {
+  const ap = P.items.filter(i => i.aprobado && !bloqueado(i)), t = tot();
+  if (!ap.length) return 'No hay ítems aprobados.';
+  return [`COTIZACIÓN ${P.id.replace('PROP', 'COT')}`, P.empresa, `Fecha: ${P.fecha.split(' ')[0]} · Válida hasta: ${P.valida_hasta}`,
+    `Cliente: ${S.cliente || '-'}${S.referencia ? ' · Ref. ' + S.referencia : ''}`, S.lugar_entrega ? `Lugar de entrega: ${S.lugar_entrega}` : '', '',
+    ...ap.map((i, n) => { const o = op(i); return `${n + 1}. ${o.producto}${o.marca_modelo ? ' (' + o.marca_modelo + ')' : ''}\n   ${i.cantidad} ${i.unidad} x ${clp(o.precio.venta_unitario_neto)} = ${clp(o.precio.venta_neto)}`; }), '',
+    `Neto: ${clp(t.neto)}`, `IVA ${P.iva_pct}%: ${clp(t.iva)}`, `TOTAL: ${clp(t.total)}`,
+    `Plazo de entrega estimado: ${Math.max(...ap.map(i => op(i).dias_entrega || 0)) || 'a confirmar'} días`,
+    P.sin_oferta.length ? `\nNo cotizados: ${P.sin_oferta.map(s => s.descripcion).join('; ')}` : ''].filter(l => l !== '').join('\n');
+}
+function txtCompras() {
+  const ap = P.items.filter(i => i.aprobado && !bloqueado(i));
+  if (!ap.length) return 'No hay ítems aprobados.';
+  const g = {}; ap.forEach(i => { const o = op(i); (g[o.proveedor_nombre] ||= []).push({i, o}); });
+  return [`COMPRAS ${P.id} · ${S.cliente || ''}`, ...Object.entries(g).map(([prov, xs]) =>
+    `\n${prov} (${clp(xs.reduce((a, x) => a + x.o.precio.desembolso, 0))})\n` + xs.map(({i, o}) =>
+      `- ${i.cantidad} x ${o.producto} @ ${clp(o.precio_unitario)} + envío ${clp(o.costo_envio || 0)}\n  ${o.url}${o.vendedor_ml ? '\n  Vendedor: ' + (o.vendedor_ml.nombre || '?') : ''}`).join('\n')),
+    `\nTotal a pagar: ${clp(tot().des)} · Revisar precio y stock al momento de comprar.`].join('\n');
+}
+$('b-cli').addEventListener('click', () => { $('out').textContent = txtCliente(); $('msg').textContent = ''; });
+$('b-oc').addEventListener('click', () => { $('out').textContent = txtCompras(); $('msg').textContent = ''; });
+$('b-copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('out').textContent); $('msg').textContent = 'Copiado.'; }
+  catch (e) { $('msg').textContent = 'No se pudo copiar; selecciona el texto manualmente.'; }
+});
+$('b-print').addEventListener('click', () => { try { window.print(); } catch (e) { $('msg').textContent = 'Imprimir no está disponible aquí.'; } });
+render();
+}
+</script>
+</body>
+</html>

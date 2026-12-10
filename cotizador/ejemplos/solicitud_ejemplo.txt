@@ -1,0 +1,12 @@
+SOLICITUD DE COTIZACIÓN N° RFQ-2026-0412 (EJEMPLO)
+Cliente: Minera Ejemplo SpA — Faena Atacama
+Contacto: Abastecimiento
+Lugar de entrega: Bodega Copiapó
+Plazo de entrega: 7 días
+
+Ítem | Descripción | Cantidad | Unidad
+1 | Casco de seguridad clase B con barbiquejo, color blanco | 20 | unidad
+2 | Guante de cabritilla para soldador | 50 | par
+3 | Extintor PQS 10 kg certificado | 6 | unidad
+4 | Esmeril angular 7" 2200W | 3 | unidad
+5 | Cinta de demarcación "PELIGRO" 500 m | 10 | rollo

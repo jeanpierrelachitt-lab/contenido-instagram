@@ -1,98 +1,130 @@
-"""Herramientas propias del agente: definiciones y ejecución local."""
+"""Herramientas propias del agente (se ejecutan en tu equipo)."""
 
 import json
 
 import motor
 
-_ITEMS = {
-    "type": "array",
-    "description": "Productos a cotizar",
-    "items": {
-        "type": "object",
-        "properties": {
-            "sku": {"type": "string", "description": "SKU exacto del catálogo, p. ej. EPP-001"},
-            "cantidad": {"type": "number", "description": "Cantidad en la unidad del producto"},
+_OPCION = {
+    "type": "object",
+    "description": "Una oferta encontrada en un proveedor autorizado. Reporta solo lo que viste en la página.",
+    "properties": {
+        "proveedor": {"type": "string", "enum": ["construmart", "sodimac", "easy", "mercadolibre"]},
+        "producto": {"type": "string", "description": "Nombre exacto del producto en la página"},
+        "marca_modelo": {"type": "string"},
+        "url": {"type": "string", "description": "Link directo a la página del producto"},
+        "precio_unitario": {"type": "number", "description": "Precio unitario en CLP tal como aparece (con IVA)"},
+        "costo_envio": {"type": "number", "description": "Costo total de envío a Copiapó para esta línea, CLP con IVA; 0 si es retiro o gratis"},
+        "entrega": {"type": "string", "enum": ["despacho_copiapo", "retiro_tienda_copiapo", "no_disponible", "desconocida"]},
+        "dias_entrega": {"type": "number", "description": "Días hasta tener el producto en Copiapó; omitir si no se sabe"},
+        "stock_confirmado": {"type": "boolean", "description": "true solo si la página muestra stock para la cantidad pedida"},
+        "coincidencia": {"type": "string", "enum": ["exacta", "equivalente", "dudosa"],
+                         "description": "exacta: misma especificación/marca/norma; equivalente: cumple la función con otra marca o medida cercana"},
+        "precio_verificado": {"type": "boolean", "description": "true si el precio se leyó en la página del producto (web_fetch), no solo en el buscador"},
+        "emite_factura": {"type": "boolean"},
+        "vendedor_ml": {
+            "type": "object",
+            "description": "Solo Mercado Libre: datos del vendedor",
+            "properties": {
+                "nombre": {"type": "string"},
+                "tipo": {"type": "string", "enum": ["tienda_oficial", "platinum", "gold", "otro"]},
+                "pct_positivas": {"type": "number"},
+                "ventas": {"type": "number"},
+                "compra_protegida": {"type": "boolean"},
+            },
         },
-        "required": ["sku", "cantidad"],
+        "notas": {"type": "string"},
     },
+    "required": ["proveedor", "producto", "url", "precio_unitario", "entrega", "stock_confirmado",
+                 "coincidencia", "precio_verificado"],
 }
-_REGION = {"type": "string", "description": "Región de Chile de despacho, p. ej. Antofagasta"}
-_REMOTA = {"type": "boolean", "description": "true si la entrega es en faena remota (recargo de despacho)"}
 
 HERRAMIENTAS = [
     {
         "type": "custom",
-        "name": "buscar_productos",
-        "description": "Busca en el catálogo por palabras clave y/o categoría. Devuelve SKU, nombre, "
-                       "unidad, precio neto en CLP, plazo y descuentos por volumen. Con consulta vacía "
-                       "devuelve todo el catálogo y las regiones de despacho.",
+        "name": "evaluar_ofertas",
+        "description": "Calcula para cada oferta el puntaje de confianza (0-100), semáforo, bloqueos, alertas, "
+                       "costo neto, precio de venta con margen y ganancia. Úsala para comparar opciones de un ítem.",
         "input_schema": {
             "type": "object",
             "properties": {
-                "consulta": {"type": "string", "description": "Palabras clave, p. ej. 'casco' o 'correa 36'"},
-                "categoria": {"type": "string", "description": "Opcional: EPP, Perforación, Molienda, "
-                              "Transporte de material, Hidráulica y lubricación"},
+                "cantidad": {"type": "number"},
+                "plazo_dias": {"type": "number", "description": "Plazo de entrega pedido por el cliente, si lo indica"},
+                "opciones": {"type": "array", "items": _OPCION},
             },
+            "required": ["cantidad", "opciones"],
         },
     },
     {
         "type": "custom",
-        "name": "calcular_cotizacion",
-        "description": "Calcula la cotización: descuentos por volumen, despacho, IVA y total en CLP.",
-        "input_schema": {
-            "type": "object",
-            "properties": {"items": _ITEMS, "region": _REGION, "faena_remota": _REMOTA},
-            "required": ["items", "region"],
-        },
-    },
-    {
-        "type": "custom",
-        "name": "guardar_cotizacion",
-        "description": "Genera y guarda la cotización formal con número. Úsala solo cuando el cliente "
-                       "la confirme y haya entregado sus datos.",
+        "name": "registrar_propuesta",
+        "description": "Genera la propuesta final y el panel de revisión del dueño. Llamar una vez, al final, "
+                       "con todos los ítems de la solicitud.",
         "input_schema": {
             "type": "object",
             "properties": {
-                "cliente": {
+                "solicitud": {
                     "type": "object",
                     "properties": {
-                        "empresa": {"type": "string"},
-                        "rut": {"type": "string"},
+                        "cliente": {"type": "string"},
+                        "referencia": {"type": "string", "description": "N° de solicitud/RFQ del cliente"},
                         "contacto": {"type": "string"},
-                        "email": {"type": "string"},
+                        "lugar_entrega": {"type": "string"},
+                        "plazo_dias": {"type": "number"},
+                        "notas": {"type": "string"},
                     },
-                    "required": ["empresa", "contacto"],
+                    "required": ["cliente"],
                 },
-                "items": _ITEMS,
-                "region": _REGION,
-                "faena_remota": _REMOTA,
-                "observaciones": {"type": "string"},
+                "items": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "descripcion": {"type": "string", "description": "Lo que pidió el cliente, tal cual"},
+                            "cantidad": {"type": "number"},
+                            "unidad": {"type": "string"},
+                            "opciones": {"type": "array", "items": _OPCION, "description": "1 a 3 ofertas"},
+                            "elegida": {"type": "integer", "description": "Índice (desde 0) de la opción recomendada"},
+                            "comentario": {"type": "string", "description": "Por qué se recomienda esa opción, en una línea"},
+                        },
+                        "required": ["descripcion", "cantidad", "opciones"],
+                    },
+                },
+                "sin_oferta": {
+                    "type": "array",
+                    "description": "Ítems sin oferta confiable",
+                    "items": {
+                        "type": "object",
+                        "properties": {"descripcion": {"type": "string"}, "cantidad": {"type": "number"},
+                                       "motivo": {"type": "string"}},
+                        "required": ["descripcion", "motivo"],
+                    },
+                },
+                "resumen": {"type": "string", "description": "2 a 4 líneas para el dueño: qué se cubre, riesgos principales"},
             },
-            "required": ["cliente", "items", "region"],
+            "required": ["solicitud", "items"],
         },
     },
 ]
 
 
-def ejecutar(nombre: str, entrada: dict) -> tuple[str, bool]:
-    """Devuelve (texto_resultado, es_error)."""
-    cat = motor.cargar_catalogo()
+def ejecutar(nombre: str, entrada: dict) -> tuple[str, bool, dict | None]:
+    """Devuelve (texto_para_el_agente, es_error, archivos_generados)."""
+    cfg = motor.cargar_config()
     try:
-        if nombre == "buscar_productos":
-            res = motor.buscar_productos(cat, entrada.get("consulta", ""), entrada.get("categoria", ""))
-            salida = {"productos": res}
-            if not entrada.get("consulta") and not entrada.get("categoria"):
-                salida["regiones_despacho"] = list(cat["despacho"]["regiones"])
-            return json.dumps(salida, ensure_ascii=False), False
-        if nombre == "calcular_cotizacion":
-            res = motor.calcular_cotizacion(cat, entrada["items"], entrada["region"],
-                                            bool(entrada.get("faena_remota", False)))
-            return json.dumps(res, ensure_ascii=False), False
-        if nombre == "guardar_cotizacion":
-            res = motor.guardar_cotizacion(cat, entrada["cliente"], entrada["items"], entrada["region"],
-                                           bool(entrada.get("faena_remota", False)),
-                                           entrada.get("observaciones", ""))
-            return json.dumps(res, ensure_ascii=False), False
-        return f"Herramienta desconocida: {nombre}", True
+        if nombre == "evaluar_ofertas":
+            res = []
+            for op in entrada["opciones"]:
+                res.append({"proveedor": op.get("proveedor"), "producto": op.get("producto"),
+                            **motor.evaluar_oferta(cfg, op, entrada.get("plazo_dias")),
+                            **motor.calcular_precio(cfg, op, entrada["cantidad"])})
+            return json.dumps(res, ensure_ascii=False), False, None
+        if nombre == "registrar_propuesta":
+            prop = motor.armar_propuesta(cfg, entrada["solicitud"], entrada["items"],
+                                         entrada.get("sin_oferta"), entrada.get("resumen", ""))
+            archivos = motor.guardar_propuesta(prop)
+            resumen = {"id": prop["id"], "totales_sugeridos": prop["totales_sugeridos"],
+                       "semaforos": [it["opciones"][it["elegida"]]["eval"]["semaforo"] for it in prop["items"]]}
+            return json.dumps(resumen, ensure_ascii=False), False, archivos
+        return f"Herramienta desconocida: {nombre}", True, None
     except (ValueError, KeyError, TypeError) as e:
-        return f"Error: {e}", True
+        return f"Error: {e}", True, None

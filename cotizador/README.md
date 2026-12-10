@@ -1,46 +1,72 @@
-# Cotizador agente — productos para la minería (CLP)
+# Agente cotizador: abastecimiento minero desde proveedores confiables
 
-Dos formas de cotizar con el mismo catálogo (`catalogo.json`):
+**Flujo:** una minera envía una solicitud de cotización → el agente busca cada producto en
+proveedores autorizados (Construmart, Sodimac, Easy, Mercado Libre), verifica precio, stock,
+despacho/retiro en Copiapó y reputación del vendedor → calcula el precio de venta con el margen
+(60%) → abre un **panel de revisión** donde el dueño aprueba cada ítem con un visto bueno →
+el panel genera la **cotización para el cliente** y la **lista de compras** a proveedores.
 
-1. **Agente IA** (`agente.py`): conversa con el cliente, busca productos, pregunta lo que falta
-   (cantidades, región, faena remota), calcula y guarda la cotización formal.
-2. **Página web** (`web/index.html`): calculadora instantánea, sin IA ni costos de API.
+## Qué es objetivo y qué hace la IA
 
-Los montos **siempre** los calcula `motor.py` (o el mismo cálculo en la web), nunca el modelo:
-descuentos por volumen, despacho por región (+25% faena remota, gratis sobre $5.000.000 neto),
-IVA 19% y redondeo a peso.
+- **La IA** lee la solicitud, busca y lee las páginas de los proveedores y reporta lo que vio
+  (precio, link, stock, entrega, vendedor). Si un dato no aparece, lo deja sin confirmar.
+- **El código** (`motor.py`) calcula siempre igual el puntaje de confianza, el semáforo, el
+  costo, el margen, el IVA y los totales. La IA no puede cambiar esos números.
 
-## Catálogo
+### Semáforo de confianza (0-100)
 
-`catalogo.json` trae **precios de ejemplo**. Edita productos, precios, descuentos, regiones,
-validez y nombre de empresa. Después de cambiarlo:
+| Criterio | Puntos |
+|---|---|
+| Proveedor: retail (Construmart/Sodimac/Easy) | 40 |
+| Mercado Libre: Tienda Oficial / Platinum / Gold | 35 / 30 / 22 |
+| Producto idéntico a lo pedido / equivalente | 25 / 12 |
+| Stock confirmado | 10 |
+| Despacho o retiro en Copiapó | 10 |
+| Plazo de entrega dentro de lo pedido | 5 |
+| Precio leído en la página del producto | 10 |
+
+- **Verde**: 80 o más y **sin alertas** → se puede aprobar sin leer más (viene marcado).
+- **Amarillo**: hay alertas que leer (stock sin confirmar, producto equivalente, plazo largo…).
+- **Rojo / bloqueado**: no se puede aprobar. Ocurre con un link que no es del sitio oficial,
+  un vendedor de Mercado Libre sin reputación o sin Compra Protegida, un producto que no
+  coincide, o sin entrega en Copiapó.
+
+### Precio de venta
+
+```
+costo neto  = (precio proveedor × cantidad + envío) / 1,19   (precios retail incluyen IVA)
+venta neta  = costo neto × 1,60                              (redondeado hacia arriba por unidad)
+total       = venta neta + IVA 19%
+```
+
+Si el vendedor no emite factura, el IVA no se recupera y se cuenta como costo.
+Todo esto se ajusta en `config.json`: margen, si el margen incluye el envío, umbrales,
+reglas de Mercado Libre, proveedores y dominios, ciudad y validez de la oferta.
+
+## Uso
 
 ```bash
-python actualizar_web.py   # copia el catálogo dentro de la página web
+cd cotizador
+pip install -r requirements.txt
+ant auth login                   # o define ANTHROPIC_API_KEY
+python configurar_agente.py      # una vez, y cada vez que cambies config.json
+python agente.py solicitud.pdf   # también .xlsx, .docx, .csv, .txt o --texto "..."
 ```
 
-El agente lee `catalogo.json` en cada consulta, no hay que reconfigurarlo.
+El panel se abre en el navegador (`propuestas/PROP-....html`, con su `.json`). Después de la
+primera respuesta puedes pedirle más cosas al agente, por ejemplo "busca otra opción para el ítem 2".
 
-## Agente IA
+Para ver el panel sin usar la API (datos inventados): `python demo.py`.
 
-Usa **Claude Managed Agents** (beta): Anthropic ejecuta el bucle del agente; las herramientas
-(`buscar_productos`, `calcular_cotizacion`, `guardar_cotizacion`) se ejecutan en tu equipo.
-Se cobra el tiempo de sesión además de los tokens, y el historial de sesiones queda guardado
-hasta que lo borres.
+**Importante:** los precios y el stock cambian. Vuelve a revisarlos al momento de comprar; la
+lista de compras trae los links.
 
-```bash
-pip install anthropic
-ant auth login            # o define ANTHROPIC_API_KEY
-python configurar_agente.py   # una sola vez (o al cambiar instrucciones/herramientas)
-python agente.py
-```
+## Notas técnicas
 
-Ejemplo:
-
-```
-Tú: Necesito 60 cascos, 25 lámparas y polines de carga para una faena en Antofagasta
-```
-
-Las cotizaciones confirmadas se guardan en `cotizaciones/COT-AAAAMMDD-HHMMSS.md` y `.json`.
-
-Las instrucciones del agente están en `SISTEMA` dentro de `configurar_agente.py`.
+- El agente usa **Claude Managed Agents** (beta): Anthropic ejecuta el agente y sus búsquedas
+  web; los cálculos corren en tu equipo. Se cobra el tiempo de sesión además de los tokens, y el
+  historial de sesiones se guarda en Anthropic hasta que lo borres.
+- La búsqueda y la lectura web están limitadas a los dominios de `config.json`: el agente no
+  puede consultar otros sitios.
+- Algunos sitios de tiendas cargan los precios con JavaScript o bloquean lectores automáticos.
+  En esos casos el ítem queda en amarillo con "precio no verificado": no se inventa nada.

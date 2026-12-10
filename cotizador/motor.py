@@ -1,164 +1,208 @@
-"""Motor de cotización determinista para productos mineros (CLP).
+"""Motor determinista: confianza del proveedor, precio de venta y propuesta para revisión.
 
-Todos los montos se calculan aquí, nunca en el modelo: el agente solo
-elige productos, cantidades y región, y este módulo hace las cuentas.
+El agente IA solo aporta datos que encontró (precio, link, stock, despacho...).
+Los puntajes, el margen, el IVA y los totales se calculan aquí, siempre igual,
+para que la revisión del dueño sea objetiva.
 """
 
 from __future__ import annotations
 
 import json
 import math
-import unicodedata
 from datetime import date, datetime, timedelta
 from pathlib import Path
+from urllib.parse import urlparse
 
 BASE = Path(__file__).resolve().parent
-CATALOGO_PATH = BASE / "catalogo.json"
-SALIDA = BASE / "cotizaciones"
+CONFIG_PATH = BASE / "config.json"
+PLANTILLA = BASE / "plantilla_panel.html"
+SALIDA = BASE / "propuestas"
+
+ENTREGAS_OK = {"despacho_copiapo": "Despacho a Copiapó", "retiro_tienda_copiapo": "Retiro en tienda Copiapó"}
 
 
-def cargar_catalogo(path: Path = CATALOGO_PATH) -> dict:
+def cargar_config(path: Path = CONFIG_PATH) -> dict:
     with open(path, encoding="utf-8") as f:
         return json.load(f)
 
 
 def _r(x: float) -> int:
-    """Redondeo comercial (0,5 hacia arriba), igual que Math.round en la web."""
+    """Redondeo comercial (0,5 hacia arriba)."""
     return int(math.floor(x + 0.5))
 
 
-def _norm(texto: str) -> str:
-    sin_tildes = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode()
-    return sin_tildes.lower()
+def _num(v, nombre: str) -> float:
+    if not isinstance(v, (int, float)) or isinstance(v, bool) or v < 0:
+        raise ValueError(f"{nombre} debe ser un número >= 0 (recibido: {v!r})")
+    return v
 
 
-def clp(monto: int | float) -> str:
-    """Formatea como peso chileno: $1.234.567"""
-    return "$" + f"{round(monto):,}".replace(",", ".")
+def _host_valido(url: str, dominios: list[str]) -> bool:
+    host = (urlparse(url).hostname or "").lower()
+    return any(host == d or host.endswith("." + d) for d in dominios)
 
 
-def buscar_productos(cat: dict, consulta: str = "", categoria: str = "") -> list[dict]:
-    palabras = _norm(consulta).split()
-    resultado = []
-    for p in cat["productos"]:
-        if categoria and _norm(categoria) not in _norm(p["categoria"]):
-            continue
-        texto = _norm(f'{p["sku"]} {p["nombre"]} {p["categoria"]}')
-        if all(w in texto for w in palabras):
-            resultado.append(p)
-    return resultado
+def evaluar_oferta(cfg: dict, op: dict, plazo_dias: float | None = None) -> dict:
+    """Puntaje 0-100, semáforo, bloqueos (impiden aprobar) y alertas (revisar)."""
+    bloqueos, alertas, pts = [], [], 0
+    provs = {p["id"]: p for p in cfg["proveedores"]}
+    prov = provs.get(str(op.get("proveedor", "")).lower())
+
+    if not prov:
+        bloqueos.append(f"Proveedor no autorizado: {op.get('proveedor')}")
+    elif not _host_valido(op.get("url", ""), prov["dominios"]):
+        bloqueos.append("El link no corresponde al sitio oficial del proveedor")
+    elif prov["tipo"] == "retail":
+        pts += 40
+    else:  # marketplace (Mercado Libre)
+        reglas = cfg["mercadolibre"]
+        v = op.get("vendedor_ml") or {}
+        tipo = v.get("tipo", "otro")
+        if tipo not in reglas["tipos_vendedor_aceptados"]:
+            bloqueos.append("Vendedor de Mercado Libre sin Tienda Oficial ni MercadoLíder Gold/Platinum")
+        else:
+            pts += reglas["tipos_vendedor_aceptados"][tipo]
+        pct = v.get("pct_positivas")
+        if pct is None or pct < reglas["min_pct_positivas"]:
+            alertas.append(f"Calificaciones positivas {pct if pct is not None else '?'}% (mínimo {reglas['min_pct_positivas']}%)")
+            pts -= 10
+        ventas = v.get("ventas")
+        if ventas is None or ventas < reglas["min_ventas"]:
+            alertas.append(f"Ventas del vendedor: {ventas if ventas is not None else '?'} (mínimo {reglas['min_ventas']})")
+            pts -= 5
+        if reglas["exigir_compra_protegida"] and not v.get("compra_protegida"):
+            bloqueos.append("Sin Compra Protegida de Mercado Libre")
+
+    coin = op.get("coincidencia")
+    if coin == "exacta":
+        pts += 25
+    elif coin == "equivalente":
+        pts += 12
+        alertas.append("Producto equivalente, no idéntico: confirmar con el cliente")
+    else:
+        bloqueos.append("El producto no coincide claramente con lo solicitado")
+
+    if op.get("stock_confirmado"):
+        pts += 10
+    else:
+        alertas.append("Stock no confirmado")
+
+    entrega = op.get("entrega")
+    dias = op.get("dias_entrega")
+    if entrega in ENTREGAS_OK:
+        pts += 10
+        if isinstance(dias, (int, float)) and not isinstance(dias, bool):
+            if plazo_dias and dias > plazo_dias:
+                alertas.append(f"Entrega en {dias} días supera el plazo pedido ({plazo_dias} días)")
+            else:
+                pts += 5
+        else:
+            alertas.append("Plazo de entrega no informado")
+    elif entrega == "no_disponible":
+        bloqueos.append("Sin despacho ni retiro en Copiapó")
+    else:
+        alertas.append("Entrega a Copiapó no confirmada")
+
+    if op.get("precio_verificado"):
+        pts += 10
+    else:
+        alertas.append("Precio no verificado en la página del producto")
+
+    if op.get("emite_factura") is False:
+        alertas.append("Sin factura: el IVA no se recupera (ya considerado en el costo)")
+
+    pts = max(0, min(100, pts))
+    if bloqueos or pts < cfg["umbral_amarillo"]:
+        sem = "rojo"
+    elif pts >= cfg["umbral_verde"] and not alertas:
+        sem = "verde"  # verde = se puede aprobar sin leer nada más
+    else:
+        sem = "amarillo"
+    return {"puntaje": pts, "semaforo": sem, "bloqueos": bloqueos, "alertas": alertas}
 
 
-def _region(cat: dict, region: str) -> tuple[str, int]:
-    regiones = cat["despacho"]["regiones"]
-    if _norm(region).strip() in {"rm", "santiago", "region metropolitana"}:
-        region = "Metropolitana"
-    for nombre, costo in regiones.items():
-        if _norm(region) and _norm(region) in _norm(nombre):
-            return nombre, costo
-    return "Otra", regiones["Otra"]
+def calcular_precio(cfg: dict, op: dict, cantidad: float) -> dict:
+    """Costo real, precio de venta neto con margen, y ganancia."""
+    _num(cantidad, "cantidad")
+    if cantidad == 0:
+        raise ValueError("cantidad debe ser mayor que 0")
+    unit = _num(op.get("precio_unitario"), "precio_unitario")
+    envio = _num(op.get("costo_envio", 0) or 0, "costo_envio")
+    iva = cfg["iva_pct"] / 100
+    m = cfg["margen_pct"] / 100
 
-
-def calcular_cotizacion(cat: dict, items: list[dict], region: str, faena_remota: bool = False) -> dict:
-    """items: [{"sku": str, "cantidad": number}]. Lanza ValueError si algo no cuadra."""
-    if not items:
-        raise ValueError("La cotización no tiene productos.")
-    por_sku = {p["sku"].upper(): p for p in cat["productos"]}
-    lineas, neto = [], 0
-    for it in items:
-        sku = str(it.get("sku", "")).upper()
-        cantidad = it.get("cantidad")
-        if sku not in por_sku:
-            raise ValueError(f"SKU desconocido: {sku}")
-        if not isinstance(cantidad, (int, float)) or cantidad <= 0:
-            raise ValueError(f"Cantidad inválida para {sku}: {cantidad}")
-        p = por_sku[sku]
-        pct = max((d["pct"] for d in p.get("descuentos", []) if cantidad >= d["min"]), default=0)
-        bruto = _r(p["precio_neto"] * cantidad)
-        descuento = _r(bruto * pct / 100)
-        total_linea = bruto - descuento
-        neto += total_linea
-        lineas.append({
-            "sku": p["sku"], "nombre": p["nombre"], "unidad": p["unidad"],
-            "cantidad": cantidad, "precio_unitario": p["precio_neto"],
-            "descuento_pct": pct, "descuento": descuento, "total": total_linea,
-            "plazo_dias": p["plazo_dias"],
-        })
-
-    d = cat["despacho"]
-    region_nombre, despacho = _region(cat, region)
-    if faena_remota:
-        despacho = _r(despacho * (1 + d["recargo_faena_remota_pct"] / 100))
-    despacho_gratis = neto >= d["gratis_sobre_neto"]
-    if despacho_gratis:
-        despacho = 0
-
-    subtotal = neto + despacho
-    iva = _r(subtotal * cat["iva_pct"] / 100)
+    desembolso = _r(unit * cantidad + envio)  # lo que se paga al proveedor
+    recupera_iva = cfg["precios_proveedor_incluyen_iva"] and op.get("emite_factura", True) is not False
+    div = (1 + iva) if recupera_iva else 1
+    costo_prod = _r(unit * cantidad / div) if cfg["precios_proveedor_incluyen_iva"] else _r(unit * cantidad)
+    costo_envio = _r(envio / div) if cfg["precios_proveedor_incluyen_iva"] else _r(envio)
+    costo_neto = costo_prod + costo_envio
+    base = costo_neto if cfg["margen_incluye_envio"] else costo_prod
+    venta_unit = math.ceil((base * (1 + m) + (0 if cfg["margen_incluye_envio"] else costo_envio)) / cantidad)
+    venta_neto = venta_unit * cantidad
     return {
-        "lineas": lineas,
-        "neto_productos": neto,
-        "region": region_nombre,
-        "faena_remota": faena_remota,
-        "despacho": despacho,
-        "despacho_gratis": despacho_gratis,
-        "subtotal_neto": subtotal,
-        "iva_pct": cat["iva_pct"],
-        "iva": iva,
-        "total": subtotal + iva,
-        "plazo_entrega_dias": max(l["plazo_dias"] for l in lineas),
-        "validez_dias": cat["validez_dias"],
+        "desembolso": desembolso,
+        "costo_neto": costo_neto,
+        "venta_unitario_neto": venta_unit,
+        "venta_neto": _r(venta_neto),
+        "ganancia_neta": _r(venta_neto - costo_neto),
     }
 
 
-def a_markdown(cat: dict, cot: dict, cliente: dict, numero: str, observaciones: str = "") -> str:
-    hoy = date.today()
-    vence = hoy + timedelta(days=cot["validez_dias"])
-    filas = "\n".join(
-        f'| {l["sku"]} | {l["nombre"]} | {l["cantidad"]} {l["unidad"]} | {clp(l["precio_unitario"])} '
-        f'| {l["descuento_pct"]}% | {clp(l["total"])} |'
-        for l in cot["lineas"]
-    )
-    despacho_txt = "Sin costo" if cot["despacho_gratis"] else clp(cot["despacho"])
-    remota = " (faena remota)" if cot["faena_remota"] else ""
-    return f"""# Cotización {numero}
-
-**{cat["empresa"]}**
-Fecha: {hoy:%d-%m-%Y} · Válida hasta: {vence:%d-%m-%Y}
-
-## Cliente
-- Empresa: {cliente.get("empresa", "-")}
-- RUT: {cliente.get("rut", "-")}
-- Contacto: {cliente.get("contacto", "-")}
-- Email / teléfono: {cliente.get("email", "-")}
-
-## Detalle
-| SKU | Producto | Cantidad | Precio unit. neto | Desc. | Total neto |
-|---|---|---|---|---|---|
-{filas}
-
-| | |
-|---|---|
-| Neto productos | {clp(cot["neto_productos"])} |
-| Despacho a {cot["region"]}{remota} | {despacho_txt} |
-| Subtotal neto | {clp(cot["subtotal_neto"])} |
-| IVA {cot["iva_pct"]}% | {clp(cot["iva"])} |
-| **Total** | **{clp(cot["total"])}** |
-
-Plazo de entrega estimado: {cot["plazo_entrega_dias"]} días hábiles.
-{f"Observaciones: {observaciones}" if observaciones else ""}
-"""
+def _mejor(opciones: list[dict]) -> int:
+    orden = {"verde": 0, "amarillo": 1, "rojo": 2}
+    return min(range(len(opciones)), key=lambda i: (
+        orden[opciones[i]["eval"]["semaforo"]], len(opciones[i]["eval"]["alertas"]),
+        opciones[i]["precio"]["venta_neto"]))
 
 
-def guardar_cotizacion(cat: dict, cliente: dict, items: list[dict], region: str,
-                       faena_remota: bool = False, observaciones: str = "") -> dict:
-    cot = calcular_cotizacion(cat, items, region, faena_remota)
-    numero = "COT-" + datetime.now().strftime("%Y%m%d-%H%M%S")
+def armar_propuesta(cfg: dict, solicitud: dict, items: list[dict], sin_oferta: list[dict] | None = None,
+                    resumen: str = "") -> dict:
+    plazo = solicitud.get("plazo_dias")
+    plazo = plazo if isinstance(plazo, (int, float)) and plazo > 0 else None
+    salida = []
+    for n, it in enumerate(items, 1):
+        cant = it.get("cantidad")
+        _num(cant, f"cantidad del ítem {n}")
+        ops = []
+        for op in it.get("opciones") or []:
+            ops.append({**op, "proveedor_nombre": next((p["nombre"] for p in cfg["proveedores"]
+                                                         if p["id"] == str(op.get("proveedor", "")).lower()), op.get("proveedor")),
+                        "eval": evaluar_oferta(cfg, op, plazo), "precio": calcular_precio(cfg, op, cant)})
+        if not ops:
+            raise ValueError(f"El ítem {n} no tiene opciones; muévelo a sin_oferta")
+        idx = it.get("elegida")
+        if not isinstance(idx, int) or not 0 <= idx < len(ops):
+            idx = _mejor(ops)
+        salida.append({"n": n, "descripcion": it.get("descripcion", ""), "cantidad": cant,
+                       "unidad": it.get("unidad", "unidad"), "comentario": it.get("comentario", ""),
+                       "opciones": ops, "elegida": idx,
+                       "aprobado": ops[idx]["eval"]["semaforo"] == "verde"})
+    ahora = datetime.now()
+    return {
+        "id": "PROP-" + ahora.strftime("%Y%m%d-%H%M%S"),
+        "fecha": ahora.strftime("%d-%m-%Y %H:%M"),
+        "valida_hasta": (date.today() + timedelta(days=cfg["validez_oferta_dias"])).strftime("%d-%m-%Y"),
+        "empresa": cfg["empresa"], "iva_pct": cfg["iva_pct"], "margen_pct": cfg["margen_pct"],
+        "solicitud": solicitud, "items": salida, "sin_oferta": sin_oferta or [], "resumen_agente": resumen,
+        "totales_sugeridos": totales(cfg, salida),
+    }
+
+
+def totales(cfg: dict, items: list[dict]) -> dict:
+    ap = [it["opciones"][it["elegida"]]["precio"] for it in items if it["aprobado"]]
+    neto = sum(p["venta_neto"] for p in ap)
+    iva = _r(neto * cfg["iva_pct"] / 100)
+    return {"items_aprobados": len(ap), "venta_neto": neto, "iva": iva, "venta_total": neto + iva,
+            "desembolso": sum(p["desembolso"] for p in ap), "ganancia_neta": sum(p["ganancia_neta"] for p in ap)}
+
+
+def guardar_propuesta(prop: dict) -> dict:
     SALIDA.mkdir(exist_ok=True)
-    md = SALIDA / f"{numero}.md"
-    md.write_text(a_markdown(cat, cot, cliente, numero, observaciones), encoding="utf-8")
-    (SALIDA / f"{numero}.json").write_text(
-        json.dumps({"numero": numero, "cliente": cliente, **cot}, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
-    return {"numero": numero, "archivo": str(md), "total": cot["total"], "total_clp": clp(cot["total"])}
+    js = SALIDA / f"{prop['id']}.json"
+    js.write_text(json.dumps(prop, ensure_ascii=False, indent=2), encoding="utf-8")
+    datos = json.dumps(prop, ensure_ascii=False).replace("</", "<\\/")
+    html = PLANTILLA.read_text(encoding="utf-8").replace("/*__PROPUESTA__*/{}", datos, 1)
+    panel = SALIDA / f"{prop['id']}.html"
+    panel.write_text(html, encoding="utf-8")
+    return {"json": str(js), "panel": str(panel)}

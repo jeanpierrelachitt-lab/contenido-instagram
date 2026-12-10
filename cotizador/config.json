@@ -1,0 +1,23 @@
+{
+  "empresa": "Tu empresa (edita config.json)",
+  "destino": {"ciudad": "Copiapó", "region": "Atacama"},
+  "margen_pct": 60,
+  "margen_incluye_envio": true,
+  "iva_pct": 19,
+  "precios_proveedor_incluyen_iva": true,
+  "validez_oferta_dias": 5,
+  "umbral_verde": 80,
+  "umbral_amarillo": 60,
+  "mercadolibre": {
+    "tipos_vendedor_aceptados": {"tienda_oficial": 35, "platinum": 30, "gold": 22},
+    "min_pct_positivas": 95,
+    "min_ventas": 100,
+    "exigir_compra_protegida": true
+  },
+  "proveedores": [
+    {"id": "construmart", "nombre": "Construmart", "tipo": "retail", "dominios": ["construmart.cl"], "notas": "Preferir sucursal Copiapó (retiro o despacho local)."},
+    {"id": "sodimac", "nombre": "Sodimac", "tipo": "retail", "dominios": ["sodimac.cl"], "notas": ""},
+    {"id": "easy", "nombre": "Easy", "tipo": "retail", "dominios": ["easy.cl"], "notas": ""},
+    {"id": "mercadolibre", "nombre": "Mercado Libre", "tipo": "marketplace", "dominios": ["mercadolibre.cl"], "notas": "Solo vendedores que cumplan las reglas de 'mercadolibre'."}
+  ]
+}
