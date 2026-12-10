@@ -11,7 +11,7 @@ el panel genera la **cotización para el cliente** y la **lista de compras** a p
 - **La IA** lee la solicitud, busca y lee las páginas de los proveedores y reporta lo que vio
   (precio, link, stock, entrega, vendedor). Si un dato no aparece, lo deja sin confirmar.
 - **El código** (`motor.py`) calcula siempre igual el puntaje de confianza, el semáforo, el
-  costo, el margen, el IVA y los totales. La IA no puede cambiar esos números.
+  costo, el margen (60% solo sobre el producto), el IVA y los totales. La IA no puede cambiar esos números.
 
 ### Semáforo de confianza (0-100)
 
@@ -34,9 +34,10 @@ el panel genera la **cotización para el cliente** y la **lista de compras** a p
 ### Precio de venta
 
 ```
-costo neto  = (precio proveedor × cantidad + envío) / 1,19   (precios retail incluyen IVA)
-venta neta  = costo neto × 1,60                              (redondeado hacia arriba por unidad)
-total       = venta neta + IVA 19%
+costo producto neto = precio proveedor × cantidad / 1,19   (precios retail incluyen IVA)
+envío neto          = envío / 1,19                          (se traspasa al cliente sin margen)
+venta neta          = costo producto neto × 1,60 + envío neto  (redondeado hacia arriba por unidad)
+total               = venta neta + IVA 19%
 ```
 
 Si el vendedor no emite factura, el IVA no se recupera y se cuenta como costo.

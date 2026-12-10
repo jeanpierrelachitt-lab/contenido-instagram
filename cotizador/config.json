@@ -2,7 +2,7 @@
   "empresa": "Tu empresa (edita config.json)",
   "destino": {"ciudad": "Copiapó", "region": "Atacama"},
   "margen_pct": 60,
-  "margen_incluye_envio": true,
+  "margen_incluye_envio": false,
   "iva_pct": 19,
   "precios_proveedor_incluyen_iva": true,
   "validez_oferta_dias": 5,
