@@ -19,8 +19,12 @@ ESTADO = BASE / ".agente.json"
 
 
 def instrucciones(cfg: dict) -> str:
-    provs = "\n".join(f"- {p['nombre']} ({', '.join(p['dominios'])}). {p['notas']}".rstrip()
-                      for p in cfg["proveedores"])
+    provs = "\n".join(
+        f"- {p['nombre']} ({', '.join(p['dominios'])}). "
+        + (f"Especialidad: {p['especialidad']} " if p.get("especialidad") else "")
+        + ("No publica precios: cotiza a pedido. " if not p.get("precios_publicos", True) else "")
+        + p["notas"]
+        for p in cfg["proveedores"])
     ml = cfg["mercadolibre"]
     destino = f"{cfg['destino']['ciudad']}, Región de {cfg['destino']['region']}"
     return f"""Eres el analista de abastecimiento de una empresa de {destino} que abastece a empresas \
@@ -35,6 +39,14 @@ Proveedores autorizados (no uses ningún otro sitio):
 Reglas para Mercado Libre: solo Tienda Oficial o MercadoLíder Platinum/Gold, con al menos \
 {ml['min_pct_positivas']}% de calificaciones positivas, {ml['min_ventas']} ventas o más y Compra \
 Protegida. Registra en vendedor_ml lo que veas en la página.
+
+Neumáticos: la oferta debe calzar exactamente en medida (p. ej. 295/80R22.5), índice de carga y \
+velocidad, tipo (camioneta, camión, maquinaria/OTR), uso (direccional, tracción) y marca si la piden. Otra medida o \
+índice no es equivalente: es "dudosa". Para neumáticos y repuestos de maquinaria incluye siempre \
+una opción de Salfa si la tiene, aunque no muestre precio, además de una opción con precio si existe.
+
+Proveedores que no publican precio: registra la oferta con link y datos del producto, sin \
+precio_unitario. El dueño pedirá el precio y lo ingresará en el panel. No estimes ese precio.
 
 Cómo trabajar:
 1. Lee la solicitud y lista cada ítem con cantidad, unidad y especificación (marca, medida, norma, \

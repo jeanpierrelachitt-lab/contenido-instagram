@@ -35,13 +35,18 @@ ITEMS = [
      "opciones": [op(proveedor="sodimac", producto="Esmeril angular 7\" 2200W", marca_modelo="Marca ejemplo", url="https://www.sodimac.cl/ejemplo-esmeril",
                      precio_unitario=69990, costo_envio=7990, dias_entrega=5)]},
 ]
+ITEMS.append({"descripcion": "Neumático 295/80R22.5 tracción para camión", "cantidad": 8, "unidad": "unidad",
+              "comentario": "Salfa es especialista en neumáticos; no publica precio, pedir cotización.",
+              "opciones": [op(proveedor="salfa", producto="Neumático 295/80R22.5 tracción", marca_modelo="Marca ejemplo",
+                              url="https://www.salfa.cl/ejemplo-neumatico", precio_unitario=None, precio_verificado=False,
+                              entrega="retiro_tienda_copiapo", dias_entrega=3)]})
 SIN = [{"descripcion": "Cinta de demarcación \"PELIGRO\" 500 m", "cantidad": 10,
         "motivo": "Solo se encontraron rollos de 100 m; consultar si el cliente acepta 50 rollos de 100 m."}]
 
 cfg = motor.cargar_config()
 prop = motor.armar_propuesta(cfg, {"cliente": "Minera Ejemplo SpA (EJEMPLO)", "referencia": "RFQ-2026-0412",
                                    "lugar_entrega": "Bodega Copiapó", "plazo_dias": 7},
-                             ITEMS, SIN, "EJEMPLO con datos inventados. 4 de 5 ítems con oferta. "
+                             ITEMS, SIN, "EJEMPLO con datos inventados. 5 de 6 ítems con oferta. Neumáticos: falta el precio de Salfa. "
                              "Guantes: stock sin confirmar. Extintor: se descartó un vendedor sin reputación. "
                              "Cinta: no hay rollo de 500 m.")
 rutas = motor.guardar_propuesta(prop)

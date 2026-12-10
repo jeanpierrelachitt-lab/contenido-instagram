@@ -42,6 +42,12 @@ def _host_valido(url: str, dominios: list[str]) -> bool:
     return any(host == d or host.endswith("." + d) for d in dominios)
 
 
+def precio_pendiente(cfg: dict, op: dict) -> bool:
+    """True si el proveedor cotiza a pedido (no publica precios) y aún no hay precio."""
+    prov = next((p for p in cfg["proveedores"] if p["id"] == str(op.get("proveedor", "")).lower()), None)
+    return bool(prov and not prov.get("precios_publicos", True) and not op.get("precio_unitario"))
+
+
 def evaluar_oferta(cfg: dict, op: dict, plazo_dias: float | None = None) -> dict:
     """Puntaje 0-100, semáforo, bloqueos (impiden aprobar) y alertas (revisar)."""
     bloqueos, alertas, pts = [], [], 0
@@ -52,7 +58,7 @@ def evaluar_oferta(cfg: dict, op: dict, plazo_dias: float | None = None) -> dict
         bloqueos.append(f"Proveedor no autorizado: {op.get('proveedor')}")
     elif not _host_valido(op.get("url", ""), prov["dominios"]):
         bloqueos.append("El link no corresponde al sitio oficial del proveedor")
-    elif prov["tipo"] == "retail":
+    elif prov["tipo"] in ("retail", "distribuidor"):
         pts += 40
     else:  # marketplace (Mercado Libre)
         reglas = cfg["mercadolibre"]
@@ -103,7 +109,9 @@ def evaluar_oferta(cfg: dict, op: dict, plazo_dias: float | None = None) -> dict
     else:
         alertas.append("Entrega a Copiapó no confirmada")
 
-    if op.get("precio_verificado"):
+    if precio_pendiente(cfg, op):
+        alertas.append(f"Precio pendiente: pedir cotización a {prov['nombre']} e ingresarlo en el panel")
+    elif op.get("precio_verificado"):
         pts += 10
     else:
         alertas.append("Precio no verificado en la página del producto")
@@ -126,6 +134,9 @@ def calcular_precio(cfg: dict, op: dict, cantidad: float) -> dict:
     _num(cantidad, "cantidad")
     if cantidad == 0:
         raise ValueError("cantidad debe ser mayor que 0")
+    if precio_pendiente(cfg, op):
+        return {"pendiente": True, "desembolso": 0, "costo_neto": 0, "venta_unitario_neto": 0,
+                "venta_neto": 0, "ganancia_neta": 0}
     unit = _num(op.get("precio_unitario"), "precio_unitario")
     envio = _num(op.get("costo_envio", 0) or 0, "costo_envio")
     iva = cfg["iva_pct"] / 100
@@ -153,7 +164,7 @@ def _mejor(opciones: list[dict]) -> int:
     orden = {"verde": 0, "amarillo": 1, "rojo": 2}
     return min(range(len(opciones)), key=lambda i: (
         orden[opciones[i]["eval"]["semaforo"]], len(opciones[i]["eval"]["alertas"]),
-        opciones[i]["precio"]["venta_neto"]))
+        bool(opciones[i]["precio"].get("pendiente")), opciones[i]["precio"]["venta_neto"]))
 
 
 def armar_propuesta(cfg: dict, solicitud: dict, items: list[dict], sin_oferta: list[dict] | None = None,
@@ -184,13 +195,17 @@ def armar_propuesta(cfg: dict, solicitud: dict, items: list[dict], sin_oferta: l
         "fecha": ahora.strftime("%d-%m-%Y %H:%M"),
         "valida_hasta": (date.today() + timedelta(days=cfg["validez_oferta_dias"])).strftime("%d-%m-%Y"),
         "empresa": cfg["empresa"], "iva_pct": cfg["iva_pct"], "margen_pct": cfg["margen_pct"],
+        # para recalcular en el panel cuando el dueño ingresa un precio cotizado
+        "calculo": {k: cfg[k] for k in ("iva_pct", "margen_pct", "margen_incluye_envio",
+                                        "precios_proveedor_incluyen_iva")},
         "solicitud": solicitud, "items": salida, "sin_oferta": sin_oferta or [], "resumen_agente": resumen,
         "totales_sugeridos": totales(cfg, salida),
     }
 
 
 def totales(cfg: dict, items: list[dict]) -> dict:
-    ap = [it["opciones"][it["elegida"]]["precio"] for it in items if it["aprobado"]]
+    ap = [it["opciones"][it["elegida"]]["precio"] for it in items
+          if it["aprobado"] and not it["opciones"][it["elegida"]]["precio"].get("pendiente")]
     neto = sum(p["venta_neto"] for p in ap)
     iva = _r(neto * cfg["iva_pct"] / 100)
     return {"items_aprobados": len(ap), "venta_neto": neto, "iva": iva, "venta_total": neto + iva,

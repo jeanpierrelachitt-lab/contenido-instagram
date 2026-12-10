@@ -1,7 +1,7 @@
 # Agente cotizador: abastecimiento minero desde proveedores confiables
 
 **Flujo:** una minera envía una solicitud de cotización → el agente busca cada producto en
-proveedores autorizados (Construmart, Sodimac, Easy, Mercado Libre), verifica precio, stock,
+proveedores autorizados (Construmart, Sodimac, Easy, Mercado Libre y Salfa), verifica precio, stock,
 despacho/retiro en Copiapó y reputación del vendedor → calcula el precio de venta con el margen
 (60%) → abre un **panel de revisión** donde el dueño aprueba cada ítem con un visto bueno →
 el panel genera la **cotización para el cliente** y la **lista de compras** a proveedores.
@@ -17,7 +17,7 @@ el panel genera la **cotización para el cliente** y la **lista de compras** a p
 
 | Criterio | Puntos |
 |---|---|
-| Proveedor: retail (Construmart/Sodimac/Easy) | 40 |
+| Proveedor: retail (Construmart/Sodimac/Easy) o distribuidor (Salfa) | 40 |
 | Mercado Libre: Tienda Oficial / Platinum / Gold | 35 / 30 / 22 |
 | Producto idéntico a lo pedido / equivalente | 25 / 12 |
 | Stock confirmado | 10 |
@@ -43,6 +43,23 @@ total               = venta neta + IVA 19%
 Si el vendedor no emite factura, el IVA no se recupera y se cuenta como costo.
 Todo esto se ajusta en `config.json`: margen, si el margen incluye el envío, umbrales,
 reglas de Mercado Libre, proveedores y dominios, ciudad y validez de la oferta.
+
+## Salfa (neumáticos y repuestos de maquinaria)
+
+Salfa se trata como distribuidor que **cotiza a pedido** (`"precios_publicos": false` en
+`config.json`). Para neumáticos y repuestos/insumos de maquinaria (filtros, lubricantes,
+baterías) el agente incluye una opción de Salfa con su link aunque no tenga precio, y, si existe,
+una alternativa con precio en otra tienda. En neumáticos exige que calcen medida, índice de
+carga/velocidad y tipo; otra medida queda en rojo.
+
+En el panel, una opción de Salfa sin precio aparece como **Precio pendiente** y no se puede
+aprobar. La "Lista de compras" trae un bloque **PEDIR COTIZACIÓN A SALFA** con los productos y
+links. Cuando Salfa te responda, escribe el precio unitario (con IVA) y el envío en el ítem: el
+panel calcula costo, 60% y ganancia al instante y habilita el visto bueno. El precio queda
+guardado en ese navegador y el ítem queda marcado "Precio cotizado a mano por el dueño".
+
+Si Salfa publica precios en su web, cambia `precios_publicos` a `true` y vuelve a correr
+`python configurar_agente.py`.
 
 ## Uso
 

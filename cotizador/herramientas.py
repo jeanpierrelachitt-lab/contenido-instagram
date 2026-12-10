@@ -4,21 +4,24 @@ import json
 
 import motor
 
+_PROVEEDORES = [p["id"] for p in motor.cargar_config()["proveedores"]]
+
 _OPCION = {
     "type": "object",
     "description": "Una oferta encontrada en un proveedor autorizado. Reporta solo lo que viste en la página.",
     "properties": {
-        "proveedor": {"type": "string", "enum": ["construmart", "sodimac", "easy", "mercadolibre"]},
+        "proveedor": {"type": "string", "enum": _PROVEEDORES},
         "producto": {"type": "string", "description": "Nombre exacto del producto en la página"},
         "marca_modelo": {"type": "string"},
         "url": {"type": "string", "description": "Link directo a la página del producto"},
-        "precio_unitario": {"type": "number", "description": "Precio unitario en CLP tal como aparece (con IVA)"},
+        "precio_unitario": {"type": "number", "description": "Precio unitario en CLP tal como aparece (con IVA). Omitir si el proveedor no publica precio (p. ej. Salfa): quedará como precio pendiente"},
         "costo_envio": {"type": "number", "description": "Costo total de envío a Copiapó para esta línea, CLP con IVA; 0 si es retiro o gratis"},
         "entrega": {"type": "string", "enum": ["despacho_copiapo", "retiro_tienda_copiapo", "no_disponible", "desconocida"]},
         "dias_entrega": {"type": "number", "description": "Días hasta tener el producto en Copiapó; omitir si no se sabe"},
         "stock_confirmado": {"type": "boolean", "description": "true solo si la página muestra stock para la cantidad pedida"},
         "coincidencia": {"type": "string", "enum": ["exacta", "equivalente", "dudosa"],
-                         "description": "exacta: misma especificación/marca/norma; equivalente: cumple la función con otra marca o medida cercana"},
+                         "description": "exacta: misma especificación/marca/norma; equivalente: cumple la función con otra marca. "
+                                        "Neumáticos: medida, índice de carga/velocidad y tipo distintos = dudosa"},
         "precio_verificado": {"type": "boolean", "description": "true si el precio se leyó en la página del producto (web_fetch), no solo en el buscador"},
         "emite_factura": {"type": "boolean"},
         "vendedor_ml": {
@@ -34,7 +37,7 @@ _OPCION = {
         },
         "notas": {"type": "string"},
     },
-    "required": ["proveedor", "producto", "url", "precio_unitario", "entrega", "stock_confirmado",
+    "required": ["proveedor", "producto", "url", "entrega", "stock_confirmado",
                  "coincidencia", "precio_verificado"],
 }
 

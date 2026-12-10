@@ -43,6 +43,9 @@ a{color:var(--cu)}
 .sem i{width:12px;height:12px;border-radius:50%;display:inline-block}
 .verde i{background:var(--ok)}.amarillo i{background:var(--am)}.rojo i{background:var(--no)}
 .verde{color:var(--ok)}.amarillo{color:var(--am)}.rojo{color:var(--no)}
+.man{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.man label{font-size:14px;color:var(--mut)}
+.man input{display:block;width:100%;margin-top:3px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--cu);border-radius:6px;padding:8px;min-height:44px}
 ul.fl{margin:6px 0 0;padding-left:18px;font-size:14px}
 ul.fl .b{color:var(--no);font-weight:600}
 .nums{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:15px;font-variant-numeric:tabular-nums}
@@ -70,7 +73,7 @@ pre{background:var(--pan);border-radius:8px;padding:14px;overflow-x:auto;font-si
   </section>
   <section class="box">
     <h2>Ítems: marca los que apruebas</h2>
-    <p class="note">Verde = proveedor y datos verificados. Amarillo = revisar alertas. Rojo = bloqueado, no se puede aprobar sin cambiar de opción.</p>
+    <p class="note">Verde = proveedor y datos verificados. Amarillo = revisar alertas. Rojo = bloqueado, no se puede aprobar sin cambiar de opción. Precio pendiente = ingresa el precio que te cotice el proveedor.</p>
     <div id="items"></div>
     <div id="sin"></div>
   </section>
@@ -94,17 +97,43 @@ const clp = n => '$' + Math.round(n).toLocaleString('es-CL');
 const safeUrl = u => /^https:\/\//i.test(u || '') ? u : '#';
 const S = P.solicitud || {};
 const KEY = 'revision-' + P.id;
-try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) s.forEach((v, i) => { if (P.items[i]) Object.assign(P.items[i], v); }); } catch (e) {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P.items.map(i => ({elegida:i.elegida, aprobado:i.aprobado})))); } catch (e) {} };
+const R = x => Math.floor(x + 0.5);
+// Mismo cálculo que motor.calcular_precio, para precios que el dueño cotiza a mano (p. ej. Salfa)
+function calcular(o, cant) {
+  const c = P.calculo, iva = c.iva_pct / 100, m = c.margen_pct / 100, unit = o.precio_unitario, env = o.costo_envio || 0;
+  const div = (c.precios_proveedor_incluyen_iva && o.emite_factura !== false) ? 1 + iva : 1;
+  const cp = c.precios_proveedor_incluyen_iva ? R(unit * cant / div) : R(unit * cant);
+  const ce = c.precios_proveedor_incluyen_iva ? R(env / div) : R(env);
+  const cn = cp + ce, base = c.margen_incluye_envio ? cn : cp;
+  const vu = Math.ceil((base * (1 + m) + (c.margen_incluye_envio ? 0 : ce)) / cant), vn = vu * cant;
+  return {desembolso: R(unit * cant + env), costo_neto: cn, venta_unitario_neto: vu, venta_neto: R(vn), ganancia_neta: R(vn - cn)};
+}
+function precioManual(it, o, unit, env) {
+  if (!(unit > 0)) return;
+  o.precio_unitario = unit; o.costo_envio = env > 0 ? env : 0; o.precio_manual = true;
+  o.precio = calcular(o, it.cantidad);
+  o.eval.alertas = o.eval.alertas.filter(a => !a.startsWith('Precio pendiente'));
+  if (!o.eval.alertas.includes('Precio cotizado a mano por el dueño')) o.eval.alertas.push('Precio cotizado a mano por el dueño');
+}
+try {
+  const s = JSON.parse(localStorage.getItem(KEY));
+  if (s) s.forEach((v, i) => { const it = P.items[i]; if (!it) return;
+    it.elegida = v.elegida ?? it.elegida; it.aprobado = v.aprobado ?? it.aprobado;
+    (v.manual || []).forEach((m, j) => { if (m && it.opciones[j]) precioManual(it, it.opciones[j], m.u, m.e); }); });
+} catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P.items.map(i => ({elegida:i.elegida, aprobado:i.aprobado,
+  manual: i.opciones.map(o => o.precio_manual ? {u:o.precio_unitario, e:o.costo_envio} : null)})))); } catch (e) {} };
 const op = it => it.opciones[it.elegida];
 const bloqueado = it => op(it).eval.semaforo === 'rojo';
+const pend = it => !!op(it).precio.pendiente && !op(it).precio_manual;
+const vale = it => it.aprobado && !bloqueado(it) && !pend(it);
 
 $('tit').textContent = `Revisión ${S.cliente || 'cliente'}${S.referencia ? ' · ' + S.referencia : ''}`;
 $('sub').textContent = [P.id, P.fecha, S.lugar_entrega && 'Entrega: ' + S.lugar_entrega, S.plazo_dias && 'Plazo: ' + S.plazo_dias + ' días', `Margen ${P.margen_pct}%`].filter(Boolean).join(' · ');
 $('res').textContent = P.resumen_agente || 'Sin resumen del agente.';
 
 function tot() {
-  const ap = P.items.filter(i => i.aprobado && !bloqueado(i)).map(i => op(i).precio);
+  const ap = P.items.filter(vale).map(i => op(i).precio);
   const neto = ap.reduce((a, p) => a + p.venta_neto, 0), iva = Math.round(neto * P.iva_pct / 100);
   return {n: ap.length, neto, iva, total: neto + iva, des: ap.reduce((a, p) => a + p.desembolso, 0), gan: ap.reduce((a, p) => a + p.ganancia_neta, 0)};
 }
@@ -119,27 +148,30 @@ function renderFigs() {
 }
 function renderItems() {
   $('items').innerHTML = P.items.map((it, k) => {
-    const o = op(it), e = o.eval, p = o.precio, bl = bloqueado(it);
+    const o = op(it), e = o.eval, p = o.precio, bl = bloqueado(it), pe = pend(it), ok = vale(it);
     const flags = [...e.bloqueos.map(b => `<li class="b">${esc(b)}</li>`), ...e.alertas.map(a => `<li>${esc(a)}</li>`)].join('');
-    const alt = it.opciones.length > 1 ? `<select data-k="${k}" aria-label="Opción ítem ${it.n}">${it.opciones.map((x, j) => `<option value="${j}" ${j === it.elegida ? 'selected' : ''}>${esc(x.proveedor_nombre)} · ${clp(x.precio.venta_neto)} · ${x.eval.semaforo} ${x.eval.puntaje}</option>`).join('')}</select>` : '';
+    const alt = it.opciones.length > 1 ? `<select data-k="${k}" aria-label="Opción ítem ${it.n}">${it.opciones.map((x, j) => `<option value="${j}" ${j === it.elegida ? 'selected' : ''}>${esc(x.proveedor_nombre)} · ${x.precio.pendiente && !x.precio_manual ? 'precio pendiente' : clp(x.precio.venta_neto)} · ${x.eval.semaforo} ${x.eval.puntaje}</option>`).join('')}</select>` : '';
     const v = o.vendedor_ml ? `<div class="req">Vendedor: ${esc(o.vendedor_ml.nombre || '?')} · ${esc(o.vendedor_ml.tipo || '?')} · ${esc(o.vendedor_ml.pct_positivas ?? '?')}% positivas · ${esc(o.vendedor_ml.ventas ?? '?')} ventas</div>` : '';
-    return `<div class="it ${it.aprobado && !bl ? '' : 'off'}">
-      <input type="checkbox" class="ck" data-k="${k}" ${it.aprobado && !bl ? 'checked' : ''} ${bl ? 'disabled' : ''} aria-label="Aprobar ítem ${it.n}">
+    const man = (p.pendiente || o.precio_manual) && !bl ? `<div class="man">
+        <label>Precio cotizado c/u (con IVA)<input inputmode="numeric" data-k="${k}" data-f="u" value="${o.precio_manual ? esc(o.precio_unitario) : ''}" placeholder="Ej: 289990"></label>
+        <label>Envío total<input inputmode="numeric" data-k="${k}" data-f="e" value="${o.precio_manual ? esc(o.costo_envio || '') : ''}" placeholder="0"></label></div>` : '';
+    return `<div class="it ${ok ? '' : 'off'}">
+      <input type="checkbox" class="ck" data-k="${k}" ${ok ? 'checked' : ''} ${bl || pe ? 'disabled' : ''} aria-label="Aprobar ítem ${it.n}">
       <div class="prod">
         <div class="req">${it.n}. Pedido: ${esc(it.descripcion)} · ${esc(it.cantidad)} ${esc(it.unidad)}</div>
         <b>${esc(o.producto)}</b>${o.marca_modelo ? ` · ${esc(o.marca_modelo)}` : ''}
         <div><a href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener">${esc(o.proveedor_nombre)}: ver producto</a> · ${esc(o.entrega === 'retiro_tienda_copiapo' ? 'Retiro en tienda' : o.entrega === 'despacho_copiapo' ? 'Despacho' : 'Entrega sin confirmar')}${o.dias_entrega != null ? ' en ' + esc(o.dias_entrega) + (o.dias_entrega == 1 ? ' día' : ' días') : ''}</div>
-        ${v}${it.comentario ? `<div class="req">${esc(it.comentario)}</div>` : ''}${alt}
+        ${v}${it.comentario ? `<div class="req">${esc(it.comentario)}</div>` : ''}${alt}${man}
       </div>
       <div><span class="sem ${e.semaforo}"><i></i>${e.semaforo[0].toUpperCase() + e.semaforo.slice(1)} · ${e.puntaje}/100</span>${flags ? `<ul class="fl">${flags}</ul>` : ''}</div>
-      <div class="nums">
+      ${pe ? `<div class="nums"><span class="v">Precio pendiente</span><span></span><span>Pedir cotización a ${esc(o.proveedor_nombre)} e ingresarla aquí.</span><span></span></div>` : `<div class="nums">
         <span>Precio proveedor</span><span>${clp(o.precio_unitario)} c/u</span>
         <span>Envío</span><span>${clp(o.costo_envio || 0)}</span>
         <span>Costo neto</span><span>${clp(p.costo_neto)}</span>
         <span>Venta c/u neto</span><span>${clp(p.venta_unitario_neto)}</span>
         <span class="v">Venta neta</span><span class="v">${clp(p.venta_neto)}</span>
         <span>Ganancia</span><span>${clp(p.ganancia_neta)}</span>
-      </div>
+      </div>`}
     </div>`;
   }).join('');
   $('sin').innerHTML = P.sin_oferta.length ? '<h2 style="margin-top:18px">Sin oferta confiable</h2>' + P.sin_oferta.map(s => `<div class="sin"><b>${esc(s.descripcion)}</b>${s.cantidad ? ' · ' + esc(s.cantidad) : ''}<div class="req">${esc(s.motivo)}</div></div>`).join('') : '';
@@ -148,13 +180,18 @@ const render = () => { renderFigs(); renderItems(); };
 
 $('items').addEventListener('change', e => {
   const k = e.target.dataset.k; if (k == null) return; const it = P.items[k];
+  if (e.target.dataset.f) {
+    const box = e.target.closest('.man'), num = f => Number(String(box.querySelector(`[data-f="${f}"]`).value).replace(/[^0-9]/g, ''));
+    precioManual(it, op(it), num('u'), num('e'));
+    if (!pend(it)) it.aprobado = true;
+  }
   if (e.target.matches('.ck')) it.aprobado = e.target.checked;
   if (e.target.matches('select')) { it.elegida = Number(e.target.value); it.aprobado = op(it).eval.semaforo === 'verde'; }
   save(); render();
 });
 
 function txtCliente() {
-  const ap = P.items.filter(i => i.aprobado && !bloqueado(i)), t = tot();
+  const ap = P.items.filter(vale), t = tot();
   if (!ap.length) return 'No hay ítems aprobados.';
   return [`COTIZACIÓN ${P.id.replace('PROP', 'COT')}`, P.empresa, `Fecha: ${P.fecha.split(' ')[0]} · Válida hasta: ${P.valida_hasta}`,
     `Cliente: ${S.cliente || '-'}${S.referencia ? ' · Ref. ' + S.referencia : ''}`, S.lugar_entrega ? `Lugar de entrega: ${S.lugar_entrega}` : '', '',
@@ -164,10 +201,13 @@ function txtCliente() {
     P.sin_oferta.length ? `\nNo cotizados: ${P.sin_oferta.map(s => s.descripcion).join('; ')}` : ''].filter(l => l !== '').join('\n');
 }
 function txtCompras() {
-  const ap = P.items.filter(i => i.aprobado && !bloqueado(i));
-  if (!ap.length) return 'No hay ítems aprobados.';
+  const ap = P.items.filter(vale), pe = P.items.filter(i => pend(i) && !bloqueado(i));
+  if (!ap.length && !pe.length) return 'No hay ítems aprobados.';
   const g = {}; ap.forEach(i => { const o = op(i); (g[o.proveedor_nombre] ||= []).push({i, o}); });
-  return [`COMPRAS ${P.id} · ${S.cliente || ''}`, ...Object.entries(g).map(([prov, xs]) =>
+  const gp = {}; pe.forEach(i => { const o = op(i); (gp[o.proveedor_nombre] ||= []).push({i, o}); });
+  return [`COMPRAS ${P.id} · ${S.cliente || ''}`, ...Object.entries(gp).map(([prov, xs]) =>
+    `\nPEDIR COTIZACIÓN A ${prov.toUpperCase()}\n` + xs.map(({i, o}) => `- ${i.cantidad} ${i.unidad} x ${o.producto}${o.marca_modelo ? ' (' + o.marca_modelo + ')' : ''}\n  ${o.url}`).join('\n')),
+    ...Object.entries(g).map(([prov, xs]) =>
     `\n${prov} (${clp(xs.reduce((a, x) => a + x.o.precio.desembolso, 0))})\n` + xs.map(({i, o}) =>
       `- ${i.cantidad} x ${o.producto} @ ${clp(o.precio_unitario)} + envío ${clp(o.costo_envio || 0)}\n  ${o.url}${o.vendedor_ml ? '\n  Vendedor: ' + (o.vendedor_ml.nombre || '?') : ''}`).join('\n')),
     `\nTotal a pagar: ${clp(tot().des)} · Revisar precio y stock al momento de comprar.`].join('\n');
