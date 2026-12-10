@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Control de misión</title>
+<meta name="claude:search" content="Panel lúdico estilo control de lanzamiento para revisar una cotización minera. Cada ítem es una estación con votación GO / NO-GO, semáforo de confianza, proveedor, costo, precio de venta y ganancia; el cohete se carga de combustible a medida que se aprueban ítems y al lanzar aparece la cotización para el cliente. Parecido a una sala de control de cohetes o una cuenta regresiva de lanzamiento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion inside work: a launch-control room for a quote, playful but every number exact
+   IDEA the GO / NO-GO poll before a launch from the Atacama desert, Mars-red ground, black sky
+   PICTURE a rocket on its pad over rust hills; its tank fills with each GO; launching reveals the client quote
+   COLOUR black sky, Atacama rust #e2572b leads, GO green, hold yellow, white type
+   TYPE Chakra Petch (instrument lettering) + IBM Plex Sans
+   LAYOUT scene + telemetry on top, poll list full width, launch output below; phone stacks */
+:root{color-scheme:dark;--bg:#07080b;--ink:#f2efe9;--mut:#9aa1ab;--line:#232731;--pan:#10131a;--rust:#e2572b;--go:#3ddc84;--hold:#ffc83d;--no:#ff4d4d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.tel b,.st,.btn,.cd{font-family:"Chakra Petch","IBM Plex Sans",sans-serif}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:22px;margin:0 0 10px}
+a{color:var(--rust)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;padding-top:24px;align-items:stretch}
+.sub{color:var(--mut);margin-top:6px}
+.res{margin-top:14px;border-left:3px solid var(--rust);padding:6px 12px;color:#d9d5cf;white-space:pre-line}
+.tel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.tel div{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.tel span{display:block;color:var(--mut);font-size:14px}
+.tel b{display:block;font-size:clamp(24px,3.2vw,34px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tel .main{grid-column:1/-1;border-color:var(--rust)}.tel .main b{color:var(--rust);font-size:clamp(34px,5vw,52px)}
+.fig{position:relative;min-height:420px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.cd{position:absolute;inset:0;display:none;place-items:center;font-size:clamp(70px,14vw,140px);font-weight:700;color:#fff;text-shadow:0 0 30px var(--rust)}
+.poll{padding-block:28px 0}
+.legend{color:var(--mut);font-size:14px;margin:-4px 0 12px}
+.row{display:grid;grid-template-columns:120px minmax(0,1.5fr) minmax(0,1fr) minmax(0,.9fr);gap:10px 18px;padding:14px 0;border-top:1px solid var(--line);align-items:start}
+.st{width:112px;min-height:48px;border-radius:8px;border:2px solid;background:transparent;font-size:18px;font-weight:700;cursor:pointer;color:var(--ink)}
+.st.go{border-color:var(--go);background:color-mix(in srgb,var(--go) 18%,transparent);color:var(--go)}
+.st.hold{border-color:var(--hold);color:var(--hold)}
+.st.no{border-color:var(--no);color:var(--no);cursor:not-allowed}
+.st small{display:block;font:500 12px "IBM Plex Sans",sans-serif;color:var(--mut)}
+.req{color:var(--mut);font-size:14px}
+.nm{font-weight:600}
+.gauge{height:8px;background:var(--line);border-radius:4px;margin:6px 0 4px;overflow:hidden}
+.gauge i{display:block;height:100%}
+.lbl{font:600 14px "Chakra Petch",sans-serif}
+ul.fl{margin:4px 0 0;padding-left:18px;font-size:14px;color:#d9d5cf}
+ul.fl .b{color:var(--no)}
+.nums{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;font-size:15px;font-variant-numeric:tabular-nums}
+.nums span:nth-child(even){text-align:right;white-space:nowrap}
+.nums .v{font-weight:700;color:var(--ink)}
+.nums .g{color:var(--go)}
+select,.man input{font:inherit;font-size:16px;color:var(--ink);background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:8px;min-height:44px;width:100%;margin-top:6px}
+.man{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.man label{font-size:14px;color:var(--mut)}.man input{border-color:var(--hold)}
+.sin{border-left:3px solid var(--no);padding:8px 12px;margin:8px 0;background:var(--pan)}
+.launch{padding-block:28px 48px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.btn{min-height:48px;padding:0 22px;border-radius:8px;border:2px solid var(--rust);background:var(--rust);color:#fff;font-size:18px;font-weight:700;cursor:pointer}
+.btn.alt{background:transparent;color:var(--rust);font-size:16px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+pre{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:14px;white-space:pre-wrap;overflow-x:auto;margin:0}
+#msg{color:var(--go);min-height:1.4em}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.fig{min-height:300px;order:2}}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}.st{width:100%}}
+@media(prefers-reduced-motion:no-preference){#rocket{transition:transform 1.8s cubic-bezier(.5,0,.9,.4)}#flame{transition:opacity .3s}.gauge i{transition:width .5s}}
+</style>
+</head>
+<body>
+<main>
+  <section class="wrap hero">
+    <div>
+      <h1 id="tit">Control de misión</h1>
+      <div class="sub" id="sub"></div>
+      <div class="tel" id="tel"></div>
+      <div class="res" id="res"></div>
+    </div>
+    <div class="fig" id="fig" aria-label="Cohete: el estanque se llena con cada ítem aprobado"><svg id="sc"></svg><div class="cd" id="cd" aria-live="assertive"></div></div>
+  </section>
+  <section class="wrap poll">
+    <h2>Votación GO / NO-GO</h2>
+    <p class="legend">Toca el estado para dar GO o dejar en HOLD. NO-GO = bloqueado por confianza. Precio pendiente = escribe lo que te cotizó el proveedor.</p>
+    <div id="rows"></div>
+    <div id="sin"></div>
+  </section>
+  <section class="wrap launch">
+    <div class="acts">
+      <button class="btn" id="b-go" type="button">Lanzar cotización</button>
+      <button class="btn alt" id="b-oc" type="button">Lista de compras</button>
+      <button class="btn alt" id="b-copy" type="button">Copiar</button>
+    </div>
+    <div id="msg" role="status"></div>
+    <pre id="out">Da GO a los ítems y lanza la cotización.</pre>
+  </section>
+</main>
+<script>
+{
+const P = /*__PROPUESTA__*/{};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clp = n => '$' + Math.round(n).toLocaleString('es-CL');
+const safeUrl = u => /^https:\/\//i.test(u || '') ? u : '#';
+const S = P.solicitud || {}, KEY = 'revision-' + P.id;
+const R = x => Math.floor(x + 0.5);
+// Mismo cálculo que motor.calcular_precio, para precios cotizados a mano (p. ej. Salfa)
+function calcular(o, cant) {
+  const c = P.calculo, iva = c.iva_pct / 100, m = c.margen_pct / 100, unit = o.precio_unitario, env = o.costo_envio || 0;
+  const div = (c.precios_proveedor_incluyen_iva && o.emite_factura !== false) ? 1 + iva : 1;
+  const cp = c.precios_proveedor_incluyen_iva ? R(unit * cant / div) : R(unit * cant);
+  const ce = c.precios_proveedor_incluyen_iva ? R(env / div) : R(env);
+  const cn = cp + ce, base = c.margen_incluye_envio ? cn : cp;
+  const vu = Math.ceil((base * (1 + m) + (c.margen_incluye_envio ? 0 : ce)) / cant), vn = vu * cant;
+  return {desembolso: R(unit * cant + env), costo_neto: cn, venta_unitario_neto: vu, venta_neto: R(vn), ganancia_neta: R(vn - cn)};
+}
+function precioManual(it, o, unit, env) {
+  if (!(unit > 0)) return;
+  o.precio_unitario = unit; o.costo_envio = env > 0 ? env : 0; o.precio_manual = true;
+  o.precio = calcular(o, it.cantidad);
+  o.eval.alertas = o.eval.alertas.filter(a => !a.startsWith('Precio pendiente'));
+  if (!o.eval.alertas.includes('Precio cotizado a mano por el dueño')) o.eval.alertas.push('Precio cotizado a mano por el dueño');
+}
+try {
+  const s = JSON.parse(localStorage.getItem(KEY));
+  if (s) s.forEach((v, i) => { const it = P.items[i]; if (!it) return;
+    it.elegida = v.elegida ?? it.elegida; it.aprobado = v.aprobado ?? it.aprobado;
+    (v.manual || []).forEach((m, j) => { if (m && it.opciones[j]) precioManual(it, it.opciones[j], m.u, m.e); }); });
+} catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P.items.map(i => ({elegida:i.elegida, aprobado:i.aprobado,
+  manual: i.opciones.map(o => o.precio_manual ? {u:o.precio_unitario, e:o.costo_envio} : null)})))); } catch (e) {} };
+const op = it => it.opciones[it.elegida];
+const noGo = it => op(it).eval.semaforo === 'rojo';
+const pend = it => !!op(it).precio.pendiente && !op(it).precio_manual;
+const vale = it => it.aprobado && !noGo(it) && !pend(it);
+const COL = {verde:'var(--go)', amarillo:'var(--hold)', rojo:'var(--no)'};
+
+$('tit').textContent = `Misión ${S.cliente || 'cliente'}`;
+$('sub').textContent = [S.referencia, P.id, S.lugar_entrega && 'Destino: ' + S.lugar_entrega, S.plazo_dias && 'Ventana: ' + S.plazo_dias + ' días', `Margen ${P.margen_pct}% sobre producto`].filter(Boolean).join(' · ');
+$('res').textContent = P.resumen_agente || '';
+
+function tot() {
+  const ap = P.items.filter(vale).map(i => op(i).precio);
+  const neto = ap.reduce((a, p) => a + p.venta_neto, 0), iva = Math.round(neto * P.iva_pct / 100);
+  return {n: ap.length, neto, iva, total: neto + iva, des: ap.reduce((a, p) => a + p.desembolso, 0), gan: ap.reduce((a, p) => a + p.ganancia_neta, 0)};
+}
+let launched = false;
+const fuel = () => { const n = P.items.length + P.sin_oferta.length; return n ? tot().n / n : 0; };
+
+function scene() {
+  const s = $('sc'), W = s.clientWidth, H = s.clientHeight; if (!W || !H) return;
+  const g = H * .78, rx = W * .62, rw = Math.max(34, Math.min(56, W * .08)), rh = Math.min(H * .5, rw * 5.2), top = g - rh;
+  const f = fuel(), tankH = rh * .55, tankY = top + rh * .3;
+  let rnd = 7; const rand = () => (rnd = rnd * 16807 % 2147483647) / 2147483647;
+  const stars = Array.from({length: 70}, () => `<circle cx="${(rand() * W).toFixed(1)}" cy="${(rand() * g * .85).toFixed(1)}" r="${(rand() * 1.3 + .3).toFixed(2)}" fill="#fff" opacity="${(rand() * .6 + .2).toFixed(2)}"/>`).join('');
+  const hill = (y, amp, col, seed) => { let d = `M0 ${H} L0 ${y}`; for (let x = 0; x <= W + 40; x += 40) d += ` Q${x + 20} ${y - amp * Math.abs(Math.sin(x / 90 + seed))} ${x + 40} ${y}`; return `<path d="${d} L${W} ${H} Z" fill="${col}"/>`; };
+  s.innerHTML = `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05060a"/><stop offset="1" stop-color="#2a1410"/></linearGradient>
+    <linearGradient id="body" x1="0" x2="1"><stop offset="0" stop-color="#cfd3da"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#8d939d"/></linearGradient>
+    <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".4" stop-color="#ffb02e"/><stop offset="1" stop-color="#e2572b" stop-opacity="0"/></linearGradient></defs>
+    <rect width="${W}" height="${H}" fill="url(#sky)"/>${stars}
+    <circle cx="${W * .18}" cy="${H * .2}" r="${Math.min(W, H) * .07}" fill="#e2572b" opacity=".85"/><circle cx="${W * .18 - 6}" cy="${H * .2 - 5}" r="${Math.min(W, H) * .07}" fill="#05060a" opacity=".25"/>
+    ${hill(g - 40, 50, '#5a2417', 1)}${hill(g - 8, 34, '#8a3a1f', 3)}<rect y="${g}" width="${W}" height="${H - g}" fill="#b4492a"/>
+    <rect x="${rx - rw * 1.6}" y="${g - 8}" width="${rw * 3.2}" height="10" fill="#2b2f37"/>
+    <rect x="${rx + rw * .9}" y="${top + rh * .15}" width="8" height="${g - top - rh * .15}" fill="#3a3f49"/>
+    <g id="rocket" style="transform:translateY(${launched ? -H * 1.2 : 0}px)">
+      <path id="flame" d="M${rx - rw * .3} ${g - 2} Q${rx} ${g + rh * .45} ${rx + rw * .3} ${g - 2} Z" fill="url(#fl)" opacity="${launched ? 1 : 0}"/>
+      <path d="M${rx - rw / 2} ${g - 2} L${rx - rw / 2} ${top + rw} Q${rx} ${top - rw * .9} ${rx + rw / 2} ${top + rw} L${rx + rw / 2} ${g - 2} Z" fill="url(#body)"/>
+      <path d="M${rx - rw / 2} ${g - 2} L${rx - rw} ${g + 4} L${rx - rw / 2} ${g - rh * .2} Z M${rx + rw / 2} ${g - 2} L${rx + rw} ${g + 4} L${rx + rw / 2} ${g - rh * .2} Z" fill="#e2572b"/>
+      <rect x="${rx - rw * .22}" y="${tankY}" width="${rw * .44}" height="${tankH}" rx="4" fill="#14171d"/>
+      <rect x="${rx - rw * .22}" y="${tankY + tankH * (1 - f)}" width="${rw * .44}" height="${tankH * f}" rx="4" fill="#3ddc84"/>
+      <circle cx="${rx}" cy="${top + rw * .55}" r="${rw * .16}" fill="#14171d" stroke="#e2572b" stroke-width="2"/>
+    </g>
+    <text x="16" y="${H - 16}" fill="#fff" font-family="Chakra Petch" font-size="15" style="paint-order:stroke;stroke:#000;stroke-width:3px">Combustible ${Math.round(f * 100)}% · ${tot().n} GO</text>`;
+}
+const ro = new ResizeObserver(scene); ro.observe($('sc'));
+
+function renderTel() {
+  const t = tot();
+  $('tel').innerHTML = `<div class="main"><span>Valor de la misión (venta con IVA)</span><b>${clp(t.total)}</b></div>
+    <div><span>Ganancia neta</span><b style="color:var(--go)">${clp(t.gan)}</b></div>
+    <div><span>Pago a proveedores</span><b>${clp(t.des)}</b></div>
+    <div><span>Estaciones GO</span><b>${t.n} / ${P.items.length + P.sin_oferta.length}</b></div>
+    <div><span>Ganancia sobre costo total</span><b>${t.neto - t.gan > 0 ? Math.round(t.gan / (t.neto - t.gan) * 100) : 0}%</b></div>`;
+}
+function renderRows() {
+  $('rows').innerHTML = P.items.map((it, k) => {
+    const o = op(it), e = o.eval, p = o.precio, ng = noGo(it), pe = pend(it), ok = vale(it);
+    const st = ng ? ['no', 'NO-GO', 'bloqueado'] : pe ? ['hold', 'HOLD', 'precio pendiente'] : ok ? ['go', 'GO', 'aprobado'] : ['hold', 'HOLD', 'toca para GO'];
+    const flags = [...e.bloqueos.map(b => `<li class="b">${esc(b)}</li>`), ...e.alertas.map(a => `<li>${esc(a)}</li>`)].join('');
+    const alt = it.opciones.length > 1 ? `<select data-k="${k}" aria-label="Opción estación ${it.n}">${it.opciones.map((x, j) => `<option value="${j}" ${j === it.elegida ? 'selected' : ''}>${esc(x.proveedor_nombre)} · ${x.precio.pendiente && !x.precio_manual ? 'precio pendiente' : clp(x.precio.venta_neto)} · ${x.eval.semaforo} ${x.eval.puntaje}</option>`).join('')}</select>` : '';
+    const man = (p.pendiente || o.precio_manual) && !ng ? `<div class="man">
+      <label>Precio cotizado c/u (con IVA)<input inputmode="numeric" data-k="${k}" data-f="u" value="${o.precio_manual ? esc(o.precio_unitario) : ''}" placeholder="Ej: 289990"></label>
+      <label>Envío total<input inputmode="numeric" data-k="${k}" data-f="e" value="${o.precio_manual ? esc(o.costo_envio || '') : ''}" placeholder="0"></label></div>` : '';
+    return `<div class="row">
+      <button type="button" class="st ${st[0]}" data-t="${k}" ${ng || pe ? 'aria-disabled="true"' : ''} aria-label="Estación ${it.n}: ${st[1]}">${st[1]}<small>${st[2]}</small></button>
+      <div><div class="req">Estación ${it.n} · Pedido: ${esc(it.descripcion)} · ${esc(it.cantidad)} ${esc(it.unidad)}</div>
+        <div class="nm">${esc(o.producto)}${o.marca_modelo ? ' · ' + esc(o.marca_modelo) : ''}</div>
+        <div><a href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener">${esc(o.proveedor_nombre)}: ver producto</a> · ${o.entrega === 'retiro_tienda_copiapo' ? 'Retiro en tienda' : o.entrega === 'despacho_copiapo' ? 'Despacho' : 'Entrega sin confirmar'}${o.dias_entrega != null ? ' en ' + esc(o.dias_entrega) + (o.dias_entrega == 1 ? ' día' : ' días') : ''}</div>
+        ${it.comentario ? `<div class="req">${esc(it.comentario)}</div>` : ''}${alt}${man}</div>
+      <div><span class="lbl" style="color:${COL[e.semaforo]}">Confianza ${e.puntaje}/100</span><div class="gauge"><i style="width:${e.puntaje}%;background:${COL[e.semaforo]}"></i></div>${flags ? `<ul class="fl">${flags}</ul>` : ''}</div>
+      ${pe ? `<div class="nums"><span class="v">Precio pendiente</span><span></span></div>` : `<div class="nums">
+        <span>Proveedor c/u</span><span>${clp(o.precio_unitario)}</span><span>Envío</span><span>${clp(o.costo_envio || 0)}</span>
+        <span>Costo neto</span><span>${clp(p.costo_neto)}</span><span>Venta c/u neto</span><span>${clp(p.venta_unitario_neto)}</span>
+        <span class="v">Venta neta</span><span class="v">${clp(p.venta_neto)}</span><span class="g">Ganancia</span><span class="g">${clp(p.ganancia_neta)}</span></div>`}
+    </div>`;
+  }).join('');
+  $('sin').innerHTML = P.sin_oferta.length ? '<h2 style="margin-top:20px">Sin proveedor confiable</h2>' + P.sin_oferta.map(s => `<div class="sin"><b>${esc(s.descripcion)}</b>${s.cantidad ? ' · ' + esc(s.cantidad) : ''}<div class="req">${esc(s.motivo)}</div></div>`).join('') : '';
+  $('b-go').disabled = !tot().n;
+}
+const render = () => { renderTel(); renderRows(); scene(); };
+
+$('rows').addEventListener('click', e => {
+  const b = e.target.closest('.st'); if (!b) return; const it = P.items[b.dataset.t];
+  if (noGo(it) || pend(it)) { $('msg').textContent = noGo(it) ? 'Bloqueado: cambia de opción para poder dar GO.' : 'Primero escribe el precio cotizado.'; return; }
+  it.aprobado = !it.aprobado; $('msg').textContent = ''; save(); render();
+});
+$('rows').addEventListener('change', e => {
+  const k = e.target.dataset.k; if (k == null) return; const it = P.items[k];
+  if (e.target.dataset.f) {
+    const box = e.target.closest('.man'), num = f => Number(String(box.querySelector(`[data-f="${f}"]`).value).replace(/[^0-9]/g, ''));
+    precioManual(it, op(it), num('u'), num('e')); if (!pend(it)) it.aprobado = true;
+  }
+  if (e.target.matches('select')) { it.elegida = Number(e.target.value); it.aprobado = op(it).eval.semaforo === 'verde'; }
+  save(); render();
+});
+
+function txtCliente() {
+  const ap = P.items.filter(vale), t = tot();
+  return [`COTIZACIÓN ${P.id.replace('PROP', 'COT')}`, P.empresa, `Fecha: ${P.fecha.split(' ')[0]} · Válida hasta: ${P.valida_hasta}`,
+    `Cliente: ${S.cliente || '-'}${S.referencia ? ' · Ref. ' + S.referencia : ''}`, S.lugar_entrega ? `Lugar de entrega: ${S.lugar_entrega}` : '', '',
+    ...ap.map((i, n) => { const o = op(i); return `${n + 1}. ${o.producto}${o.marca_modelo ? ' (' + o.marca_modelo + ')' : ''}\n   ${i.cantidad} ${i.unidad} x ${clp(o.precio.venta_unitario_neto)} = ${clp(o.precio.venta_neto)}`; }), '',
+    `Neto: ${clp(t.neto)}`, `IVA ${P.iva_pct}%: ${clp(t.iva)}`, `TOTAL: ${clp(t.total)}`,
+    `Plazo de entrega estimado: ${Math.max(...ap.map(i => op(i).dias_entrega || 0)) || 'a confirmar'} días`,
+    P.sin_oferta.length ? `\nNo cotizados: ${P.sin_oferta.map(s => s.descripcion).join('; ')}` : ''].filter(l => l !== '').join('\n');
+}
+function txtCompras() {
+  const ap = P.items.filter(vale), pe = P.items.filter(i => pend(i) && !noGo(i));
+  if (!ap.length && !pe.length) return 'No hay estaciones en GO.';
+  const grp = xs => xs.reduce((g, i) => ((g[op(i).proveedor_nombre] ||= []).push(i), g), {});
+  return [`COMPRAS ${P.id} · ${S.cliente || ''}`,
+    ...Object.entries(grp(pe)).map(([pv, xs]) => `\nPEDIR COTIZACIÓN A ${pv.toUpperCase()}\n` + xs.map(i => `- ${i.cantidad} ${i.unidad} x ${op(i).producto}\n  ${op(i).url}`).join('\n')),
+    ...Object.entries(grp(ap)).map(([pv, xs]) => `\n${pv} (${clp(xs.reduce((a, i) => a + op(i).precio.desembolso, 0))})\n` + xs.map(i => { const o = op(i);
+      return `- ${i.cantidad} x ${o.producto} @ ${clp(o.precio_unitario)} + envío ${clp(o.costo_envio || 0)}\n  ${o.url}${o.vendedor_ml ? '\n  Vendedor: ' + (o.vendedor_ml.nombre || '?') : ''}`; }).join('\n')),
+    `\nTotal a pagar: ${clp(tot().des)} · Revisar precio y stock al momento de comprar.`].join('\n');
+}
+const lift = () => { launched = true; $('flame').setAttribute('opacity', 1); requestAnimationFrame(() => requestAnimationFrame(() => { $('rocket').style.transform = `translateY(${-$('sc').clientHeight * 1.2}px)`; })); };
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('b-go').addEventListener('click', () => {
+  if (!tot().n) return;
+  const show = () => { $('out').textContent = txtCliente(); $('msg').textContent = 'Despegue confirmado. Cotización lista para enviar.'; $('out').scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: 'start'}); };
+  if (calm) { launched = true; scene(); return show(); }
+  $('fig').scrollIntoView({behavior: 'smooth', block: 'center'});
+  const cd = $('cd'); cd.style.display = 'grid'; let n = 3; cd.textContent = n;
+  const timer = setInterval(() => { n--; if (n > 0) { cd.textContent = n; return; }
+    clearInterval(timer); cd.textContent = 'GO'; lift();
+    setTimeout(() => { cd.style.display = 'none'; show(); setTimeout(() => { launched = false; scene(); }, 2500); }, 1600); }, 700);
+});
+$('b-oc').addEventListener('click', () => { $('out').textContent = txtCompras(); $('msg').textContent = ''; });
+$('b-copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('out').textContent); $('msg').textContent = 'Copiado.'; }
+  catch (e) { $('msg').textContent = 'No se pudo copiar; selecciona el texto.'; }
+});
+render();
+}
+</script>
+</body>
+</html>

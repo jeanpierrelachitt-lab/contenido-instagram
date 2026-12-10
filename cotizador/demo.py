@@ -50,6 +50,7 @@ prop = motor.armar_propuesta(cfg, {"cliente": "Minera Ejemplo SpA (EJEMPLO)", "r
                              "Guantes: stock sin confirmar. Extintor: se descartó un vendedor sin reputación. "
                              "Cinta: no hay rollo de 500 m.")
 rutas = motor.guardar_propuesta(prop)
-print("Panel:", rutas["panel"])
+print("Control de misión:", rutas["mision"])
+print("Panel clásico:", rutas["panel"])
 print("Totales sugeridos:", prop["totales_sugeridos"])
-webbrowser.open(Path(rutas["panel"]).as_uri())
+webbrowser.open(Path(rutas["mision"]).as_uri())

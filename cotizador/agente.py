@@ -77,8 +77,9 @@ def turno(client: anthropic.Anthropic, session_id: str, texto: str) -> None:
                 if es_error:
                     print(f"    {resultado}", flush=True)
                 if archivos:
-                    print(f"\n  Panel de revisión: {archivos['panel']}", flush=True)
-                    webbrowser.open(Path(archivos["panel"]).as_uri())
+                    print(f"\n  Control de misión: {archivos['mision']}", flush=True)
+                    print(f"  Panel clásico:     {archivos['panel']}", flush=True)
+                    webbrowser.open(Path(archivos["mision"]).as_uri())
             elif event.type == "session.error":
                 print(f"\n[error de sesión: {getattr(event, 'error', event)}]", flush=True)
             elif event.type == "session.status_idle":

@@ -44,6 +44,17 @@ Si el vendedor no emite factura, el IVA no se recupera y se cuenta como costo.
 Todo esto se ajusta en `config.json`: margen, si el margen incluye el envío, umbrales,
 reglas de Mercado Libre, proveedores y dominios, ciudad y validez de la oferta.
 
+## Vista "Control de misión"
+
+Cada propuesta genera dos paneles con los mismos datos y las mismas aprobaciones:
+
+- `propuestas/PROP-...-mision.html` (se abre por defecto): vista lúdica tipo sala de lanzamiento.
+  Cada ítem es una estación con votación **GO / HOLD / NO-GO**, la confianza como barra, la
+  telemetría arriba (valor de la misión, ganancia, pago a proveedores) y un cohete cuyo estanque
+  se llena con cada GO. **Lanzar cotización** hace la cuenta regresiva y entrega el texto para
+  el cliente.
+- `propuestas/PROP-....html`: panel clásico, más sobrio, con impresión a PDF.
+
 ## Salfa (neumáticos y repuestos de maquinaria)
 
 Salfa se trata como distribuidor que **cotiza a pedido** (`"precios_publicos": false` en

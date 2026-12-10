@@ -16,6 +16,7 @@ from urllib.parse import urlparse
 BASE = Path(__file__).resolve().parent
 CONFIG_PATH = BASE / "config.json"
 PLANTILLA = BASE / "plantilla_panel.html"
+PLANTILLA_MISION = BASE / "plantilla_mision.html"  # vista lúdica "control de misión"
 SALIDA = BASE / "propuestas"
 
 ENTREGAS_OK = {"despacho_copiapo": "Despacho a Copiapó", "retiro_tienda_copiapo": "Retiro en tienda Copiapó"}
@@ -220,4 +221,7 @@ def guardar_propuesta(prop: dict) -> dict:
     html = PLANTILLA.read_text(encoding="utf-8").replace("/*__PROPUESTA__*/{}", datos, 1)
     panel = SALIDA / f"{prop['id']}.html"
     panel.write_text(html, encoding="utf-8")
-    return {"json": str(js), "panel": str(panel)}
+    mision = SALIDA / f"{prop['id']}-mision.html"
+    mision.write_text(PLANTILLA_MISION.read_text(encoding="utf-8").replace("/*__PROPUESTA__*/{}", datos, 1),
+                      encoding="utf-8")
+    return {"json": str(js), "panel": str(panel), "mision": str(mision)}
