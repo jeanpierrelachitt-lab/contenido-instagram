@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asistente de tareas Brote</title>
+<meta name="claude:search" content="Asistente paso a paso para completar las tareas y fichas de Acción de Mejora de los Módulos 4 (finanzas y sostenibilidad) y 5 (modelos de negocio con identidad), nivel Brote, del Programa Legado Circular. La persona llena formularios guiados con ejemplos, cálculos automáticos del resumen económico y de la propuesta de valor, y luego copia o descarga su ficha. Página con una franja roja de grecas geométricas y pestañas por tarea, como un cuaderno de trabajo digital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16110e);--ink:light-dark(#1b1410,#f3ece4);--mut:light-dark(#6b5d52,#b3a497);
+--red:light-dark(#9b2d1b,#c2452c);--redink:#fff;--och:light-dark(#d99a1e,#e7ad33);
+--pan:light-dark(#f6f1ea,#221a15);--line:light-dark(#e2d8cc,#3a2e26);--fld:light-dark(#fff,#1c1511);--ok:light-dark(#2f6b3a,#7cc38a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--red);color:var(--redink);padding-bottom:0}
+header h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 10px;font-weight:800}
+header p{margin:0;max-width:62ch;opacity:.92}
+.frieze{display:block;width:100%;height:46px;margin-top:22px}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:end}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+.steps{display:grid;gap:8px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;background:rgba(0,0,0,.18);border-radius:10px;padding:10px 14px;color:#fff;text-decoration:none;border:2px solid transparent}
+.step[aria-current=page]{border-color:#fff;background:rgba(0,0,0,.3)}
+.step b{font-weight:600}.step span{font-variant-numeric:tabular-nums;opacity:.9}
+.bar{grid-column:1/-1;height:6px;background:rgba(255,255,255,.25);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;width:0}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav.tabs a{flex:none;padding:10px 14px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav.tabs a[aria-current=page]{background:var(--red);color:#fff}
+main section{display:none}main section.on{display:block}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 8px}
+h3{font-size:20px;margin:36px 0 6px;line-height:1.2}
+h3 small{font-weight:500;color:var(--mut);font-size:14px;margin-left:6px}
+.lead{color:var(--mut);max-width:70ch;margin:0 0 18px}
+.hint{color:var(--mut);font-size:14px;margin:2px 0 10px;max-width:75ch}
+label.f{display:block;margin:14px 0 4px;font-weight:600}
+input[type=text],input[type=number],input[type=date],textarea,select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--fld);color:var(--ink);min-height:44px}
+textarea{min-height:84px;resize:vertical}
+:focus-visible{outline:3px solid var(--och);outline-offset:2px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.chips label{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;min-height:40px;font-size:15px;background:var(--fld)}
+.chips input{accent-color:var(--red);width:18px;height:18px;margin:0}
+.chips label:has(input:checked){border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--fld))}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td input,td select,td textarea{min-width:110px}
+td textarea{min-height:44px}
+.num{font-variant-numeric:tabular-nums}
+.btn{font:inherit;font-weight:600;font-size:15px;border:1.5px solid var(--red);background:var(--bg);color:var(--red);border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer}
+.btn.p{background:var(--red);color:#fff}
+.btn.s{border-color:var(--line);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.panel{background:var(--pan);border-radius:12px;padding:16px 18px;margin:14px 0}
+details.ej{background:var(--pan);border-radius:12px;padding:12px 16px;margin:14px 0}
+details.ej summary{cursor:pointer;font-weight:700;color:var(--red);min-height:32px}
+.calc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 14px;align-items:center}
+.calc .k{font-weight:800;color:var(--red);font-size:18px}
+.calc .v{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.big{font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.verdict{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;background:var(--och);color:#1b1410}
+.out{white-space:pre-wrap;background:var(--fld);border:1.5px dashed var(--line);border-radius:10px;padding:14px;margin:10px 0;min-height:48px}
+.chk{list-style:none;padding:0;margin:8px 0}
+.chk li{padding:4px 0 4px 28px;position:relative}
+.chk li::before{content:"";position:absolute;left:0;top:8px;width:16px;height:16px;border-radius:4px;border:2px solid var(--line)}
+.chk li.y::before{background:var(--ok);border-color:var(--ok)}
+.warn{border-left:4px solid var(--och);padding:8px 12px;background:var(--pan);border-radius:0 8px 8px 0;margin:10px 0;font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:16px 0}
+.kpi{background:var(--pan);border-radius:12px;padding:14px 16px}
+.kpi small{display:block;color:var(--mut);font-size:14px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+.sr{position:absolute;left:-9999px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-size:13px;color:var(--mut)}.stack td:empty{display:none}.stack td input,.stack td select,.stack td textarea{min-width:0}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+ <div class="wrap top">
+  <div>
+   <h1>Asistente de tareas · Nivel Brote</h1>
+   <p>Completa paso a paso tus tareas y Fichas de Acción de Mejora del Módulo 4 (Finanzas y sostenibilidad económica territorial) y del Módulo 5 (Modelos de negocio con identidad). Al final copias o descargas tu ficha para pasarla en limpio a la versión impresa.</p>
+  </div>
+  <div class="steps" id="steps"></div>
+ </div>
+ <svg class="frieze" viewBox="0 0 480 46" preserveAspectRatio="none" aria-hidden="true">
+  <defs><pattern id="gr" width="48" height="46" patternUnits="userSpaceOnUse">
+   <rect width="48" height="46" fill="#1b1410"/>
+   <path d="M0 46V30h8v-8h8v-8h8v8h8v8h8v8h8v8z" fill="#fff"/>
+   <path d="M24 0v8h-8v8H8v8H0V0zM24 0v8h8v8h8v8h8V0z" fill="#fff"/>
+   <path d="M20 30h8v8h-8z" fill="#9b2d1b"/>
+  </pattern></defs>
+  <rect width="480" height="46" fill="url(#gr)"/>
+ </svg>
+</header>
+
+<nav class="tabs" aria-label="Tareas"><div class="wrap" id="tabs"></div></nav>
+
+<main class="band"><div class="wrap">
+
+<!-- INICIO -->
+<section id="inicio">
+ <h2>Empieza por los datos de tu empresa</h2>
+ <p class="lead">Estos datos se usan en todas las fichas. Lo que escribes se guarda solo en este dispositivo y navegador: nadie más lo ve, ni siquiera quien facilita, hasta que tú copies o descargues tu ficha.</p>
+ <div class="g2">
+  <div><label class="f" for="emp">Nombre de la empresa</label><input type="text" id="emp" data-k="emp"></div>
+  <div><label class="f" for="par">Nombre del/la participante</label><input type="text" id="par" data-k="par"></div>
+  <div><label class="f" for="loc">Comuna o localidad</label><input type="text" id="loc" data-k="loc"></div>
+  <div><label class="f" for="fac">Nombre del/la facilitador/a</label><input type="text" id="fac" data-k="fac"></div>
+ </div>
+ <label class="f">Región</label>
+ <div class="chips" data-r="reg" data-o="Atacama|Coquimbo"></div>
+ <div class="panel">
+  <b>Orden recomendado</b>
+  <ol>
+   <li><b>M4 · Tarea de 3 días</b>: registra tus movimientos desde el día del taller.</li>
+   <li><b>M4 · Ficha del taller</b>: tu mapa de recursos y tus oportunidades de mejora (Ruta A o B).</li>
+   <li><b>M4 · Asesoría</b>: resumen económico (A a H) y Acción de Mejora: Mapa de uso de recursos.</li>
+   <li><b>M5 · Ficha del taller</b>: los elementos de tu propuesta de valor. Es requisito para entrar a la asesoría.</li>
+   <li><b>M5 · Asesoría</b>: Acción de Mejora 5 de 7: Propuesta de valor ajustada.</li>
+   <li><b>Entregar</b>: revisa qué te falta, copia o descarga tus fichas.</li>
+  </ol>
+ </div>
+ <div class="warn">Para certificarte necesitas las 7 Acciones de Mejora entregadas, 5 de ellas con nota 4,0 o más. Este asistente te ayuda a prepararlas: <b>la ficha oficial sigue siendo la impresa</b>, que firmas con tu facilitador/a.</div>
+</section>
+
+<!-- M4 TAREA -->
+<section id="m4-tarea">
+ <h2>Mi registro de tres días</h2>
+ <p class="lead">Durante tres días, desde el taller, anota cada movimiento de dinero en la columna que corresponde. Las cifras pueden ser aproximadas: lo importante es aprender a clasificar.</p>
+ <details class="ej"><summary>¿En qué columna va cada cosa?</summary>
+  <p><b>Ingreso</b>: lo que entra por ventas. <b>Costo variable</b>: cambia según cuánto produces o vendes (materia prima, envases, gas). <b>Costo fijo</b>: se paga igual aunque no vendas (puesto, arriendo, internet, patente); anótalo completo, por el mes. <b>Inversión</b>: algo que dura y sirve por largo tiempo (herramientas, equipos). <b>De la casa</b>: dinero de la empresa que se usó para la casa.</p>
+ </details>
+ <div class="scroll" data-t="reg3"></div>
+ <div class="kpis" id="reg3tot"></div>
+ <h3>Horas trabajadas en la empresa en estos tres días</h3>
+ <div class="g2">
+  <div><label class="f" for="h1">Persona 1</label><input type="number" inputmode="decimal" id="h1" data-k="h1"></div>
+  <div><label class="f" for="h2">Persona 2</label><input type="number" inputmode="decimal" id="h2" data-k="h2"></div>
+  <div><label class="f" for="h3">Persona 3</label><input type="number" inputmode="decimal" id="h3" data-k="h3"></div>
+ </div>
+ <h3>Además, trae según la ruta de tu prioridad 1</h3>
+ <p class="hint">La ruta se define en la Ficha del taller (oportunidad numerada con 1). Ruta detectada: <b data-c="rutaTxt"></b></p>
+ <div class="g2">
+  <div class="panel"><b>Ruta A · Ordenar las cuentas</b>
+   <div class="chips" data-c2="traeA" data-o="Boletas, facturas o comprobantes del último mes|Cartola o movimientos de la cuenta, si la tienes"></div></div>
+  <div class="panel"><b>Ruta B · Cuidar y gestionar recursos</b>
+   <label class="f" for="rcrit">Recurso crítico</label><input type="text" id="rcrit" data-k="rcrit">
+   <p class="hint">Anota durante tres días cuánto se usó, cuánto se perdió y cuánto costó.</p>
+   <div class="scroll" data-t="regB"></div></div>
+ </div>
+ <div class="panel"><b>Para ambas rutas · Acordar y repartir</b>
+  <div class="chips" data-c2="traeAB" data-o="Los acuerdos que existen (escritos o conversados)|Cómo se repartió lo ganado el último mes (casa, empresa, reserva, comunidad)"></div></div>
+</section>
+
+<!-- M4 TALLER -->
+<section id="m4-taller">
+ <h2>Ficha del taller · Mapa de recursos</h2>
+ <p class="lead">Marca lo que corresponde a tu empresa. No se trata de criticar, sino de reconocer una oportunidad real de mejora desde adentro.</p>
+ <h3>1 · Mis cuentas</h3>
+ <div id="cuentas"></div>
+ <label class="f">Después de reconocer el trabajo, mi empresa…</label>
+ <div class="chips" data-r="t4res" data-o="deja ganancia|apenas alcanza|pierde|no lo sé"></div>
+ <h3>2 · Mi mapa de uso de recursos</h3>
+ <div id="mapaT"></div>
+ <label class="f" for="t4crit">El recurso más crítico de mi empresa (si falta, la empresa se detiene) es</label>
+ <input type="text" id="t4crit" data-k="t4crit">
+ <h3>3 · Prácticas de gestión y acuerdos que ya existen</h3>
+ <div class="g2">
+  <div><b>Prácticas de gestión</b><div class="chips" data-c2="t4prac" data-o="Hay un límite de uso para un recurso clave|Se compra según pedidos para no desperdiciar|Se programa la mantención de equipos|Se mide o se anota el uso de agua o materia prima|Hay más de un proveedor o cliente importante"></div></div>
+  <div><b>Acuerdos en la empresa o con la comunidad</b><div class="chips" data-c2="t4acu" data-o="Acuerdo de uso de un recurso compartido|Acuerdo sobre cómo repartir las ganancias|Reserva para meses bajos o imprevistos|Aporte o retribución a la comunidad o al territorio|Todavía no hay acuerdos"></div></div>
+ </div>
+ <h3>4 · Mis principales oportunidades de mejora <small>numera hasta tres (1, 2, 3)</small></h3>
+ <p class="hint">La ruta de tu prioridad 1 (A o B) es la que trabajarás en la asesoría. Marca también al menos un acuerdo de «Acordar y repartir».</p>
+ <div id="opps"></div>
+ <p data-c="oppMsg"></p>
+ <label class="f" for="t4des">Lo que quiero desarrollar en la asesoría</label>
+ <textarea id="t4des" data-k="t4des"></textarea>
+ <div class="panel">
+  <b>Cuidado de tus datos</b>
+  <p class="hint">La información de esta ficha y de tus registros es de tu empresa. La revisan quien facilita y el equipo territorial de Fundación Chile, solo para acompañar a tu empresa y hacer seguimiento al programa (Ley N° 19.628).</p>
+  <div class="chips" data-c2="t4cons" data-o="Estoy de acuerdo con el uso de esta información para estos fines"></div>
+ </div>
+</section>
+
+<!-- M4 ASESORIA -->
+<section id="m4-asesoria">
+ <h2>Asesoría M4 · Mapa de uso de recursos</h2>
+ <p class="lead">Tus cifras son confidenciales: solo las revisas con tu facilitador/a y el asesor de Fundación Chile. Con el grupo se comparten aprendizajes, ideas y acciones, nunca montos.</p>
+ <h3>Mi ruta de mejora</h3>
+ <div class="chips" data-r="ruta" data-o="A · Ordenar las cuentas|B · Cuidar y gestionar recursos"></div>
+ <p class="hint" data-c="rutaSug"></p>
+ <label class="f" for="a4mej">Mi mejora (la que marqué en el taller)</label>
+ <input type="text" id="a4mej" data-k="a4mej">
+
+ <h3>Bloque 2 · Resumen económico del último mes</h3>
+ <p class="hint">Usa las cifras del último mes de tu tabla «Mi historia económica». Revisa con tu registro de tres días que cada movimiento esté bien clasificado. <span data-c="reg3hint"></span></p>
+ <details class="ej"><summary>Ver el ejemplo resuelto: arrope de chañar</summary>
+  <p>Una familia elabora arrope de chañar y lo vende en la feria de su comuna. A: 160 frascos × $4.500 = $720.000. B: frascos, etiquetas, gas y traslado = $216.000. C: puesto en la feria y teléfono = $80.000. D = $424.000. E: 80 horas × $4.000 = $320.000. F = $104.000. G: de cada $10 quedan $7; $80.000 ÷ 7 × 10 ≈ $114.300 al mes (unos 26 frascos). H: 180 frascos = $810.000 − $243.000 − $80.000 = $487.000 antes de valorizar el trabajo.</p>
+  <div class="row"><button class="btn s" type="button" id="ejArrope">Probar con estas cifras</button></div>
+ </details>
+ <div class="g2">
+  <div><label class="f" for="ing">A. Ingresos del mes ($)</label><input type="number" inputmode="numeric" id="ing" data-k="ing"></div>
+  <div><label class="f" for="cv">B. Costos variables ($)</label><input type="number" inputmode="numeric" id="cv" data-k="cv"></div>
+  <div><label class="f" for="cf">C. Costos fijos del mes ($)</label><input type="number" inputmode="numeric" id="cf" data-k="cf"></div>
+  <div><label class="f" for="hrs">Horas trabajadas en el mes</label><input type="number" inputmode="decimal" id="hrs" data-k="hrs"></div>
+  <div><label class="f" for="vh">Valor hora ($)</label><input type="number" inputmode="numeric" id="vh" data-k="vh" placeholder="4000"></div>
+  <div><label class="f" for="pre">Precio de tu producto principal ($, opcional)</label><input type="number" inputmode="numeric" id="pre" data-k="pre"></div>
+  <div><label class="f" for="vex">Ventas esperadas el próximo mes ($)</label><input type="number" inputmode="numeric" id="vex" data-k="vex"></div>
+ </div>
+ <div class="panel"><div class="calc" id="calc"></div></div>
+ <p>Después de reconocer el trabajo, la empresa: <span class="verdict" data-c="verd">—</span></p>
+ <h3>Destino del período</h3>
+ <div class="g2">
+  <div><label class="f" for="dinv">Inversión ($)</label><input type="number" inputmode="numeric" id="dinv" data-k="dinv"></div>
+  <div><label class="f" for="dret">Retiros para la casa ($)</label><input type="number" inputmode="numeric" id="dret" data-k="dret"></div>
+  <div><label class="f" for="dres">Reserva ($)</label><input type="number" inputmode="numeric" id="dres" data-k="dres"></div>
+ </div>
+ <h3>Relacionamos la información con el funcionamiento de la empresa</h3>
+ <div class="g2">
+  <div><label class="f" for="mcn">El mayor costo de mi empresa es</label><input type="text" id="mcn" data-k="mcn"></div>
+  <div><label class="f" for="mcm">Monto de ese costo en el mes ($)</label><input type="number" inputmode="numeric" id="mcm" data-k="mcm"></div>
+ </div>
+ <p class="hint" data-c="mcTxt"></p>
+ <label class="f" for="a4lee">¿Qué me dice esta información sobre cómo funciona hoy la empresa?</label>
+ <textarea id="a4lee" data-k="a4lee" placeholder="Qué se sostiene bien, qué preocupa y qué decisiones podría orientar."></textarea>
+
+ <h3>¿Cómo está hoy?</h3>
+ <div id="hoy"></div>
+
+ <h3>Bloque 3 · Mi acción <small>marca lo que harás</small></h3>
+ <p class="hint">Completa la ruta que elegiste y elige al menos una acción de «Acordar y repartir». Los detalles van en tu Acción de Mejora, más abajo.</p>
+ <div id="acc"></div>
+ <label class="f" for="a4val">¿Qué valor o práctica de tu familia, comunidad o pueblo quieres que guíe cómo tu empresa usa, cuida y reparte lo que tiene y gana? ¿Cómo se expresará concretamente?</label>
+ <textarea id="a4val" data-k="a4val" placeholder="La reciprocidad, el trueque, el trabajo compartido, el descanso de la tierra…"></textarea>
+
+ <h3>Bloque 4 · Lo que puede dificultarlo</h3>
+ <div class="g2">
+  <div><label class="f" for="a4dif">¿Qué podría dificultar que lo implementes?</label><textarea id="a4dif" data-k="a4dif" placeholder="Tiempo, temporadas, ventas irregulares, falta de acuerdo…"></textarea></div>
+  <div><label class="f" for="a4man">¿Cómo podrías manejar esas dificultades?</label><textarea id="a4man" data-k="a4man"></textarea></div>
+  <div><label class="f" for="a4ret">La retroalimentación que me dio el grupo</label><textarea id="a4ret" data-k="a4ret"></textarea></div>
+  <div><label class="f" for="a4lle">¿Qué te llevas de esta sesión?</label><textarea id="a4lle" data-k="a4lle"></textarea></div>
+ </div>
+
+ <h2 style="margin-top:44px">Ficha de Acción de Mejora M4</h2>
+ <p class="lead">Esta es la parte que se escanea y se registra en el programa.</p>
+ <h3>A. Mapa de uso de recursos</h3>
+ <p class="hint">Tipo: económico, familiar, comunitario o de la naturaleza. Etapa: abastecer, producir, vender o administrar. Marca con ★ tu recurso crítico. <span data-c="critHint"></span></p>
+ <div class="scroll" data-t="mapa"></div>
+ <h3>B. Registro de acuerdos de redistribución</h3>
+ <p class="hint">Entre quiénes, qué establece (con montos) y cada cuánto se revisa.</p>
+ <div class="scroll" data-t="acuerdos"></div>
+ <h3>B.1 ¿Cuánto guardo y cómo reparto cada mes?</h3>
+ <div class="g2">
+  <div><label class="f" for="b1r">Reserva ($)</label><input type="number" inputmode="numeric" id="b1r" data-k="b1r"></div>
+  <div><label class="f" for="b1i">Inversión ($)</label><input type="number" inputmode="numeric" id="b1i" data-k="b1i"></div>
+  <div><label class="f" for="b1c">Casa ($)</label><input type="number" inputmode="numeric" id="b1c" data-k="b1c"></div>
+  <div><label class="f" for="b1m">Comunidad</label><input type="text" id="b1m" data-k="b1m" placeholder="aporte, trueque, fiesta, apoyo a otros"></div>
+ </div>
+ <p class="hint" data-c="b1Txt"></p>
+ <h3>C. Decisión inicial de mejora</h3>
+ <div class="g2">
+  <div><label class="f" for="creg">Registra (quién y dónde)</label><input type="text" id="creg" data-k="creg"></div>
+  <div><label class="f" for="crev">Revisa</label><input type="text" id="crev" data-k="crev"></div>
+ </div>
+ <label class="f">Cada</label>
+ <div class="chips" data-r="ccada" data-o="semana|quincena|mes"></div>
+ <label class="f" for="cdec">Mi decisión de mejora es…</label>
+ <textarea id="cdec" data-k="cdec" placeholder="Qué harás, con qué recurso, cuánto y cada cuánto."></textarea>
+ <ul class="chk" id="decChk"></ul>
+ <div class="row"><button class="btn" type="button" id="askM4" hidden>Pedir sugerencias al asistente</button></div>
+ <div class="out" id="outM4" hidden></div>
+ <h3>D. Mi compromiso</h3>
+ <div class="g2">
+  <div><label class="f" for="dres2">Responsable</label><input type="text" id="dres2" data-k="dresp"></div>
+  <div><label class="f" for="dini">Empiezo el</label><input type="date" id="dini" data-k="dini"></div>
+  <div><label class="f" for="dacom">Quién acompaña</label><input type="text" id="dacom" data-k="dacom" placeholder="Alguien de la familia o comunidad"></div>
+  <div><label class="f" for="drev">Fecha de revisión</label><input type="date" id="drev" data-k="drev"></div>
+ </div>
+ <div class="panel"><b>Funcionó si…</b><div id="funciono"></div></div>
+ <h3>E. Seguimiento durante tres días <small>después de la sesión</small></h3>
+ <p class="hint">Los costos fijos no se anotan por día: súmalos completos en el cierre del mes.</p>
+ <div id="segA"><b>Ruta A</b><div class="scroll" data-t="segA"></div></div>
+ <div id="segB"><b>Ruta B</b><div class="scroll" data-t="segB"></div></div>
+ <b>A+B · Acordar y repartir</b><div class="scroll" data-t="segAB"></div>
+</section>
+
+<!-- M5 TALLER -->
+<section id="m5-taller">
+ <h2>Ficha del taller M5 · Elementos de mi propuesta de valor</h2>
+ <p class="lead">Es el punto de partida de la asesoría y requisito para ingresar, también si no asististe al taller.</p>
+ <h3>Paso 1 · Situación inicial</h3>
+ <p class="hint">Si otra persona del programa te preguntara «¿y ustedes qué hacen?», ¿qué le responderías ahora, en una o dos frases?</p>
+ <textarea id="p1" data-k="p1" aria-label="Situación inicial"></textarea>
+ <h3>Paso 2 · El sentido de mi empresa</h3>
+ <p class="hint">¿Por qué existe mi empresa y qué busca lograr? Considera los objetivos de quienes la integran y, si es relevante, sus aportes al entorno.</p>
+ <textarea id="p2" data-k="p2" aria-label="El sentido de mi empresa"></textarea>
+ <h3>Paso 3 · Elementos de mi propuesta de valor</h3>
+ <p class="hint">Describe cada elemento tal como es hoy en tu empresa.</p>
+ <details class="ej"><summary>Ejemplo: Conservas de Tierra Amarilla</summary>
+  <p>Una empresa familiar colla prepara conservas de frutos del valle. <b>Producto</b>: la conserva. <b>Utilidad</b>: la familia compradora disfruta un sabor del valle todo el año sin viajar. <b>Diferenciación</b>: frutos cosechados por productores conocidos de la zona, respetando los tiempos de cosecha.</p>
+  <p>Mira la oferta desde el cliente: ¿qué tarea o necesidad quiere resolver?, ¿qué le complica resolverla hoy?, ¿qué resultado espera al final?</p>
+ </details>
+ <div id="p3"></div>
+ <h3>Paso 4 · Necesidad u oportunidad detectada</h3>
+ <div class="g2">
+  <div><label class="f" for="p4n">¿Qué necesidad del entorno o de los clientes no está atendiendo bien mi empresa?</label><textarea id="p4n" data-k="p4n"></textarea></div>
+  <div><label class="f" for="p4c">¿Cómo lo sé? (algo que me dijeron, ventas, consultas, lo que observé)</label><textarea id="p4c" data-k="p4c"></textarea></div>
+ </div>
+ <h3>Paso 5 · Elementos a fortalecer o ajustar <small>hasta tres, en orden de prioridad</small></h3>
+ <div class="scroll" data-t="p5"></div>
+ <label class="f" for="p5acc">De los tres, ¿cuál es el prioritario? Nombre de la acción de mejora que quieres desarrollar en la asesoría</label>
+ <input type="text" id="p5acc" data-k="p5acc">
+</section>
+
+<!-- M5 ASESORIA -->
+<section id="m5-asesoria">
+ <h2>Asesoría M5 · Propuesta de valor ajustada</h2>
+ <p class="lead">Acción de Mejora 5 de 7. Se entrega completa al cierre de la sesión. Ajustar tu oferta también es innovar.</p>
+ <h3>1.1 Lo que traigo del taller</h3>
+ <p class="hint">Se llena con tu Ficha del taller. Marca si cada elemento sigue vigente.</p>
+ <div id="vig"></div>
+ <h3>1.2 Desde el taller hasta hoy</h3>
+ <div class="chips" data-c2="mom" data-o="Ventas estables con los mismos clientes|Crecimiento o llegada de nuevos clientes|Cambios en la oferta (nuevos productos o servicios)|Cambios en el entorno (temporada, competencia, clima, normativa, comunidad)"></div>
+ <label class="f" for="momq">¿Qué cambió desde que comenzaste a ofrecer tu producto o servicio?</label>
+ <textarea id="momq" data-k="momq"></textarea>
+
+ <h3>2.1 Lectura del entorno</h3>
+ <div class="scroll" data-t="ent"></div>
+ <h3>2.2 Atributos estratégicos que podemos fortalecer</h3>
+ <p class="hint">Mantener: cumple los cuatro criterios. Fortalecer: real, valorado y distintivo, pero hoy no siempre lo cumples. Ajustar: valorado, pero no puedes sostenerlo todo el tiempo. Dejar de destacar: no es verificable o no te distingue.</p>
+ <div class="scroll" data-t="atr"></div>
+ <h3>2.3 Referentes culturales o territoriales que decidimos incorporar</h3>
+ <p class="hint">Pertenencia: ¿es parte real de nuestra historia o vínculo con el territorio? Acuerdo: si es un saber colectivo, ¿quienes lo comparten están de acuerdo con su uso comercial? Veracidad: ¿podemos sostenerlo sin exagerar? Reciprocidad: ¿qué reconocimiento o retribución corresponde? Decisión propia: ¿qué decidimos compartir y qué cuidar?</p>
+ <div class="scroll" data-t="ref"></div>
+ <h3>2.4 Pertinencia y coherencia</h3>
+ <div id="pert"></div>
+ <label class="f" for="brech">Brechas de pertinencia o coherencia que ve el grupo</label>
+ <textarea id="brech" data-k="brech"></textarea>
+ <h3>3 · Ajustes que propone el grupo y que decido tomar</h3>
+ <textarea id="ajus" data-k="ajus" aria-label="Ajustes que decido tomar"></textarea>
+
+ <h2 style="margin-top:44px">Ficha de Acción de Mejora M5</h2>
+ <details class="ej"><summary>Ver el ejemplo resuelto: «Mar de Chañaral» (empresa ficticia)</summary>
+  <p><b>Oferta</b>: antes, un paseo de dos horas; después, paseo de 1 hora (familias) y de 2 horas (agencias), con relato del oficio. Porque las familias pedían recorridos más cortos.</p>
+  <p><b>Clientes</b>: antes, turistas en general; después, familias con niños y agencias con reservas confirmadas.</p>
+  <p><b>Atributos</b>: antes, precio bajo; después, la experiencia del patrón y el relato propio de la caleta. Competir por precio no era sostenible.</p>
+  <p><b>Referentes</b>: antes no se mencionaban; después, oficio familiar y cocina local, con acuerdo y beneficio para la comunidad.</p>
+  <p><b>Paso 3</b>: «Para familias y visitantes que quieren conocer el mar de Chañaral de Aceituno de manera segura y cercana, Mar de Chañaral ofrece paseos en bote de una y dos horas guiados por un patrón con más de 20 años de oficio, que comparte cómo su familia ha vivido y trabajado en esta costa. Coordinamos con familias de la caleta para que la visita incluya su cocina, de modo que lo que genera el turismo también quede en la comunidad.»</p>
+  <p><b>Paso 5</b>: probar el paseo familiar los fines de semana de enero. Responsables: Hernán y Paula. Plazo: 31 de enero. Indicador: familias atendidas (meta: 8) y comentarios positivos.</p>
+ </details>
+ <h3>Paso 2 · Nuestra propuesta de valor: antes y después</h3>
+ <p class="hint">Completa ANTES en el Bloque 1 y DESPUÉS y ¿POR QUÉ? en el Bloque 3. Si un elemento no cambia, escribe «se mantiene».</p>
+ <div class="row"><button class="btn s" type="button" id="traer">Traer ANTES desde mi Ficha del taller</button></div>
+ <div class="scroll" id="ad"></div>
+ <h3>Paso 3 · Nuestra propuesta de valor ajustada</h3>
+ <p class="hint">Completa las piezas y el asistente arma la frase. Después puedes corregirla con tus palabras.</p>
+ <div class="g2">
+  <div><label class="f" for="q_cli">Para… (clientes o destinatarios)</label><input type="text" id="q_cli" data-k="q_cli"></div>
+  <div><label class="f" for="q_nec">que… (necesidad del entorno)</label><input type="text" id="q_nec" data-k="q_nec"></div>
+  <div><label class="f" for="q_ofe">ofrece… (producto o servicio)</label><input type="text" id="q_ofe" data-k="q_ofe"></div>
+  <div><label class="f" for="q_uti">que… (utilidad principal)</label><input type="text" id="q_uti" data-k="q_uti"></div>
+  <div><label class="f" for="q_atr">Nos distingue… (atributos verificables)</label><input type="text" id="q_atr" data-k="q_atr"></div>
+  <div><label class="f" for="q_ref">vinculado a… (referente acordado, si corresponde)</label><input type="text" id="q_ref" data-k="q_ref"></div>
+ </div>
+ <div class="out" data-c="frase"></div>
+ <div class="row"><button class="btn s" type="button" id="usarFrase">Usar esta frase como mi propuesta</button></div>
+ <label class="f" for="pv">Mi propuesta de valor ajustada (una o dos frases)</label>
+ <textarea id="pv" data-k="pv"></textarea>
+ <p><b>¿Propuesta de valor o eslogan?</b> Marca cada condición que cumple tu propuesta:</p>
+ <div class="chips" data-c2="pvchk" data-o="Dice qué ofrecemos|Dice para quién|Dice qué necesidad atiende o para qué sirve|Nombra atributos verificables que nos distinguen|Incluye referentes con acuerdo y sin exagerar|Un cliente la entiende sin explicación adicional"></div>
+ <div class="row"><button class="btn" type="button" id="askM5" hidden>Pedir una revisión al asistente</button></div>
+ <div class="out" id="outM5" hidden></div>
+ <h3>Paso 4 · Canvas simplificado</h3>
+ <div class="g2">
+  <div><label class="f" for="cs">Segmentos de clientes</label><textarea id="cs" data-k="cs" placeholder="¿A quién le sirve mi oferta?"></textarea></div>
+  <div><label class="f" for="cp">Propuesta de valor (frase corta)</label><textarea id="cp" data-k="cp" placeholder="¿Qué les ofrezco y por qué me eligen?"></textarea></div>
+  <div><label class="f" for="cc">Canales</label><textarea id="cc" data-k="cc" placeholder="Feria, WhatsApp, agencias, tiendas…"></textarea></div>
+  <div><label class="f" for="ci">Fuentes de ingresos</label><textarea id="ci" data-k="ci" placeholder="Contado, transferencia, anticipo, por temporada"></textarea></div>
+ </div>
+ <h3>Paso 5 · Plan de implementación · una iniciativa priorizada</h3>
+ <div class="g2">
+  <div><label class="f" for="pa">Acción</label><textarea id="pa" data-k="pa" placeholder="Ej.: probar el paseo familiar de una hora los fines de semana de enero"></textarea></div>
+  <div><label class="f" for="pr">Responsable</label><input type="text" id="pr" data-k="pr"></div>
+  <div><label class="f" for="pp">Plazo</label><input type="date" id="pp" data-k="pp"></div>
+  <div><label class="f" for="ph">¿Cómo sabré que lo hice?</label><textarea id="ph" data-k="ph" placeholder="Fotos, registro de pedidos, acta, comentarios de clientes"></textarea></div>
+  <div><label class="f" for="pind">Indicador de seguimiento (con meta)</label><textarea id="pind" data-k="pind" placeholder="Ej.: atender al menos 8 familias y recoger sus comentarios"></textarea></div>
+ </div>
+ <h3>¿Cómo sé que lo logré?</h3>
+ <div id="logro"></div>
+</section>
+
+<!-- ENTREGA -->
+<section id="entrega">
+ <h2>Revisa y entrega tus fichas</h2>
+ <p class="lead">Aquí ves qué te falta. Cuando esté listo, copia el texto o descarga la ficha para pasarla a la versión impresa. Recuerda: firmas la ficha impresa con tu facilitador/a.</p>
+ <div class="kpis" id="faltas"></div>
+ <label class="f" for="cual">¿Qué ficha quieres ver?</label>
+ <select id="cual"><option value="m4t">M4 · Tarea de tres días</option><option value="m4f">M4 · Ficha del taller</option><option value="m4a">M4 · Acción de Mejora (Mapa de uso de recursos)</option><option value="m5f">M5 · Ficha del taller</option><option value="m5a">M5 · Acción de Mejora 5 de 7 (Propuesta ajustada)</option></select>
+ <div class="row">
+  <button class="btn p" type="button" id="copiar">Copiar texto</button>
+  <button class="btn" type="button" id="bajar" hidden>Descargar ficha</button>
+  <span id="msg" role="status"></span>
+ </div>
+ <div class="out" id="vista"></div>
+ <h3>Llevar mis datos a otro dispositivo</h3>
+ <p class="hint">Copia tu respaldo y pégalo en el mismo asistente en el otro teléfono o computador. Contiene tus cifras: compártelo solo contigo mismo/a.</p>
+ <div class="row">
+  <button class="btn s" type="button" id="resp">Copiar mi respaldo</button>
+  <button class="btn s" type="button" id="rest">Restaurar desde un respaldo</button>
+  <button class="btn s" type="button" id="borrar">Borrar todo</button>
+ </div>
+ <div id="restBox" hidden><textarea id="restTxt" aria-label="Pega aquí tu respaldo"></textarea><div class="row"><button class="btn p" type="button" id="restOk">Restaurar</button></div></div>
+ <div id="borrarBox" hidden class="warn">¿Seguro? Se borra todo lo escrito en este dispositivo. <button class="btn" type="button" id="borrarOk">Sí, borrar todo</button> <button class="btn s" type="button" id="borrarNo">Cancelar</button></div>
+</section>
+
+</div></main>
+<footer class="band"><div class="wrap">Herramienta de apoyo para completar las tareas del Programa Formativo para Empresas Indígenas, Macrozona 3, nivel Brote. Basada en los cuadernillos y guías de asesoría de los Módulos 4 y 5. No reemplaza la ficha impresa ni la revisión de tu facilitador/a. Los ejemplos de empresas son ficticios, como en los materiales.</div></footer>
+
+<script>
+{
+const KEY='lc-brote-v1';
+const TABS=[['inicio','Mi empresa'],['m4-tarea','M4 · Tarea 3 días'],['m4-taller','M4 · Ficha taller'],['m4-asesoria','M4 · Asesoría'],['m5-taller','M5 · Ficha taller'],['m5-asesoria','M5 · Asesoría'],['entrega','Entregar']];
+let S={};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n=v=>{const x=parseFloat(String(v??'').replace(',','.'));return isFinite(x)?x:0};
+const has=v=>Array.isArray(v)?v.length>0:String(v??'').trim()!=='';
+const $f=v=>(v<0?'−$':'$')+Math.round(Math.abs(v)).toLocaleString('es-CL');
+let saveT;
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},250)}
+
+/* ---- table definitions ---- */
+const T={
+ reg3:{min:6,cols:[['fecha','Fecha','date'],['mov','Movimiento'],['rec','Recurso usado (cantidad)'],['ing','Ingreso $','num'],['cv','Costo variable $','num'],['cf','Costo fijo $','num'],['inv','Inversión $','num'],['casa','De la casa $','num']]},
+ regB:{min:3,fixed:1,lab:'Día',cols:[['uso','Cuánto se usó'],['per','Cuánto se perdió'],['cos','Cuánto costó $','num']]},
+ mapa:{min:4,cols:[['star','★','star'],['rec','Recurso'],['tipo','Tipo','sel','|Económico|Familiar|Comunitario|De la naturaleza'],['etapa','Etapa','sel','|Abastecer|Producir|Vender|Administrar'],['cuanto','Cuánto uso o gasto (semana o mes)'],['prac','Práctica actual de gestión'],['acu','Acuerdo asociado']]},
+ acuerdos:{min:2,cols:[['acu','Acuerdo'],['quien','Entre quiénes'],['que','Qué establece (con montos)'],['rev','Cómo y cada cuánto se revisa']]},
+ segA:{min:3,fixed:1,lab:'Día',cols:[['todo','¿Anoté todo?','sel','|Sí|No'],['ent','Entró $','num'],['sal','Salió $','num'],['que','Quedó $','num'],['ret','Retiro casa $','num'],['cv','Costos variables $','num']]},
+ segB:{min:3,fixed:1,lab:'Día',cols:[['cant','Cantidad usada'],['lim','¿Respeté el límite?','sel','|Sí|No'],['per','Pérdida o desperdicio'],['cos','Costo $','num'],['aho','Ahorro $','num'],['obs','Observación']]},
+ segAB:{min:3,fixed:1,lab:'Día',cols:[['que','Quedó $','num'],['ret','Retiro casa $','num'],['res','Reserva $','num'],['apo','Aporte o uso compartido'],['res2','¿Se respetó el acuerdo?','sel','|Sí|No'],['obs','Observación']]},
+ p5:{min:3,fixed:1,lab:'Orden',cols:[['comp','Componente','sel','|Oferta|Clientes|Vínculo territorial y comunitario'],['elem','Elemento o parte de mi propuesta'],['dec','Decisión inicial','sel','|Fortalecer|Ajustar'],['por','¿Por qué? Razones']]},
+ ent:{min:3,cols:[['nec','Necesidad del entorno'],['quien','¿Quién la tiene?','sel','|Cliente|Usuario|Comunidad'],['evi','Evidencia: ¿cómo lo sé?'],['atiende','¿Nuestra oferta la atiende?','sel','|Sí|En parte|No']]},
+ atr:{min:3,cols:[['a','Atributo actual'],['real','Real y verificable','sel','|Sí|No'],['val','Valorado por los clientes','sel','|Sí|No'],['dis','Nos distingue','sel','|Sí|No'],['sos','Podemos sostenerlo','sel','|Sí|No'],['sug','Sugerencia','calc'],['dec','Decisión','sel','|Mantener|Fortalecer|Ajustar|Dejar de destacar']]},
+ ref:{min:2,cols:[['r','Referente territorial, cultural o comunitario'],['hoy','¿Cómo está presente hoy?'],['cri','Criterios que cumple','multi','Pertenencia|Acuerdo|Veracidad|Reciprocidad|Decisión propia'],['inc','¿Lo incorporamos?','sel','|Sí|No|Conversar antes']]}
+};
+const rows=t=>{const d=T[t];let a=S['t_'+t];if(!Array.isArray(a))a=S['t_'+t]=[];while(a.length<d.min)a.push({});return a};
+function sugAtr(r){if(!r.real||!r.val||!r.dis||!r.sos)return'';if(r.real==='No'||r.dis==='No'||r.val==='No')return'Dejar de destacar';if(r.sos==='No')return'Fortalecer o Ajustar';return'Mantener'}
+function cell(t,i,r,c){const[k,l,ty,o]=c,id=`${t}_${i}_${k}`,v=r[k]??'';
+ if(ty==='star')return`<input type="radio" name="${t}_star" id="${id}" data-t="${t}" data-i="${i}" data-c="${k}" ${v?'checked':''} aria-label="Recurso crítico" style="width:22px;height:22px;accent-color:var(--red)">`;
+ if(ty==='sel')return`<select id="${id}" data-t="${t}" data-i="${i}" data-c="${k}" aria-label="${esc(l)}">${o.split('|').map(x=>`<option ${x===v?'selected':''} value="${esc(x)}">${x||'—'}</option>`).join('')}</select>`;
+ if(ty==='calc')return`<b data-sug="${t}_${i}">${esc(sugAtr(r))}</b>`;
+ if(ty==='multi'){const a=Array.isArray(v)?v:[];return`<div class="chips">${o.split('|').map(x=>`<label><input type="checkbox" data-t="${t}" data-i="${i}" data-c="${k}" value="${esc(x)}" ${a.includes(x)?'checked':''}>${x}</label>`).join('')}</div>`}
+ return`<input id="${id}" type="${ty==='num'?'number':ty==='date'?'date':'text'}" ${ty==='num'?'inputmode="numeric"':''} data-t="${t}" data-i="${i}" data-c="${k}" value="${esc(v)}" aria-label="${esc(l)}">`}
+function renderT(t){const d=T[t],a=rows(t);
+ const h=`<table class="stack"><thead><tr>${d.fixed?`<th>${d.lab}</th>`:''}${d.cols.map(c=>`<th>${c[1]}</th>`).join('')}${d.fixed?'':'<th></th>'}</tr></thead><tbody>${a.map((r,i)=>`<tr>${d.fixed?`<td><b>${i+1}</b></td>`:''}${d.cols.map(c=>`<td>${cell(t,i,r,c)}</td>`).join('')}${d.fixed?'':`<td><button class="btn s" type="button" data-del="${t}" data-i="${i}" aria-label="Quitar fila">×</button></td>`}</tr>`).join('')}</tbody></table>${d.fixed?'':`<div class="row"><button class="btn s" type="button" data-add="${t}">+ Agregar fila</button></div>`}`;
+ $$(`[data-t="${t}"]:not(input):not(select)`).forEach(el=>{if(el.tagName==='DIV')el.innerHTML=h})}
+
+/* ---- static generated blocks ---- */
+const CUENTAS=['Se registran ingresos y gastos de forma ordenada','Se distinguen costos fijos y costos variables','Se separa el dinero de la casa del dinero de la empresa','Se anotan las inversiones aparte de los costos del mes','Se calcula el resultado del mes (ingresos − costos variables − costos fijos)','Se valorizan las horas de trabajo de las personas socias o de la familia','Se revisa el registro antes de decidir una compra, un pedido o un precio','Está definido quién registra y quién revisa la información'];
+const MAPAT=['Económicos (dinero, equipos, local, vehículo)','Lo que provee la naturaleza (agua, tierra, plantas, animales, mar)','Familiares (tiempo, oficio, saberes)','Comunitarios (organización, proveedores, espacios compartidos)'];
+const OPA=['Registrar ingresos y gastos cada semana','Separar costos fijos y variables','Separar el dinero de la casa','Valorizar las horas de trabajo','Definir quién registra y quién revisa'];
+const OPB=['Fijar un límite de uso de un recurso','Comprar según pedidos','Programar la mantención','Reducir la dependencia de un proveedor o cliente'];
+const OPAB=['Acordar el destino de las ganancias','Crear una reserva','Acordar el uso de un recurso compartido','Acordar un aporte a la comunidad'];
+const HOY=[['A · Ordenar las cuentas',[['h_a1','Hoy','no anoto|anoto a veces|anoto todo'],['h_a2','El dinero de la casa y el de la empresa','están mezclados|están separados'],['h_a3','Cuánto le queda a la empresa cada mes','no lo sé|lo sé aproximadamente|lo sé con exactitud']],['h_a4','Lo que hoy me cuesta','No distingo costos fijos y variables|No valorizo las horas de trabajo|Nadie revisa el registro']],
+ ['B · Cuidar y gestionar recursos',[['h_b3','¿Hay un límite de uso acordado?','Sí|No'],['h_b4','¿Dependo de un solo proveedor o cliente?','Sí|No']],null,[['h_b1','Cuánto se pierde o desperdicia'],['h_b2','Cuánto me cuesta en dinero en tres días ($)']]],
+ ['A+B · Acordar y repartir',[['h_c1','Retiro para la casa','no está definido|varía cada mes|es un monto fijo'],['h_c2','Caja, sobre o cuenta solo para la empresa','no tengo|sí tengo'],['h_c3','Lo que queda se reparte (casa, reserva, comunidad)','no lo he conversado|hay un acuerdo de palabra|hay un acuerdo anotado'],['h_c4','Reserva para meses bajos o imprevistos','no tengo|a veces guardo|guardo cada mes'],['h_c5','Aporte o retribución a la comunidad o al territorio','no lo hago|a veces|está acordado']],['h_c6','Lo que hoy me cuesta','No hay acuerdo escrito sobre un recurso compartido|No se revisan los acuerdos entre socias/os|No sé cuánto destino a la comunidad']]];
+const ACC=[['acA','A · Ordenar las cuentas','Anotar cada movimiento el mismo día|Hacer un cierre cada semana: cuánto entró, salió y quedó|Tener una caja, sobre o cuenta solo para la empresa|Clasificar cada gasto como costo fijo o variable|Valorizar las horas de trabajo a $4.000 por hora|Revisar el registro antes de cada compra grande, pedido o cambio de precio'],
+ ['acB','B · Cuidar y gestionar recursos (economía circular)','Comprar solo lo que voy a usar, según pedidos o ventas|Fijar un límite de uso semanal de un recurso|Reutilizar o reaprovechar materiales o residuos|Hacer mantención periódica de herramientas, equipos o instalaciones|Respetar los tiempos de descanso de la tierra, los pastos o el sector de recolección|Buscar un segundo proveedor o cliente|Anotar el uso de lo que cuido dentro del registro económico'],
+ ['acAB','A+B · Acordar y repartir (reciprocidad)','Definir un retiro mensual fijo para la casa|Crear una reserva mensual para meses bajos o imprevistos|Acordar cómo reparto lo que queda cada mes: casa, empresa, reserva y comunidad|Acordar con otras personas el uso compartido de un recurso y cómo lo devuelvo|Acordar un aporte a la comunidad o al territorio|Anotar los acuerdos y revisarlos periódicamente con las personas socias|Revisar el registro antes de repartir lo que quedó|Guardar en la reserva una parte de los meses buenos para los meses bajos']];
+const FUN={A:'Al final del mes sé cuánto quedó y no mezclo la plata de la casa con la de la empresa. Reparto lo que quedó según lo acordado.',B:'Uso o pierdo menos que hoy, anoto cuánto ahorro y comparto lo que cuido según el acuerdo.',AB:'Reparto lo que queda según el acuerdo anotado, guardo en la reserva lo acordado y cumplo el aporte a la comunidad o el acuerdo de uso compartido. Reviso el registro antes de decidir una compra, un pedido o un precio.'};
+const P3=[['OFERTA',[['o_pro','Producto o servicio','¿Qué ofrece mi empresa?'],['o_uti','Utilidad','¿Qué necesidad atiende o qué problema resuelve?'],['o_dif','Diferenciación','¿Qué hace distinta a mi empresa de otras parecidas?']]],
+ ['CLIENTES',[['c_tip','Tipos de clientes o destinatarios','Comunidad local, turistas, intermediarios o tiendas, instituciones…'],['c_val','Lo que valora cada tipo de cliente','¿Por qué eligen mi empresa?']]],
+ ['VÍNCULO TERRITORIAL Y COMUNITARIO',[['v_ent','Relación con el entorno','¿Qué necesidad o característica del territorio se relaciona con mi oferta?'],['v_com','Relación con la comunidad','¿Con quiénes trabaja mi empresa o a quiénes beneficia?'],['v_atr','Atributos identitarios y territoriales','Saberes, técnicas, materias primas, historia o lengua presentes en lo que ofrezco']]]];
+const PERT=['Responde a necesidades reales del entorno y de nuestros clientes','Es adecuada a nuestra etapa: podemos cumplir lo que prometemos con los recursos actuales','Considera temporadas y cambios del contexto (clima, turismo, cosecha, comunidad)','Es coherente con lo que la empresa ofrece y decidió comunicar','Es coherente con el sentido de nuestra empresa','Si incorporamos referentes, son pertinentes, veraces y respetan los acuerdos','Sus atributos son verificables y nos distinguen','Un cliente la entiende sin explicación adicional'];
+const AD=[['ofe','Oferta'],['cli','Clientes y lo que necesitan'],['atr','Atributos'],['ref','Referentes territoriales y comunitarios']];
+const LOGRO=['Examiné la pertinencia de mi propuesta de valor según las necesidades del entorno y el contexto de mi empresa','Detecté atributos de mi oferta que pueden fortalecerse o modificarse','Incorporé referentes territoriales y comunitarios relevantes, cuando corresponde','Reorganicé los elementos de mi propuesta de valor según su coherencia con el contexto, la identidad y el entorno'];
+
+const radio=(k,o,cls='')=>`<div class="chips ${cls}">${o.split('|').map(x=>`<label><input type="radio" name="${k}" data-k="${k}" value="${esc(x)}">${x}</label>`).join('')}</div>`;
+const checks=(k,o)=>`<div class="chips">${o.split('|').map(x=>`<label><input type="checkbox" data-k2="${k}" value="${esc(x)}">${x}</label>`).join('')}</div>`;
+function build(){
+ $$('[data-r]').forEach(el=>el.outerHTML=radio(el.dataset.r,el.dataset.o));
+ $$('[data-c2]').forEach(el=>el.outerHTML=checks(el.dataset.c2,el.dataset.o));
+ $('#cuentas').innerHTML=CUENTAS.map((q,i)=>`<label class="f">${q}</label>${radio('cu'+i,'Sí|A veces|No')}`).join('');
+ $('#mapaT').innerHTML=MAPAT.map((q,i)=>`<div class="panel"><b>${q}</b><div class="g2"><div><label class="f">¿Se usa?</label>${radio('mu'+i,'Sí|No')}</div><div><label class="f">¿En qué etapa?</label>${checks('me'+i,'Abastecer|Producir|Vender|Administrar')}</div><div><label class="f">¿Se registra su uso?</label>${radio('mr'+i,'Sí|No')}</div><div><label class="f">¿Hay un acuerdo de uso?</label>${radio('ma'+i,'Sí|No')}</div></div></div>`).join('');
+ const opsel=(k,x)=>`<label style="display:flex;gap:10px;align-items:center;margin:6px 0"><select data-k="${k}" style="width:76px" aria-label="Prioridad de ${esc(x)}"><option value=""></option><option>1</option><option>2</option><option>3</option></select>${x}</label>`;
+ $('#opps').innerHTML=`<div class="g2"><div class="panel"><b>Ruta A · Ordenar las cuentas</b>${OPA.map((x,i)=>opsel('opA'+i,x)).join('')}</div><div class="panel"><b>Ruta B · Cuidar y gestionar recursos</b>${OPB.map((x,i)=>opsel('opB'+i,x)).join('')}</div></div><div class="panel"><b>Para ambas rutas · Acordar y repartir</b> (marca al menos uno)${checks('opAB',OPAB.join('|'))}</div>`;
+ $('#hoy').innerHTML=HOY.map(([t,rs,ck,tx])=>`<div class="panel"><b>${t}</b>${(tx||[]).map(([k,l])=>`<label class="f" for="${k}">${l}</label><input type="text" id="${k}" data-k="${k}">`).join('')}${rs.map(([k,l,o])=>`<label class="f">${l}</label>${radio(k,o)}`).join('')}${ck?`<label class="f">${ck[1]}</label>${checks(ck[0],ck[2])}`:''}</div>`).join('');
+ $('#acc').innerHTML=ACC.map(([k,t,o])=>`<div class="panel" data-acc="${k}"><b>${t}</b>${checks(k,o)}</div>`).join('');
+ $('#p3').innerHTML=P3.map(([t,fs])=>`<div class="panel"><b>${t}</b>${fs.map(([k,l,h])=>`<label class="f" for="${k}">${l}</label><textarea id="${k}" data-k="${k}" placeholder="${esc(h)}"></textarea>`).join('')}</div>`).join('');
+ $('#pert').innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Nuestra propuesta de valor…</th><th>Respuesta</th></tr></thead><tbody>${PERT.map((q,i)=>`<tr><td>${q}</td><td>${radio('pe'+i,'Sí|En parte|No|No aplica')}</td></tr>`).join('')}</tbody></table></div>`;
+ $('#ad').innerHTML=`<table class="stack"><thead><tr><th>Elemento</th><th>Antes (versión inicial)</th><th>Después (versión ajustada)</th><th>¿Por qué cambiamos?</th></tr></thead><tbody>${AD.map(([k,l])=>`<tr><td><b>${l}</b></td>${['a','d','p'].map(s=>`<td><textarea data-k="ad_${s}_${k}" id="ad_${s}_${k}" aria-label="${l}"></textarea></td>`).join('')}</tr>`).join('')}</tbody></table>`;
+ $('#logro').innerHTML=LOGRO.map((q,i)=>`<label class="f">${i+1}. ${q}</label>${radio('lo'+i,'Logrado|En camino')}`).join('');
+ $('#funciono').innerHTML=['A','B','AB'].map(r=>`<p data-fun="${r}"><b>${r==='AB'?'A+B':r}</b> · ${FUN[r]}</p>`).join('');
+ Object.keys(T).forEach(renderT);
+}
+
+/* ---- bind values into DOM ---- */
+function fill(){
+ $$('[data-k]').forEach(el=>{const v=S[el.dataset.k];if(el.type==='radio')el.checked=v===el.value;else el.value=v??''});
+ $$('[data-k2]').forEach(el=>{const a=S[el.dataset.k2];el.checked=Array.isArray(a)&&a.includes(el.value)});
+ Object.keys(T).forEach(renderT);
+}
+
+document.addEventListener('input',e=>{const el=e.target;
+ if(el.dataset.k){if(el.type==='radio'){if(el.checked)S[el.dataset.k]=el.value}else S[el.dataset.k]=el.value}
+ else if(el.dataset.k2){const k=el.dataset.k2;let a=Array.isArray(S[k])?S[k]:[];a=a.filter(x=>x!==el.value);if(el.checked)a.push(el.value);S[k]=a}
+ else if(el.dataset.t&&el.dataset.c){const t=el.dataset.t,r=rows(t)[+el.dataset.i],c=el.dataset.c,col=T[t].cols.find(x=>x[0]===c);
+  if(col[2]==='star'){rows(t).forEach(x=>delete x.star);r.star=1}
+  else if(col[2]==='multi'){let a=Array.isArray(r[c])?r[c]:[];a=a.filter(x=>x!==el.value);if(el.checked)a.push(el.value);r[c]=a}
+  else r[c]=el.value;
+  if(t==='atr'){const b=$(`[data-sug="atr_${el.dataset.i}"]`);if(b)b.textContent=sugAtr(r)}}
+ else return;
+ save();upd();
+});
+document.addEventListener('change',e=>{if(e.target.matches('select,input[type=radio],input[type=checkbox],input[type=date]'))e.target.dispatchEvent(new Event('input',{bubbles:true}))},true);
+document.addEventListener('click',e=>{const a=e.target.closest('[data-add]'),d=e.target.closest('[data-del]');
+ if(a){rows(a.dataset.add).push({});renderT(a.dataset.add);save();upd()}
+ if(d){const t=d.dataset.del,r=rows(t);r.splice(+d.dataset.i,1);renderT(t);save();upd()}});
+
+/* ---- computed ---- */
+const set=(k,v)=>$$(`[data-c="${k}"]`).forEach(el=>el.textContent=v);
+function ruta(){if(S.ruta)return S.ruta[0];for(let i=0;i<OPA.length;i++)if(S['opA'+i]==='1')return'A';for(let i=0;i<OPB.length;i++)if(S['opB'+i]==='1')return'B';return''}
+function rutaTaller(){for(let i=0;i<OPA.length;i++)if(S['opA'+i]==='1')return'A';for(let i=0;i<OPB.length;i++)if(S['opB'+i]==='1')return'B';return''}
+function money(){const A=n(S.ing),B=n(S.cv),C=n(S.cf),D=A-B-C,vh=S.vh===''||S.vh==null?4000:n(S.vh),E=n(S.hrs)*vh,F=D-E,m=A>0?(A-B)/A*10:0,G=m>0?C/m*10:null,V=n(S.vex),H=V-(A>0?V*B/A:0)-C;return{A,B,C,D,vh,E,F,m,G,V,H}}
+function upd(){
+ const r=ruta(),rt=rutaTaller();
+ set('rutaTxt',rt?(rt==='A'?'Ruta A · Ordenar las cuentas':'Ruta B · Cuidar y gestionar recursos'):'todavía no numeras tu prioridad 1 en la Ficha del taller');
+ set('rutaSug',rt?`Según tu Ficha del taller, tu prioridad 1 es la Ruta ${rt}.`:'Si ya llenaste tu Ficha del taller M4, numera tu prioridad 1 para que el asistente lo detecte.');
+ if(!S.ruta&&rt){/* show suggestion only */}
+ // reg3 totals
+ const rg=rows('reg3'),sum=k=>rg.reduce((s,x)=>s+n(x[k]),0);
+ const tot=[['Ingresos','ing'],['Costos variables','cv'],['Costos fijos','cf'],['Inversión','inv'],['De la casa','casa']].map(([l,k])=>[l,sum(k)]);
+ const hrs3=n(S.h1)+n(S.h2)+n(S.h3);
+ $('#reg3tot').innerHTML=tot.map(([l,v])=>`<div class="kpi"><small>${l} · 3 días</small><span class="big">${$f(v)}</span></div>`).join('')+`<div class="kpi"><small>Horas trabajadas · 3 días</small><span class="big">${hrs3.toLocaleString('es-CL')}</span></div>`;
+ set('reg3hint',tot[0][1]?`En tus 3 días registraste ${$f(tot[0][1])} de ingresos y ${$f(tot[1][1])} de costos variables.`:'');
+ // calc
+ const M=money();
+ const L=[['A','Ingresos','',M.A],['B','Costos variables','',M.B],['C','Costos fijos','',M.C],['D','Resultado','A − B − C',M.D],['E','Trabajo valorizado',`${n(S.hrs).toLocaleString('es-CL')} h × ${$f(M.vh)}`,M.E],['F','Resultado considerando el trabajo','D − E',M.F],
+  ['G','Punto de equilibrio',M.m>0?`De cada $10 que entran quedan $${M.m.toLocaleString('es-CL',{maximumFractionDigits:1})}. C ÷ ${M.m.toLocaleString('es-CL',{maximumFractionDigits:1})} × 10${n(S.pre)&&M.G!=null?` · unas ${Math.ceil(M.G/n(S.pre))} unidades al mes`:''}`:'Ingresa A y B',M.G],
+  ['H','Proyección del próximo mes',M.V?`${$f(M.V)} − variables ${$f(M.A>0?M.V*M.B/M.A:0)} − fijos ${$f(M.C)} (antes de valorizar el trabajo)`:'Ingresa las ventas esperadas',M.V?M.H:null]];
+ $('#calc').innerHTML=L.map(([k,l,h,v])=>`<span class="k">${k}</span><span><b>${l}</b>${h?`<br><small class="hint">${esc(h)}</small>`:''}</span><span class="v">${v==null?'—':$f(v)}</span>`).join('');
+ const vd=!M.A?'—':M.F>M.A*0.03?'deja ganancia':M.F>=-M.A*0.03?'apenas alcanza':'pierde';set('verd',vd);
+ set('mcTxt',n(S.mcm)&&M.A?`Equivale a cerca de $${(n(S.mcm)/M.A*10).toLocaleString('es-CL',{maximumFractionDigits:1})} de cada $10 que entran.`:'');
+ // route-dependent visibility
+ $$('[data-acc]').forEach(el=>el.hidden=r&&((el.dataset.acc==='acA'&&r!=='A')||(el.dataset.acc==='acB'&&r!=='B')));
+ $$('[data-fun]').forEach(el=>el.hidden=r&&el.dataset.fun!=='AB'&&el.dataset.fun!==r);
+ $('#segA').hidden=r==='B';$('#segB').hidden=r==='A';
+ const star=rows('mapa').find(x=>x.star);set('critHint',S.t4crit&&!star?`En el taller anotaste como recurso crítico: «${S.t4crit}». Agrégalo y márcalo con ★.`:'');
+ set('b1Txt',M.D?`Tu resultado del mes (D) fue ${$f(M.D)}. Reparto anotado: ${$f(n(S.b1r)+n(S.b1i)+n(S.b1c))}.`:'');
+ // opps validation
+ const nums=[...OPA.map((_,i)=>S['opA'+i]),...OPB.map((_,i)=>S['opB'+i])].filter(Boolean);
+ const dup=nums.length!==new Set(nums).size;
+ set('oppMsg',dup?'Cada número (1, 2, 3) se usa una sola vez.':!has(S.opAB)?'Falta marcar al menos un acuerdo de «Acordar y repartir».':rt?`Tu prioridad 1 está en la Ruta ${rt}.`:'Numera con 1 tu prioridad principal.');
+ // decision checklist
+ const dec=(S.cdec||'').toLowerCase();
+ const dc=[['Dice qué harás',dec.length>15],['Nombra el recurso',star?dec.includes((star.rec||'§').toLowerCase().split(' ')[0]):/agua|leña|dinero|caja|registro|pasto|material|insumo|reserva|cuaderno|tierra/.test(dec)],['Dice cuánto',/\d|mitad|tercio|cuarto|porcentaje|%/.test(dec)],['Dice cada cuánto',/cada|semana|diari|mensual|mes|quincen|día|dia/.test(dec)]];
+ $('#decChk').innerHTML=dc.map(([l,y])=>`<li class="${y?'y':''}">${l}</li>`).join('');
+ // vigente table
+ const vigRows=[['Situación inicial',S.p1],['Oferta · Clientes · Vínculo',[S.o_pro,S.c_tip,S.v_atr].filter(has).join(' · ')],['Necesidad u oportunidad detectada',S.p4n],['Elementos priorizados',rows('p5').filter(x=>x.elem).map((x,i)=>`${i+1}. ${x.elem}${x.dec?' ('+x.dec+')':''}`).join(' · ')||S.p5acc],['Razones que justifican el ajuste',rows('p5').map(x=>x.por).filter(has).join(' · ')]];
+ const vb=$('#vig');if(!vb.dataset.b){vb.dataset.b=1;vb.innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Elemento del taller</th><th>Lo que anotaste</th><th>¿Sigue vigente?</th></tr></thead><tbody>${vigRows.map((x,i)=>`<tr><td><b>${x[0]}</b></td><td data-vig="${i}"></td><td>${radio('vg'+i,'Sí|Ajustar')}</td></tr>`).join('')}</tbody></table></div>`;fillRadios(vb)}
+ vigRows.forEach((x,i)=>{const c=$(`[data-vig="${i}"]`);if(c)c.textContent=x[1]||'— (complétalo en M5 · Ficha taller)'});
+ // frase
+ const p=k=>(S[k]||'').trim();const emp=p('emp')||'nuestra empresa';
+ const fr=p('q_cli')||p('q_ofe')?`Para ${p('q_cli')||'…'} que ${p('q_nec')||'…'}, ${emp} ofrece ${p('q_ofe')||'…'} que ${p('q_uti')||'…'}. Nos distingue ${p('q_atr')||'…'}${p('q_ref')?', '+p('q_ref'):''}.`:'Completa las piezas de arriba para armar tu frase.';
+ set('frase',fr);
+ progress();
+}
+function fillRadios(root){root.querySelectorAll('[data-k]').forEach(el=>{const v=S[el.dataset.k];if(el.type==='radio')el.checked=v===el.value})}
+
+/* ---- progress ---- */
+const REQ={
+ 'inicio':()=>['emp','par','loc','fac','reg'].map(k=>has(S[k])),
+ 'm4-tarea':()=>[rows('reg3').filter(x=>x.mov&&(x.ing||x.cv||x.cf||x.inv||x.casa)).length>=3,has(S.h1),!!rutaTaller(),has(S.traeAB)],
+ 'm4-taller':()=>[...CUENTAS.map((_,i)=>has(S['cu'+i])),has(S.t4res),...MAPAT.map((_,i)=>has(S['mu'+i])),has(S.t4crit),!!rutaTaller(),has(S.opAB),has(S.t4des),has(S.t4cons)],
+ 'm4-asesoria':()=>[!!ruta(),has(S.ing),has(S.cv),has(S.cf),has(S.hrs),has(S.a4lee),rows('mapa').some(x=>x.star&&x.rec),rows('acuerdos').some(x=>x.acu),has(S.b1r)||has(S.b1c),has(S.creg),has(S.cdec),has(S.dresp),has(S.dini),has(S.dacom),has(S.drev)],
+ 'm5-taller':()=>[has(S.p1),has(S.p2),...P3.flatMap(x=>x[1]).map(f=>has(S[f[0]])),has(S.p4n),has(S.p4c),rows('p5').some(x=>x.elem),has(S.p5acc)],
+ 'm5-asesoria':()=>[...AD.flatMap(([k])=>['a','d','p'].map(s=>has(S[`ad_${s}_${k}`]))),has(S.pv),(S.pvchk||[]).length>=5,has(S.cs),has(S.cp),has(S.cc),has(S.ci),has(S.pa),has(S.pr),has(S.pp),has(S.ph),has(S.pind),...LOGRO.map((_,i)=>has(S['lo'+i]))]
+};
+const pct=id=>{const a=REQ[id]();return Math.round(a.filter(Boolean).length/a.length*100)};
+function progress(){
+ const cur=(location.hash||'#inicio').slice(1);
+ $('#steps').innerHTML=TABS.filter(t=>REQ[t[0]]).map(([id,l])=>{const p=pct(id);return`<a class="step" href="#${id}" ${cur===id?'aria-current="page"':''}><b>${l}</b><span>${p===100?'Lista':p+'%'}</span><div class="bar"><i style="width:${p}%"></i></div></a>`}).join('');
+ $$('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+cur));
+ $$('#tabs a[aria-current]').forEach(a=>a.setAttribute('aria-current','page'));
+ if(cur==='entrega')entrega();
+}
+
+/* ---- ficha text ---- */
+const v=x=>has(x)?(Array.isArray(x)?x.join('; '):String(x).trim()):'—';
+const head=t=>[`${t}`,`Empresa: ${v(S.emp)} · Participante: ${v(S.par)}`,`Localidad y región: ${v(S.loc)}, ${v(S.reg)} · Facilitador/a: ${v(S.fac)}`,''];
+const tbl=t=>rows(t).filter(r=>T[t].cols.some(c=>has(r[c[0]]))).map((r,i)=>`  ${T[t].fixed?T[t].lab+' '+(i+1)+': ':'• '}`+T[t].cols.filter(c=>c[2]!=='calc').map(c=>`${c[1]}: ${c[2]==='star'?(r.star?'★':''):v(r[c[0]])}`).filter(s=>!s.endsWith(': ')).join(' | ')).join('\n')||'  —';
+function ficha(w){const M=money(),L=[];
+ if(w==='m4t'){L.push(...head('MÓDULO 4 · TAREA: MI REGISTRO DE TRES DÍAS'),'Movimientos:',tbl('reg3'),`Horas trabajadas: Persona 1: ${v(S.h1)} · Persona 2: ${v(S.h2)} · Persona 3: ${v(S.h3)}`,`Ruta de prioridad 1: ${v(rutaTaller())}`,`Ruta A, traigo: ${v(S.traeA)}`,`Ruta B, recurso crítico: ${v(S.rcrit)}`,tbl('regB'),`Acordar y repartir, traigo: ${v(S.traeAB)}`)}
+ if(w==='m4f'){L.push(...head('MÓDULO 4 · FICHA DE ACCIÓN DE MEJORA TALLER · Mapa de recursos'),'1 · MIS CUENTAS',...CUENTAS.map((q,i)=>`  ${q}: ${v(S['cu'+i])}`),`  Después de reconocer el trabajo, mi empresa: ${v(S.t4res)}`,'','2 · MI MAPA DE USO DE RECURSOS',...MAPAT.map((q,i)=>`  ${q}: se usa ${v(S['mu'+i])} · etapas ${v(S['me'+i])} · se registra ${v(S['mr'+i])} · acuerdo ${v(S['ma'+i])}`),`  Recurso más crítico: ${v(S.t4crit)}`,'','3 · PRÁCTICAS Y ACUERDOS QUE YA EXISTEN',`  Prácticas: ${v(S.t4prac)}`,`  Acuerdos: ${v(S.t4acu)}`,'','4 · OPORTUNIDADES DE MEJORA',...OPA.map((x,i)=>S['opA'+i]?`  ${S['opA'+i]} · Ruta A · ${x}`:'').filter(Boolean),...OPB.map((x,i)=>S['opB'+i]?`  ${S['opB'+i]} · Ruta B · ${x}`:'').filter(Boolean),`  Acordar y repartir: ${v(S.opAB)}`,'',`Lo que quiero desarrollar en la asesoría: ${v(S.t4des)}`,`Consentimiento de uso de datos: ${has(S.t4cons)?'Sí':'—'}`)}
+ if(w==='m4a'){L.push(...head('MÓDULO 4 · FICHA DE ACCIÓN DE MEJORA ASESORÍA · Mapa de uso de recursos de la empresa'),`Ruta: ${v(ruta())} · Mi mejora: ${v(S.a4mej)}`,'','A. MAPA DE USO DE RECURSOS',tbl('mapa'),'','B. REGISTRO DE ACUERDOS DE REDISTRIBUCIÓN',tbl('acuerdos'),`B.1 Cada mes: Reserva ${S.b1r?$f(n(S.b1r)):'—'} · Inversión ${S.b1i?$f(n(S.b1i)):'—'} · Casa ${S.b1c?$f(n(S.b1c)):'—'} · Comunidad ${v(S.b1m)}`,'','C. DECISIÓN INICIAL DE MEJORA',`  Registra: ${v(S.creg)} · Revisa: ${v(S.crev)} · Cada: ${v(S.ccada)}`,`  Mi decisión de mejora es: ${v(S.cdec)}`,'','D. MI COMPROMISO',`  Responsable: ${v(S.dresp)} · Empiezo el: ${v(S.dini)}`,`  Quién acompaña: ${v(S.dacom)} · Fecha de revisión: ${v(S.drev)}`,`  Funcionó si: ${ruta()?FUN[ruta()]+' ':''}${FUN.AB}`,'','E. SEGUIMIENTO DURANTE TRES DÍAS',ruta()!=='B'?'Ruta A:\n'+tbl('segA'):'',ruta()!=='A'?'Ruta B:\n'+tbl('segB'):'','A+B:\n'+tbl('segAB'),'','(Material de trabajo de la guía, no va en la ficha) Resumen: '+`D ${$f(M.D)} · F ${$f(M.F)} · Punto de equilibrio ${M.G==null?'—':$f(M.G)}`)}
+ if(w==='m5f'){L.push(...head('MÓDULO 5 · FICHA DE ACCIÓN DE MEJORA TALLER · Elementos de mi propuesta de valor'),'PASO 1 · SITUACIÓN INICIAL',`  ${v(S.p1)}`,'','PASO 2 · EL SENTIDO DE MI EMPRESA',`  ${v(S.p2)}`,'','PASO 3 · ELEMENTOS DE MI PROPUESTA DE VALOR',...P3.flatMap(([t,fs])=>[`  ${t}`,...fs.map(([k,l])=>`    ${l}: ${v(S[k])}`)]),'','PASO 4 · NECESIDAD U OPORTUNIDAD DETECTADA',`  Necesidad: ${v(S.p4n)}`,`  ¿Cómo lo sé?: ${v(S.p4c)}`,'','PASO 5 · ELEMENTOS A FORTALECER O AJUSTAR',tbl('p5'),`  Acción de mejora prioritaria: ${v(S.p5acc)}`)}
+ if(w==='m5a'){L.push(...head('MÓDULO 5 · FICHA DE ACCIÓN DE MEJORA ASESORÍA · Propuesta ajustada de valor de mi empresa (Acción de Mejora 5 de 7)'),'PASO 2 · NUESTRA PROPUESTA DE VALOR: ANTES Y DESPUÉS',...AD.flatMap(([k,l])=>[`  ${l}`,`    Antes: ${v(S['ad_a_'+k])}`,`    Después: ${v(S['ad_d_'+k])}`,`    ¿Por qué cambiamos?: ${v(S['ad_p_'+k])}`]),'','PASO 3 · NUESTRA PROPUESTA DE VALOR AJUSTADA',`  ${v(S.pv)}`,`  Cumple: ${v(S.pvchk)}`,'','PASO 4 · CANVAS SIMPLIFICADO',`  Segmentos de clientes: ${v(S.cs)}`,`  Propuesta de valor: ${v(S.cp)}`,`  Canales: ${v(S.cc)}`,`  Fuentes de ingresos: ${v(S.ci)}`,'','PASO 5 · PLAN DE IMPLEMENTACIÓN',`  Acción: ${v(S.pa)}`,`  Responsable: ${v(S.pr)} · Plazo: ${v(S.pp)}`,`  ¿Cómo sabré que lo hice?: ${v(S.ph)}`,`  Indicador de seguimiento: ${v(S.pind)}`,'','¿CÓMO SÉ QUE LO LOGRÉ?',...LOGRO.map((q,i)=>`  ${i+1}. ${q}: ${v(S['lo'+i])}`))}
+ L.push('','Validación: nombre y firma del/la participante y del/la facilitador/a en la ficha impresa.');
+ return L.filter(x=>x!=='').join('\n').replace(/\n(?=[A-ZÁÉÍÓÚ0-9]{1,3}[ .·]|PASO|Ruta|A\+B|Movimientos)/g,'\n\n');
+}
+const NAMES={m4t:'M4 · Tarea de tres días',m4f:'M4 · Ficha del taller',m4a:'M4 · Acción de Mejora',m5f:'M5 · Ficha del taller',m5a:'M5 · Acción de Mejora 5 de 7'};
+const SEC={m4t:'m4-tarea',m4f:'m4-taller',m4a:'m4-asesoria',m5f:'m5-taller',m5a:'m5-asesoria'};
+function entrega(){
+ $('#faltas').innerHTML=Object.keys(NAMES).map(w=>{const p=pct(SEC[w]);return`<div class="kpi"><small>${NAMES[w]}</small><span class="big">${p}%</span><div class="bar" style="background:var(--line);margin-top:6px"><i style="width:${p}%;background:var(--red)"></i></div></div>`}).join('');
+ $('#vista').textContent=ficha($('#cual').value);
+}
+$('#cual').addEventListener('change',entrega);
+const say=t=>{$('#msg').textContent=t;setTimeout(()=>$('#msg').textContent='',3500)};
+async function copy(t,ok){try{await navigator.clipboard.writeText(t);say(ok)}catch(e){say('No se pudo copiar: selecciona el texto y cópialo a mano.')}}
+$('#copiar').addEventListener('click',()=>copy(ficha($('#cual').value),'Texto copiado. Pégalo en WhatsApp, correo o un documento.'));
+$('#resp').addEventListener('click',()=>copy(JSON.stringify(S),'Respaldo copiado.'));
+$('#rest').addEventListener('click',()=>$('#restBox').hidden=false);
+$('#restOk').addEventListener('click',()=>{try{const o=JSON.parse($('#restTxt').value);if(o&&typeof o==='object'){S=o;save();fill();upd();$('#restBox').hidden=true;say('Datos restaurados.')}}catch(e){say('Ese texto no es un respaldo válido.')}});
+$('#borrar').addEventListener('click',()=>$('#borrarBox').hidden=false);
+$('#borrarNo').addEventListener('click',()=>$('#borrarBox').hidden=true);
+$('#borrarOk').addEventListener('click',()=>{S={};save();fill();upd();$('#borrarBox').hidden=true;say('Se borró todo.')});
+
+/* ---- helpers in forms ---- */
+$('#ejArrope').addEventListener('click',()=>{Object.assign(S,{ing:'720000',cv:'216000',cf:'80000',hrs:'80',vh:'4000',pre:'4500',vex:'810000'});save();fill();upd()});
+$('#traer').addEventListener('click',()=>{const j=(...a)=>a.filter(has).join(' · ');
+ const m={ofe:j(S.o_pro,S.o_uti&&'Utilidad: '+S.o_uti,S.o_dif&&'Se distingue: '+S.o_dif),cli:j(S.c_tip,S.c_val&&'Valoran: '+S.c_val),atr:j(S.c_val,S.o_dif),ref:j(S.v_atr,S.v_com)||'no se mencionan'};
+ AD.forEach(([k])=>{if(!has(S['ad_a_'+k])&&m[k])S['ad_a_'+k]=m[k]});save();fill();upd()});
+$('#usarFrase').addEventListener('click',()=>{const f=$('[data-c="frase"]').textContent;if(!f.includes('…')&&!f.startsWith('Completa')){S.pv=f;S.cp=S.cp||f;save();fill();upd()}else say('')});
+
+/* ---- Claude assistant (optional) ---- */
+let sample=null;
+async function ask(btn,out,prompt){btn.disabled=true;out.hidden=false;out.textContent='Pensando…';
+ try{const r=await sample(prompt,{modelTier:'default',onText:({text})=>{out.textContent=text}});out.textContent=r.text}
+ catch(e){out.textContent=e&&e.code==='rate_limited'?'El asistente está ocupado. Intenta de nuevo en unos minutos.':e&&e.code==='not_granted'?'El asistente no está disponible en esta vista.':'No se pudo obtener respuesta.';if(e&&e.code==='not_granted')btn.hidden=true}
+ btn.disabled=false}
+const BASE='Eres un asistente de apoyo para una persona que participa en un programa formativo para empresas indígenas de Atacama y Coquimbo (Chile), nivel Brote. Responde en español de Chile, cálido, simple y breve (máximo 180 palabras), en viñetas. No inventes datos de la empresa ni referentes culturales: si falta algo, pregunta. Respeta que cada persona decide qué compartir de su identidad. No uses formato Markdown con asteriscos.';
+$('#askM5').addEventListener('click',e=>ask(e.currentTarget,$('#outM5'),`${BASE}\n\nRevisa esta propuesta de valor ajustada con estos criterios: dice qué ofrece; para quién; qué necesidad atiende o para qué sirve; nombra atributos verificables que la distinguen; si incluye referentes territoriales o culturales, que sean con acuerdo y sin exagerar; un cliente la entiende sin explicación. Da: 1) qué está bien, 2) qué falta o se puede mejorar, 3) una versión sugerida de una o dos frases usando solo la información dada.\n\nEmpresa: ${S.emp||'(sin nombre)'}\nPropuesta: ${S.pv||$('[data-c="frase"]').textContent}\nNecesidad detectada en el taller: ${S.p4n||'—'}\nAjustes decididos: ${S.ajus||'—'}`));
+$('#askM4').addEventListener('click',e=>ask(e.currentTarget,$('#outM4'),`${BASE}\n\nRevisa esta «decisión de mejora» de la ficha del Módulo 4 (finanzas y sostenibilidad). Debe decir qué hará, con qué recurso, cuánto y cada cuánto, y ser sostenible con su tiempo y su gente. Ruta: ${ruta()==='B'?'B · Cuidar y gestionar recursos':ruta()==='A'?'A · Ordenar las cuentas':'sin definir'}. Recurso crítico: ${(rows('mapa').find(x=>x.star)||{}).rec||S.t4crit||'—'}. Acciones marcadas: ${[...(S.acA||[]),...(S.acB||[]),...(S.acAB||[])].join('; ')||'—'}.\nDecisión: ${S.cdec||'(vacía)'}\n\nDa: qué está claro, qué falta y una versión mejorada usando solo lo dado.`));
+
+/* ---- routing ---- */
+$('#tabs').innerHTML=TABS.map(([id,l])=>`<a href="#${id}">${l}</a>`).join('');
+function route(){const id=(location.hash||'#inicio').slice(1);const ok=TABS.some(t=>t[0]===id)?id:'inicio';$$('main section').forEach(s=>s.classList.toggle('on',s.id===ok));progress()}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+
+function start(data){
+ try{S=data&&Object.keys(data).length?data:JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+ build();fill();route();upd();
+ window.claude?.hot?.snapshot?.(()=>S);
+ window.claude?.use?.('sample').then(s=>{if(s){sample=s;$('#askM5').hidden=false;$('#askM4').hidden=false}}).catch(()=>{});
+ window.claude?.use?.('downloads').then(d=>{if(!d)return;const b=$('#bajar');b.hidden=false;b.addEventListener('click',async()=>{const w=$('#cual').value,t=ficha(w);
+  const html=`<!DOCTYPE html><html lang="es"><meta charset="utf-8"><title>${esc(NAMES[w])}</title><body style="font:15px/1.5 Arial,sans-serif;max-width:800px;margin:24px auto;padding:0 16px"><pre style="white-space:pre-wrap;font:inherit">${esc(t)}</pre></body></html>`;
+  try{await d.save({filename:`${NAMES[w].replace(/[^\wáéíóúñ ]+/gi,'').trim().replace(/\s+/g,'_')}.html`,data:new Blob([html],{type:'text/html'})});say('Ficha descargada. Ábrela y usa Imprimir.')}catch(e){say('No se descargó.')}})}).catch(()=>{});
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
