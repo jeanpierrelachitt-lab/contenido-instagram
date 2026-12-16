@@ -31,3 +31,5 @@ Vigencia 7 días · pago contado · despacho 36–48 h tras confirmar · flete $
 | 225/75 R16C 121/120R 12PR ×4 | Hifly Super2000 | 20 | $82.850 | $16.822 | $149.382 | $177.765 (total 4: $711.058) |
 
 Nota: el 215 viene en índice R (170 km/h), no T (190 km/h); carga 116/114 igual. Para aceptar piden nombre, teléfono y datos de facturación.
+
+- 17:27 (20:27 UTC): sin respuestas nuevas.
