@@ -52,28 +52,38 @@ const P=__DATA__;
 const f=[...document.querySelectorAll('[data-k]')], S=JSON.parse(localStorage.ch||'{}'), sent=JSON.parse(localStorage.chs||'{}');
 f.forEach(i=>{i.value=S[i.dataset.k]||'';i.oninput=()=>{S[i.dataset.k]=i.value;localStorage.ch=JSON.stringify(S);draw()}});
 const v=k=>S[k]&&S[k].trim()?S[k].trim():'['+k+']';
-function wsp(p){return `Hola ${p.nombre} 👋 Te escribe el equipo de *Chacana Emprende*.
+function wsp(p){return `Hola ${p.nombre} 👋 Te escribimos desde *Chacana Emprende*.
 
-¡Gracias por ser parte de *Chacana Emprende 2026*! 🙌 Tu participación, tus ganas y tu energía emprendedora hicieron de este encuentro algo muy especial para Atacama.
+Solo queríamos decirte *GRACIAS* 💛 por ser parte de Chacana Emprende 2026.
 
-Ya estamos pensando en *Chacana Emprende 2027* y queremos construirlo contigo 🌱${S.LINK?'\nCuéntanos qué te gustaría aprender el próximo año: '+S.LINK:''}
+Fuimos *121 emprendedoras y emprendedores* de Copiapó, Vallenar, Chañaral, Caldera, Huasco y más comunas, compartiendo ideas, aprendizajes y redes. Tu presencia hizo la diferencia 🙌
 
-Síguenos en Instagram ${v('IG')} para enterarte primero de las novedades.
-¡Gracias por emprender con nosotros! 💛`}
-function asunto(p){return 'Gracias por ser parte de Chacana Emprende 2026 🌱'}
+Y esto recién comienza: *ya estamos preparando Chacana Emprende 2027* 🌱${S.LINK?'\n\n¿Qué te gustaría aprender o vivir el próximo año? Cuéntanos en 1 minuto 👉 '+S.LINK:'\n\n¿Qué te gustaría aprender o vivir el próximo año? Respóndenos este mensaje, ¡te leemos!'}
+
+Síguenos en ${v('IG')} para ser de los primeros en enterarte.
+
+¡Seguimos emprendiendo juntos! 🚀`}
+function asunto(p){return p.nombre+', gracias por ser parte de Chacana Emprende 2026 💛'}
 function correo(p){return `Hola ${p.nombre}:
 
-Queremos agradecerte de corazón por tu participación en Chacana Emprende 2026.
+Gracias. Así, en simple y de corazón: gracias por ser parte de Chacana Emprende 2026.
 
-Tu energía, tus preguntas y tus ganas de emprender hicieron de este encuentro un verdadero espacio de aprendizaje y comunidad para las emprendedoras y emprendedores de Atacama.
+Este año nos reunimos 121 emprendedoras, emprendedores, empresas e instituciones de Copiapó, Vallenar, Chañaral, Caldera, Huasco, Diego de Almagro, Tierra Amarilla y otras comunas. Fue un encuentro diverso y con raíces: casi la mitad de quienes participaron pertenece a pueblos originarios —diaguita, colla, aymara, mapuche, chango y quechua—, y eso le da a Chacana Emprende su identidad más profunda.
 
-Y esto no termina aquí: ya estamos pensando en Chacana Emprende 2027. Queremos que la próxima versión sea aún mejor, y para eso tu experiencia es muy valiosa.${S.LINK?'\n\nCuéntanos qué te gustó y qué te gustaría aprender el próximo año en este breve formulario: '+S.LINK:''}
+Como la chacana, que une caminos y conecta mundos, este espacio fue posible porque cada persona trajo su experiencia, sus preguntas y sus ganas de crecer. Tu participación fue parte esencial de eso.
 
-Síguenos en Instagram ${v('IG')} para enterarte primero de las novedades, convocatorias y fechas de 2027.
+Ya estamos pensando en 2027
 
-¿Quieres escribirnos? Responde este correo o escríbenos a ${v('CORREO')}.
+Chacana Emprende 2027 ya está en marcha, y queremos construirlo contigo. Queremos saber qué te sirvió, qué mejorarías y qué te gustaría aprender el próximo año.
+${S.LINK?'\n👉 Cuéntanos en este breve formulario (toma 1 minuto): '+S.LINK+'\n':'\nRespóndenos este correo con tus ideas: leemos cada mensaje.\n'}
+Mientras tanto, mantengámonos en contacto:
+• Síguenos en Instagram ${v('IG')} para enterarte primero de las fechas, convocatorias y novedades.
+• Comparte tus fotos del encuentro etiquetándonos: nos encanta ver a nuestra comunidad crecer.
+• ¿Dudas o propuestas? Escríbenos a ${v('CORREO')}.
 
-¡Gracias por emprender con nosotros!
+Gracias por emprender, por creer en tu territorio y por caminar con nosotros.
+
+¡Nos vemos en 2027!
 
 Con cariño,
 ${v('FIRMA')}

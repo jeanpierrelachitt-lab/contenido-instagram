@@ -1,29 +1,37 @@
-# Comunicado a inscritos — Agradecimiento Chacana Emprende 2026
+# Comunicado de agradecimiento — Chacana Emprende 2026
 
-> Completa los campos entre [CORCHETES] antes de enviar.
-> `{Nombre}` se rellena por persona con la columna *Nombre* del CSV de inscritos.
+> Para: los 121 participantes acreditados (lista del 16-12-2026).
+> Completa los campos entre [CORCHETES]. `{Nombre}` se rellena por persona.
 
 ---
 
-## 1. Versión correo electrónico
+## 1. Correo electrónico
 
-**Asunto:** Gracias por ser parte de Chacana Emprende 2026 🌱
+**Asunto:** {Nombre}, gracias por ser parte de Chacana Emprende 2026 💛
 
 Hola {Nombre}:
 
-Queremos agradecerte de corazón por tu participación en Chacana Emprende 2026.
+Gracias. Así, en simple y de corazón: gracias por ser parte de Chacana Emprende 2026.
 
-Tu energía, tus preguntas y tus ganas de emprender hicieron de este encuentro un verdadero espacio de aprendizaje y comunidad para las emprendedoras y emprendedores de Atacama.
+Este año nos reunimos 121 emprendedoras, emprendedores, empresas e instituciones de Copiapó, Vallenar, Chañaral, Caldera, Huasco, Diego de Almagro, Tierra Amarilla y otras comunas. Fue un encuentro diverso y con raíces: casi la mitad de quienes participaron pertenece a pueblos originarios —diaguita, colla, aymara, mapuche, chango y quechua—, y eso le da a Chacana Emprende su identidad más profunda.
 
-Y esto no termina aquí: ya estamos pensando en Chacana Emprende 2027. Queremos que la próxima versión sea aún mejor, y para eso tu experiencia es muy valiosa.
+Como la chacana, que une caminos y conecta mundos, este espacio fue posible porque cada persona trajo su experiencia, sus preguntas y sus ganas de crecer. Tu participación fue parte esencial de eso.
 
-[Opcional: Cuéntanos qué te gustó y qué te gustaría aprender el próximo año en este breve formulario: LINK]
+**Ya estamos pensando en 2027**
 
-Síguenos en Instagram [@CUENTA] para enterarte primero de las novedades, convocatorias y fechas de 2027.
+Chacana Emprende 2027 ya está en marcha, y queremos construirlo contigo. Queremos saber qué te sirvió, qué mejorarías y qué te gustaría aprender el próximo año.
 
-¿Quieres escribirnos? Responde este correo o escríbenos a [CORREO DE CONTACTO].
+👉 Cuéntanos en este breve formulario (toma 1 minuto): [LINK]
+*(Sin link: "Respóndenos este correo con tus ideas: leemos cada mensaje.")*
 
-¡Gracias por emprender con nosotros!
+Mientras tanto, mantengámonos en contacto:
+- Síguenos en Instagram [@CUENTA] para enterarte primero de las fechas, convocatorias y novedades.
+- Comparte tus fotos del encuentro etiquetándonos: nos encanta ver a nuestra comunidad crecer.
+- ¿Dudas o propuestas? Escríbenos a [CORREO DE CONTACTO].
+
+Gracias por emprender, por creer en tu territorio y por caminar con nosotros.
+
+¡Nos vemos en 2027!
 
 Con cariño,
 **[NOMBRE / CARGO]**
@@ -31,21 +39,26 @@ Equipo Chacana Emprende
 
 ---
 
-## 2. Versión WhatsApp
+## 2. WhatsApp
 
-Hola {Nombre} 👋 Te escribe el equipo de *Chacana Emprende*.
+Hola {Nombre} 👋 Te escribimos desde *Chacana Emprende*.
 
-¡Gracias por ser parte de *Chacana Emprende 2026*! 🙌 Tu participación, tus ganas y tu energía emprendedora hicieron de este encuentro algo muy especial para Atacama.
+Solo queríamos decirte *GRACIAS* 💛 por ser parte de Chacana Emprende 2026.
 
-Ya estamos pensando en *Chacana Emprende 2027* y queremos construirlo contigo 🌱
-[Opcional: Cuéntanos qué te gustaría aprender el próximo año: LINK]
+Fuimos *121 emprendedoras y emprendedores* de Copiapó, Vallenar, Chañaral, Caldera, Huasco y más comunas, compartiendo ideas, aprendizajes y redes. Tu presencia hizo la diferencia 🙌
 
-Síguenos en Instagram [@CUENTA] para enterarte primero de las novedades.
-¡Gracias por emprender con nosotros! 💛
+Y esto recién comienza: *ya estamos preparando Chacana Emprende 2027* 🌱
+
+¿Qué te gustaría aprender o vivir el próximo año? Cuéntanos en 1 minuto 👉 [LINK]
+*(Sin link: "Respóndenos este mensaje, ¡te leemos!")*
+
+Síguenos en [@CUENTA] para ser de los primeros en enterarte.
+
+¡Seguimos emprendiendo juntos! 🚀
 
 ---
 
-### Notas de envío
-- Envía los correos con copia oculta (CCO) o uno por uno.
-- Teléfonos: normaliza a `+569XXXXXXXX` antes de enviar por WhatsApp.
-- Para enviar uno por uno con nombre personalizado usa `herramientas/generar_envios.py`.
+### Datos usados (participantes acreditados)
+- 121 participantes: 53 empresas, 49 particulares, 18 instituciones, 1 estudiante.
+- 54 de pueblos originarios (30 diaguita, 15 colla, 3 aymara, 3 mapuche, 2 chango, 1 quechua).
+- Comunas: Copiapó (76), Vallenar (14), Chañaral (6), Caldera (5), Huasco (4), Diego de Almagro (2), Tierra Amarilla y otras.
