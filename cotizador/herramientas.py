@@ -110,6 +110,10 @@ HERRAMIENTAS = [
 ]
 
 
+# Si la solicitud llegó por correo (bandeja.py), datos del correo original para responder en el mismo hilo.
+ORIGEN: dict | None = None
+
+
 def ejecutar(nombre: str, entrada: dict) -> tuple[str, bool, dict | None]:
     """Devuelve (texto_para_el_agente, es_error, archivos_generados)."""
     cfg = motor.cargar_config()
@@ -124,6 +128,8 @@ def ejecutar(nombre: str, entrada: dict) -> tuple[str, bool, dict | None]:
         if nombre == "registrar_propuesta":
             prop = motor.armar_propuesta(cfg, entrada["solicitud"], entrada["items"],
                                          entrada.get("sin_oferta"), entrada.get("resumen", ""))
+            if ORIGEN:
+                prop["origen"] = ORIGEN
             archivos = motor.guardar_propuesta(prop)
             resumen = {"id": prop["id"], "totales_sugeridos": prop["totales_sugeridos"],
                        "semaforos": [it["opciones"][it["elegida"]]["eval"]["semaforo"] for it in prop["items"]]}

@@ -1,8 +1,10 @@
 // Correo al cliente: lo inserta motor.py en ambos paneles. Usa P, S, op, vale, tot, clp y $ del panel.
 const CKEY = 'correo-' + P.id;
+const ENV = window.ENVIO || null, ORI = (ENV && ENV.origen) || P.origen || null;  // ENVIO: lo inyecta bandeja.py
 const R0 = P.remitente || {}, CO = P.condiciones || {};
 let INST = {};  // índice de ítem -> valor neto de instalación por unidad que se cobra al cliente
 try { const c = JSON.parse(localStorage.getItem(CKEY)) || {}; $('c-mail').value = c.mail || ''; $('c-nom').value = c.nom || ''; INST = c.inst || {}; } catch (e) {}
+if (ORI && !$('c-mail').value) { $('c-mail').value = ORI.de || ''; $('c-nom').value = $('c-nom').value || ORI.nombre || ''; }
 const guardarCorreo = () => { try { localStorage.setItem(CKEY, JSON.stringify({mail: $('c-mail').value, nom: $('c-nom').value, inst: INST})); } catch (e) {} };
 
 // Opción con instalación: una fila por ítem aprobado
@@ -29,7 +31,9 @@ function correoCliente() {
   if (!ap.length) return null;
   const n = P.id.replace('PROP', 'COT'), nom = $('c-nom').value.trim();
   const plazo = Math.max(...ap.map(i => op(i).dias_entrega || 0));
-  const asunto = `Cotización ${n}${S.referencia ? ' – Ref. ' + S.referencia : ''} – ${R0.empresa || P.empresa}`;
+  const asunto = ORI && ORI.asunto
+    ? `RE: ${ORI.asunto.replace(/^((re|rv|fw|fwd)\s*:\s*)+/i, '')} – Cotización ${n}`
+    : `Cotización ${n}${S.referencia ? ' – Ref. ' + S.referencia : ''} – ${R0.empresa || P.empresa}`;
   const lineas = ap.map((i, k) => { const o = op(i);
     return `${k + 1}. ${o.producto}${o.marca_modelo ? ' (' + o.marca_modelo + ')' : ''}\n   ${i.cantidad} ${i.unidad} x ${clp(o.precio.venta_unitario_neto)} neto = ${clp(o.precio.venta_neto)}`; });
   const cond = [
@@ -57,7 +61,7 @@ function correoCliente() {
     lineas.join('\n') + '\n\n' + totales + '\n\n' + (instNeto ? 'Por favor indicarnos qué opción prefieren.\n\n' : '') +
     'Condiciones comerciales:\n' + cond.map(c => '- ' + c).join('\n') +
     '\n\nQuedamos atentos a cualquier consulta y a su orden de compra.\n\nSaludos cordiales,\n' + firma.join('\n');
-  return {asunto, cuerpo, para: $('c-mail').value.trim()};
+  return {asunto, cuerpo, para: $('c-mail').value.trim(), total: instNeto ? `${clp(t.total)} / ${clp(n2 + iva2)}` : clp(t.total)};
 }
 $('b-mail').addEventListener('click', () => {
   const c = correoCliente(), a = $('a-gmail'), m = $('a-mailto');
@@ -70,3 +74,32 @@ $('b-mail').addEventListener('click', () => {
   a.hidden = m.hidden = false;
   $('msg').textContent = c.para ? 'Correo listo: ábrelo en Gmail, revísalo y envíalo.' : 'Falta el correo del cliente.';
 });
+
+// Envío directo desde la bandeja (solo cuando el panel se abre desde bandeja.py)
+if (ENV) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'btn'; b.id = 'b-enviar'; b.textContent = 'Aprobar y enviar';
+  $('b-mail').before(b);
+  const yaEnv = () => (ENV.envios || []).slice(-1)[0];
+  const marcar = () => { const u = yaEnv(); if (u) { b.textContent = 'Reenviar'; $('msg').textContent = `Enviada el ${u.fecha} a ${u.para}.`; } };
+  marcar();
+  b.addEventListener('click', async () => {
+    const c = correoCliente();
+    if (!c) { $('msg').textContent = 'No hay ítems aprobados.'; return; }
+    $('out').textContent = `Para: ${c.para || '(falta el correo del cliente)'}\nAsunto: ${c.asunto}\n\n${c.cuerpo}`;
+    if (!c.para) { $('msg').textContent = 'Falta el correo del cliente.'; $('c-mail').focus(); return; }
+    const u = yaEnv();
+    if (!confirm(`${u ? 'Ya se envió el ' + u.fecha + '. ¿Reenviar' : '¿Enviar'} la cotización a ${c.para}?\n\nTotal: ${c.total}\nAsunto: ${c.asunto}\n\nRevisa el texto de abajo antes de confirmar.`)) {
+      $('msg').textContent = 'Envío cancelado. Revisa el correo abajo.'; return; }
+    b.disabled = true; $('msg').textContent = 'Enviando…';
+    try {
+      const r = await fetch('/enviar', {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Token': ENV.token},
+        body: JSON.stringify({id: P.id, para: c.para, asunto: c.asunto, cuerpo: c.cuerpo, total: c.total, reenviar: !!u})});
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || 'Error al enviar');
+      (ENV.envios = ENV.envios || []).push(d.envio); marcar();
+      $('msg').textContent = `Enviada a ${d.envio.para}. Queda en tus enviados y en la bandeja.`;
+    } catch (e) { $('msg').textContent = 'No se envió: ' + e.message; }
+    b.disabled = false;
+  });
+}

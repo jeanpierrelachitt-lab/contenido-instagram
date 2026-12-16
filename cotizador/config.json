@@ -87,5 +87,18 @@
     "despacho": "Incluido hasta el lugar de entrega indicado",
     "garantia": "Garantía del fabricante"
   },
-  "gmail_cuenta": 4
+  "gmail_cuenta": 4,
+  "bandeja": {
+    "palabras": [
+      "cotiz",
+      "rfq",
+      "solicitud de precio",
+      "requerimiento",
+      "presupuesto"
+    ],
+    "remitentes_permitidos": [],
+    "dias_atras": 7,
+    "revisar_cada_min": 10,
+    "puerto": 8765
+  }
 }

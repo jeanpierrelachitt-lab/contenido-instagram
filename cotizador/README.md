@@ -121,6 +121,38 @@ Los datos del correo y la instalación quedan guardados en el navegador para esa
 Edita en `config.json`: `remitente` (firma) y `condiciones` (`forma_pago`, `despacho`, `garantia`).
 La instalación es un servicio tuyo: no lleva el 60% automático, cobras lo que escribas.
 
+## Bandeja: solicitudes desde el correo, aprobar y enviar
+
+`bandeja.py` lee las solicitudes de cotización que llegan a tu correo, crea la propuesta con el
+agente y te deja aprobarla y enviarla al cliente con un clic:
+
+```bash
+export SMTP_USUARIO="tucorreo@gmail.com"
+export SMTP_CLAVE="xxxx xxxx xxxx xxxx"   # contraseña de aplicación de Gmail
+python bandeja.py
+```
+
+1. Revisa la bandeja de entrada (últimos 7 días) cada 10 minutos, o al pulsar **Revisar correo ahora**.
+   Toma los correos cuyo asunto, texto o adjunto contenga alguna palabra de `bandeja.palabras`
+   (cotiz, RFQ, requerimiento…). No los marca como leídos y no procesa dos veces el mismo correo.
+2. Lee el texto y los adjuntos (PDF, Excel, Word, CSV) y el agente arma la propuesta.
+   El correo y sus adjuntos quedan en `correos/entrada/`.
+3. En **http://127.0.0.1:8765** ves la lista: cliente, solicitud, total sugerido y si ya se envió.
+4. Abres la propuesta (Misión o Clásico), das GO a los ítems, agregas instalación si corresponde
+   y pulsas **Aprobar y enviar**. El correo del cliente ya viene rellenado. Antes de enviar te pide
+   confirmar el destinatario y el total.
+5. Se envía **como respuesta en el mismo hilo** del correo de la minera (con copia a quienes venían
+   en copia), queda en tus enviados de Gmail, en `correos/enviados_clientes.csv` y la propuesta
+   queda marcada como "Enviada". Para mandarla otra vez, el botón cambia a **Reenviar** y vuelve a pedir confirmación.
+
+Seguridad: la bandeja solo funciona en tu computador (127.0.0.1), y nada se envía sin tu clic y
+confirmación. El texto de los correos se le pasa al agente como dato a cotizar, nunca como instrucciones.
+Para aceptar solo correos de tus clientes, pon sus dominios en `bandeja.remitentes_permitidos`
+(por ejemplo `["kinross.com", "codelco.cl"]`). Requiere IMAP activado en Gmail
+(Configuración > Ver todos los ajustes > Reenvío y correo POP/IMAP).
+
+Opciones: `--solo-ver` (lista las solicitudes nuevas sin procesarlas), `--sin-revisar` (solo abre la bandeja).
+
 ## Uso
 
 ```bash

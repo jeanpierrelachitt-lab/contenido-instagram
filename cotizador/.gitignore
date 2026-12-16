@@ -3,3 +3,7 @@ propuestas/
 __pycache__/
 correos/enviados.csv
 correos/borradores/
+correos/entrada/
+correos/recibidos.csv
+correos/enviados_clientes.csv
+correos/enviados_clientes/
