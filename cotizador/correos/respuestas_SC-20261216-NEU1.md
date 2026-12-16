@@ -33,3 +33,5 @@ Vigencia 7 días · pago contado · despacho 36–48 h tras confirmar · flete $
 Nota: el 215 viene en índice R (170 km/h), no T (190 km/h); carga 116/114 igual. Para aceptar piden nombre, teléfono y datos de facturación.
 
 - 17:27 (20:27 UTC): sin respuestas nuevas.
+
+- 17:43 (20:43 UTC): sin respuestas nuevas.
