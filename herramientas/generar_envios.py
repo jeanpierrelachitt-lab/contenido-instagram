@@ -1,7 +1,7 @@
 """Genera una página HTML local para enviar el agradecimiento de Chacana Emprende
 por correo y WhatsApp, uno por uno, con nombre y folio personalizados.
 
-Uso: python3 generar_envios.py inscritos.csv salida.html
+Uso: python3 generar_envios.py inscritos.csv salida.html [--solo-acreditados]
 La salida contiene datos personales: no la subas al repositorio ni la publiques.
 """
 import csv, json, re, sys, html
@@ -14,6 +14,8 @@ def tel(t):
 
 src, out = sys.argv[1], sys.argv[2]
 rows = list(csv.DictReader(open(src, encoding="utf-8-sig"), delimiter=";"))
+if "--solo-acreditados" in sys.argv:
+    rows = [r for r in rows if r.get("Acreditado", "").strip().lower() in ("sí", "si")]
 people = [{
     "nombre": r["Nombre"].strip().split(" ")[0].capitalize(),
     "completo": f'{r["Nombre"].strip()} {r["Apellidos"].strip()}',
