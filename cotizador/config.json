@@ -75,7 +75,9 @@
     "cargo": "Abastecimiento",
     "empresa": "REDCHILE DISTRIBUCION",
     "telefono": "",
-    "correo": "redchiledistribucion@gmail.com"
+    "correo": "redchiledistribucion@gmail.com",
+    "rut": "76.725.516-0",
+    "giro": "Distribuidora"
   },
   "correos": {
     "dias_para_responder": 2,

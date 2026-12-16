@@ -12,3 +12,5 @@ Enviado: 16-12-2026 15:54 (hora Chile) a 13 proveedores desde redchiledistribuci
 | Varmontt, FJ Automotriz, GM Lubricentro, Caren, Atacama Truck Parts, Reliper, TRepuestos, North Trucks, Kaufmann, Crescent, Copoval | Esperando | — |
 
 - 16:22 (19:22 UTC): sin respuestas nuevas. Ferrimex/Neumacentro enviado 16:15, esperando.
+
+**Datos para facturación (si el proveedor los pide):** RUT 76.725.516-0 · Giro: Distribuidora · REDCHILE DISTRIBUCION
