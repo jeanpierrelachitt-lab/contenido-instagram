@@ -184,6 +184,18 @@ Todo se ajusta en `config.json` → `seguimiento` (`cada_min`, `recordatorio_hor
 El computador debe estar encendido con el script corriendo. Si prefieres no dejar una ventana abierta,
 programa `python seguimiento.py --una-vez` cada 15 minutos con el Programador de tareas de Windows o con cron.
 
+## Consulta por WhatsApp
+
+Para los proveedores que tienen celular en `correos/proveedores.csv` (aunque no tengan correo):
+
+```bash
+python whatsapp.py --items correos/neumaticos_roadwing.csv --rubro neumaticos,camiones --ref SC-20261216-NEU1
+```
+
+Abre una página con un botón por proveedor; cada botón abre WhatsApp con el mensaje escrito
+(productos, cantidades y la misma referencia del correo) y tú lo envías. WhatsApp no permite enviar
+solo desde un script sin la API de empresas, por eso el último clic es tuyo.
+
 ## Uso
 
 ```bash
