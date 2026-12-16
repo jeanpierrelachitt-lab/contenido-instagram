@@ -14,3 +14,5 @@ Enviado: 16-12-2026 15:54 (hora Chile) a 13 proveedores desde redchiledistribuci
 - 16:22 (19:22 UTC): sin respuestas nuevas. Ferrimex/Neumacentro enviado 16:15, esperando.
 
 **Datos para facturación (si el proveedor los pide):** RUT 76.725.516-0 · Giro: Distribuidora · REDCHILE DISTRIBUCION
+
+- 16:38 (19:38 UTC): Kaufmann (Patricio Yevenes, pyevenes@kaufmann.cl) pidió el RUT a las 16:24; se respondió 76725516-0 a las 16:25. Esperando su cotización. Sin otras respuestas.
