@@ -7,3 +7,5 @@ correos/entrada/
 correos/recibidos.csv
 correos/enviados_clientes.csv
 correos/enviados_clientes/
+correos/seguimiento.json
+correos/respuestas/

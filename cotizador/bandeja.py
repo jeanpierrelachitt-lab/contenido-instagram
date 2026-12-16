@@ -92,6 +92,8 @@ def es_solicitud(cfg: dict, de: str, asunto: str, cuerpo: str, adjuntos: list[st
         dom = _norm(de.rsplit("@", 1)[-1])
         if not any(dom == p or dom.endswith("." + p) or _norm(de) == p for p in permitidos):
             return False
+    if re.search(r"\bSC-\d{8}", asunto) or asunto.startswith("[Cotizador]"):
+        return False  # respuestas de proveedores a nuestras solicitudes (las sigue seguimiento.py)
     texto = _norm(f"{asunto}\n{cuerpo}\n{' '.join(adjuntos)}")
     return any(_norm(p) in texto for p in b.get("palabras", ["cotiz"]))
 

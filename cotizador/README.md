@@ -153,6 +153,37 @@ Para aceptar solo correos de tus clientes, pon sus dominios en `bandeja.remitent
 
 Opciones: `--solo-ver` (lista las solicitudes nuevas sin procesarlas), `--sin-revisar` (solo abre la bandeja).
 
+## Seguimiento automático a proveedores (cada 15 minutos)
+
+`seguimiento.py` envía las solicitudes de cotización, revisa tu correo cada 15 minutos buscando las
+respuestas y recuerda a quien no responde, sin que tengas que hacer nada:
+
+```bash
+export SMTP_USUARIO="tucorreo@gmail.com"
+export SMTP_CLAVE="xxxx xxxx xxxx xxxx"     # contraseña de aplicación de Gmail
+python seguimiento.py nueva --items correos/neumaticos_roadwing.csv --rubro neumaticos
+python seguimiento.py                       # queda corriendo; revisa cada 15 min
+```
+
+En cada revisión:
+1. **Envía** las solicitudes registradas que aún no salen (un correo por proveedor, con pausa entre envíos).
+2. **Busca respuestas** en tu bandeja: por la referencia `SC-...` del asunto o porque vienen en el mismo hilo.
+   Guarda el correo y sus adjuntos en `correos/respuestas/SC-.../` y te **manda un aviso a tu propio correo**
+   con lo que dijo cada proveedor (te llega al celular).
+3. **Recuerda** a quien no respondió después de 24 horas hábiles, en el mismo hilo, solo de lunes a viernes
+   entre 8:00 y 19:00, y máximo 2 veces.
+4. Deja de seguir la solicitud cuando todos respondieron o pasaron 7 días.
+
+Si ya enviaste la solicitud a mano (por ejemplo con los links de Gmail), usa la misma referencia para solo
+seguirla: `python seguimiento.py nueva --items ... --rubro neumaticos --ref SC-20261216-NEU1 --ya-enviada`.
+
+Ver cómo va: `python seguimiento.py estado`. Dejar de seguir: `python seguimiento.py cerrar SC-...`.
+Todo se ajusta en `config.json` → `seguimiento` (`cada_min`, `recordatorio_horas`, `max_recordatorios`,
+`horario`, `dias_maximos`, `avisarme`).
+
+El computador debe estar encendido con el script corriendo. Si prefieres no dejar una ventana abierta,
+programa `python seguimiento.py --una-vez` cada 15 minutos con el Programador de tareas de Windows o con cron.
+
 ## Uso
 
 ```bash

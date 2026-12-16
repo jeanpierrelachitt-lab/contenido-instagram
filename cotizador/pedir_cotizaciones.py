@@ -139,7 +139,7 @@ def armar_correo(cfg: dict, prov: dict, items: list[dict], ref: str, de: str) ->
     msg["To"] = prov["correo"].strip()
     if r.get("correo") and r["correo"] != de:
         msg["Reply-To"] = r["correo"]
-    msg["Message-ID"] = make_msgid()
+    msg["Message-ID"] = make_msgid(domain=de.rsplit("@", 1)[-1] if "@" in de else None)
     msg.set_content(texto)
     msg.add_alternative(f"<html><body style='font-family:Arial,sans-serif'>{cuerpo_html}</body></html>", subtype="html")
     return msg

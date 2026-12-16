@@ -100,5 +100,16 @@
     "dias_atras": 7,
     "revisar_cada_min": 10,
     "puerto": 8765
+  },
+  "seguimiento": {
+    "cada_min": 15,
+    "recordatorio_horas": 24,
+    "max_recordatorios": 2,
+    "horario": [
+      8,
+      19
+    ],
+    "dias_maximos": 7,
+    "avisarme": true
   }
 }
