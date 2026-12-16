@@ -1,68 +1,51 @@
-# Comunicado a inscritos — Chacana Emprende 2026
+# Comunicado a inscritos — Agradecimiento Chacana Emprende 2026
 
 > Completa los campos entre [CORCHETES] antes de enviar.
-> Destinatarios: 89 inscritos (base del 09-11-2026). `{Nombre}` y `{Folio}` se rellenan por persona con las columnas *Nombre* y *Folio* del CSV.
+> `{Nombre}` se rellena por persona con la columna *Nombre* del CSV de inscritos.
 
 ---
 
 ## 1. Versión correo electrónico
 
-**Asunto:** ✅ Tu inscripción a Chacana Emprende está confirmada — {Folio}
+**Asunto:** Gracias por ser parte de Chacana Emprende 2026 🌱
 
 Hola {Nombre}:
 
-¡Gracias por inscribirte en **Chacana Emprende**! Nos alegra contar contigo en este espacio de formación para emprendedoras y emprendedores de Atacama.
+Queremos agradecerte de corazón por tu participación en Chacana Emprende 2026.
 
-Te dejamos los datos para que te organices:
+Tu energía, tus preguntas y tus ganas de emprender hicieron de este encuentro un verdadero espacio de aprendizaje y comunidad para las emprendedoras y emprendedores de Atacama.
 
-- 📅 **Fecha:** [DÍA, FECHA]
-- 🕘 **Hora:** [HORA DE INICIO] – [HORA DE TÉRMINO]
-- 📍 **Lugar:** [NOMBRE DEL LUGAR], [DIRECCIÓN], [COMUNA]
-- 📝 **Tu folio de inscripción:** {Folio}
+Y esto no termina aquí: ya estamos pensando en Chacana Emprende 2027. Queremos que la próxima versión sea aún mejor, y para eso tu experiencia es muy valiosa.
 
-**¿Qué viviremos?**
-[Talleres / charlas / mentorías / feria — 2 o 3 líneas con lo más atractivo del programa]
+[Opcional: Cuéntanos qué te gustó y qué te gustaría aprender el próximo año en este breve formulario: LINK]
 
-**Importante: acreditación**
-Para participar debes acreditarte. Te recomendamos llegar **[XX] minutos antes** con tu **cédula de identidad** y tu **folio {Folio}** (puede ser en el celular). [Si hay acreditación previa en línea: "También puedes acreditarte desde ya en [LINK]".]
+Síguenos en Instagram [@CUENTA] para enterarte primero de las novedades, convocatorias y fechas de 2027.
 
-Si ya no puedes asistir, avísanos respondiendo este correo para liberar tu cupo a otra persona emprendedora.
+¿Quieres escribirnos? Responde este correo o escríbenos a [CORREO DE CONTACTO].
 
-¿Dudas? Escríbenos a [CORREO DE CONTACTO] o al WhatsApp [TELÉFONO].
+¡Gracias por emprender con nosotros!
 
-¡Nos vemos en Chacana Emprende!
-
+Con cariño,
 **[NOMBRE / CARGO]**
 Equipo Chacana Emprende
-[Instagram: @CUENTA] · [Logos de organizadores y aliados]
 
 ---
 
-## 2. Versión WhatsApp (corta)
+## 2. Versión WhatsApp
 
 Hola {Nombre} 👋 Te escribe el equipo de *Chacana Emprende*.
 
-Tu inscripción está confirmada ✅ (folio *{Folio}*).
+¡Gracias por ser parte de *Chacana Emprende 2026*! 🙌 Tu participación, tus ganas y tu energía emprendedora hicieron de este encuentro algo muy especial para Atacama.
 
-📅 [FECHA] · 🕘 [HORA]
-📍 [LUGAR], [DIRECCIÓN], [COMUNA]
+Ya estamos pensando en *Chacana Emprende 2027* y queremos construirlo contigo 🌱
+[Opcional: Cuéntanos qué te gustaría aprender el próximo año: LINK]
 
-Recuerda *acreditarte*: llega [XX] min antes con tu carnet y tu folio. [O acredítate aquí: LINK]
-
-Si no puedes asistir, respóndenos para liberar tu cupo 🙏
-¡Te esperamos!
-
----
-
-## 3. Recordatorio (enviar 1 día antes)
-
-Hola {Nombre} 🌟 ¡Mañana es *Chacana Emprende*!
-📍 [LUGAR] · 🕘 [HORA]
-Trae tu carnet y tu folio *{Folio}* para acreditarte rápido. ¡Nos vemos!
+Síguenos en Instagram [@CUENTA] para enterarte primero de las novedades.
+¡Gracias por emprender con nosotros! 💛
 
 ---
 
 ### Notas de envío
-- Solo 2 de 89 inscritos están acreditados: el recordatorio de acreditación es el mensaje clave.
-- Hay teléfonos con y sin código 56 en el CSV; normalízalos a `+569XXXXXXXX` antes de enviar por WhatsApp.
-- Envía los correos con copia oculta (CCO) o uno por uno, nunca con todos los destinatarios visibles.
+- Envía los correos con copia oculta (CCO) o uno por uno.
+- Teléfonos: normaliza a `+569XXXXXXXX` antes de enviar por WhatsApp.
+- Para enviar uno por uno con nombre personalizado usa `herramientas/generar_envios.py`.
