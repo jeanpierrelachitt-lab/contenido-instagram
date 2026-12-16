@@ -77,7 +77,8 @@
     "telefono": "",
     "correo": "redchiledistribucion@gmail.com",
     "rut": "76.725.516-0",
-    "giro": "Distribuidora"
+    "giro": "Distribuidora",
+    "direccion_despacho": "Vallejos 785, Copiapó centro"
   },
   "correos": {
     "dias_para_responder": 2,
