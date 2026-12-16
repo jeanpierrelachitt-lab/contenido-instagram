@@ -10,3 +10,5 @@ Enviado: 16-12-2026 15:54 (hora Chile) a 13 proveedores desde redchiledistribuci
 | Neumacentro, Cambiatuneumatico, Cruz y Cía, Neumachile, Neumamerica (enviado 16:08, despacho a Copiapó) | Esperando | — |
 | Ferrimex / Neumacentro Copiapó (enviado 16:15) | Esperando | — |
 | Varmontt, FJ Automotriz, GM Lubricentro, Caren, Atacama Truck Parts, Reliper, TRepuestos, North Trucks, Kaufmann, Crescent, Copoval | Esperando | — |
+
+- 16:22 (19:22 UTC): sin respuestas nuevas. Ferrimex/Neumacentro enviado 16:15, esperando.
