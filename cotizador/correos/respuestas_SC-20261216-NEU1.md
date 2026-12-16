@@ -8,4 +8,5 @@ Enviado: 16-12-2026 15:54 (hora Chile) a 13 proveedores desde redchiledistribuci
 | AZEDAN (jefecopiapo@azedan.cl) | Respondió 16:00 | Sin stock en la zona ni en bodega central |
 | Salfa (jriquelmep@salfa.cl) | Rebotó | Mensaje bloqueado por el servidor de Salfa: llamar al (52) 2200400 |
 | Neumacentro, Cambiatuneumatico, Cruz y Cía, Neumachile, Neumamerica (enviado 16:08, despacho a Copiapó) | Esperando | — |
+| Ferrimex / Neumacentro Copiapó (enviado 16:15) | Esperando | — |
 | Varmontt, FJ Automotriz, GM Lubricentro, Caren, Atacama Truck Parts, Reliper, TRepuestos, North Trucks, Kaufmann, Crescent, Copoval | Esperando | — |
