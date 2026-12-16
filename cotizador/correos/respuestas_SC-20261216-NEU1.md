@@ -1,0 +1,10 @@
+# Respuestas — SC-20261216-NEU1
+
+Ítems: (1) URGENTE 215/75 R16C 116/114T · (2) 225/75 R16C 12PR 121/120R ×4
+Enviado: 16-12-2026 15:54 (hora Chile) a 13 proveedores desde redchiledistribucion@gmail.com
+
+| Proveedor | Estado | Detalle |
+|---|---|---|
+| AZEDAN (jefecopiapo@azedan.cl) | Respondió 16:00 | Sin stock en la zona ni en bodega central |
+| Salfa (jriquelmep@salfa.cl) | Rebotó | Mensaje bloqueado por el servidor de Salfa: llamar al (52) 2200400 |
+| Varmontt, FJ Automotriz, GM Lubricentro, Caren, Atacama Truck Parts, Reliper, TRepuestos, North Trucks, Kaufmann, Crescent, Copoval | Esperando | — |
