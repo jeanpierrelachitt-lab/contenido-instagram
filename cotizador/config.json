@@ -1,5 +1,5 @@
 {
-  "empresa": "Tu empresa (edita config.json)",
+  "empresa": "REDCHILE DISTRIBUCION",
   "destino": {
     "ciudad": "Copiapó",
     "region": "Atacama"
@@ -73,9 +73,9 @@
   "remitente": {
     "nombre": "Tu nombre (edita config.json)",
     "cargo": "Abastecimiento",
-    "empresa": "Tu empresa (edita config.json)",
+    "empresa": "REDCHILE DISTRIBUCION",
     "telefono": "",
-    "correo": ""
+    "correo": "redchiledistribucion@gmail.com"
   },
   "correos": {
     "dias_para_responder": 2,
