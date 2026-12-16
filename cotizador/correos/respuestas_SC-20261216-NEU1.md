@@ -43,3 +43,5 @@ Nota: el 215 viene en índice R (170 km/h), no T (190 km/h); carga 116/114 igual
 - 18:31 (21:31 UTC): sin respuestas nuevas.
 
 - 18:47 (21:47 UTC): sin respuestas nuevas.
+
+- 19:03 (22:03 UTC): sin respuestas nuevas. Fin de jornada; próxima revisión jueves 17-12 08:30.
