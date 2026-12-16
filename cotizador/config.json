@@ -81,5 +81,11 @@
     "dias_para_responder": 2,
     "segundos_entre_envios": 20,
     "maximo_por_ejecucion": 30
-  }
+  },
+  "condiciones": {
+    "forma_pago": "Transferencia o crédito a 30 días con orden de compra (edita config.json)",
+    "despacho": "Incluido hasta el lugar de entrega indicado",
+    "garantia": "Garantía del fabricante"
+  },
+  "gmail_cuenta": 4
 }

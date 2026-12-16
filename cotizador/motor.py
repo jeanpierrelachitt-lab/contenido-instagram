@@ -199,6 +199,8 @@ def armar_propuesta(cfg: dict, solicitud: dict, items: list[dict], sin_oferta: l
         # para recalcular en el panel cuando el dueño ingresa un precio cotizado
         "calculo": {k: cfg[k] for k in ("iva_pct", "margen_pct", "margen_incluye_envio",
                                         "precios_proveedor_incluyen_iva")},
+        "remitente": cfg.get("remitente", {}), "condiciones": cfg.get("condiciones", {}),
+        "gmail_cuenta": cfg.get("gmail_cuenta"),
         "solicitud": solicitud, "items": salida, "sin_oferta": sin_oferta or [], "resumen_agente": resumen,
         "totales_sugeridos": totales(cfg, salida),
     }
@@ -218,10 +220,14 @@ def guardar_propuesta(prop: dict) -> dict:
     js = SALIDA / f"{prop['id']}.json"
     js.write_text(json.dumps(prop, ensure_ascii=False, indent=2), encoding="utf-8")
     datos = json.dumps(prop, ensure_ascii=False).replace("</", "<\\/")
-    html = PLANTILLA.read_text(encoding="utf-8").replace("/*__PROPUESTA__*/{}", datos, 1)
+    correo_js = (BASE / "panel_correo.js").read_text(encoding="utf-8")
+
+    def rellenar(plantilla: Path) -> str:
+        return (plantilla.read_text(encoding="utf-8").replace("/*__PROPUESTA__*/{}", datos, 1)
+                .replace("/*__CORREO__*/", correo_js, 1))
+    html = rellenar(PLANTILLA)
     panel = SALIDA / f"{prop['id']}.html"
     panel.write_text(html, encoding="utf-8")
     mision = SALIDA / f"{prop['id']}-mision.html"
-    mision.write_text(PLANTILLA_MISION.read_text(encoding="utf-8").replace("/*__PROPUESTA__*/{}", datos, 1),
-                      encoding="utf-8")
+    mision.write_text(rellenar(PLANTILLA_MISION), encoding="utf-8")
     return {"json": str(js), "panel": str(panel), "mision": str(mision)}

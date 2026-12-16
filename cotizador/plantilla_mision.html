@@ -68,6 +68,15 @@ pre{background:var(--pan);border:1px solid var(--line);border-radius:10px;paddin
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.fig{min-height:300px;order:2}}
 @media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}.st{width:100%}}
 @media(prefers-reduced-motion:no-preference){#rocket{transition:transform 1.8s cubic-bezier(.5,0,.9,.4)}#flame{transition:opacity .3s}.gauge i{transition:width .5s}}
+.inst{margin-bottom:12px;max-width:760px}.inst summary{cursor:pointer;min-height:40px;font-weight:600}
+.inst label{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:10px;align-items:center;font-size:15px;padding:4px 0}
+.inst input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px;min-height:44px;text-align:right}
+@media(max-width:600px){.inst label{grid-template-columns:minmax(0,1fr)}}
+.climail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:12px;max-width:760px}
+.climail label{font-size:14px;color:var(--mut)}
+.climail input{display:block;width:100%;margin-top:3px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px;min-height:44px}
+.lnk{display:inline-flex;align-items:center;text-decoration:none}.lnk[hidden]{display:none}
+@media(max-width:600px){.climail{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -88,10 +97,17 @@ pre{background:var(--pan);border:1px solid var(--line);border-radius:10px;paddin
     <div id="sin"></div>
   </section>
   <section class="wrap launch">
+    <div class="climail">
+      <label>Correo del cliente<input id="c-mail" type="email" autocomplete="email" placeholder="abastecimiento@minera.cl"></label>
+      <label>Nombre del contacto (opcional)<input id="c-nom" autocomplete="name"></label>
+    </div>
     <div class="acts">
       <button class="btn" id="b-go" type="button">Lanzar cotización</button>
       <button class="btn alt" id="b-oc" type="button">Lista de compras</button>
+      <button class="btn alt" id="b-mail" type="button">Correo al cliente</button>
       <button class="btn alt" id="b-copy" type="button">Copiar</button>
+      <a class="btn alt lnk" id="a-gmail" target="_blank" rel="noopener" hidden>Abrir en Gmail</a>
+      <a class="btn alt lnk" id="a-mailto" hidden>Abrir en otro correo</a>
     </div>
     <div id="msg" role="status"></div>
     <pre id="out">Da GO a los ítems y lanza la cotización.</pre>
@@ -262,6 +278,7 @@ $('b-copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText($('out').textContent); $('msg').textContent = 'Copiado.'; }
   catch (e) { $('msg').textContent = 'No se pudo copiar; selecciona el texto.'; }
 });
+/*__CORREO__*/
 render();
 }
 </script>

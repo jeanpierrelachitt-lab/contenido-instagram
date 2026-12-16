@@ -103,6 +103,24 @@ plazo y costo de despacho, validez, condiciones de pago y si emiten factura.
    Queda registro en `correos/enviados.csv` y no repite el mismo envío (salvo `--reenviar`).
    Con `--propuesta` también se incluyen los ítems "sin oferta confiable".
 
+## Propuesta al cliente por correo (con y sin instalación)
+
+Cuando apruebas los ítems en el panel (cualquiera de las dos vistas):
+
+1. Si algún ítem se puede instalar, abre **"Opción con instalación"** y escribe el valor
+   **neto por unidad** que cobras por instalar. Deja vacío lo que no lleva instalación.
+2. Escribe el correo y el nombre del contacto de la minera.
+3. Pulsa **Correo al cliente**: se arma el correo con el detalle de los ítems (precio neto),
+   y dos totales con IVA: **OPCIÓN 1 – SIN INSTALACIÓN** y **OPCIÓN 2 – CON INSTALACIÓN**
+   (si no pusiste instalación, sale un solo total), más las condiciones comerciales.
+4. **Abrir en Gmail** abre un borrador listo en tu cuenta (`gmail_cuenta` en `config.json`,
+   hoy la `u/4`); **Abrir en otro correo** usa tu programa de correo; **Copiar** lo copia.
+   Nada se envía solo: lo revisas y lo envías tú.
+
+Los datos del correo y la instalación quedan guardados en el navegador para esa propuesta.
+Edita en `config.json`: `remitente` (firma) y `condiciones` (`forma_pago`, `despacho`, `garantia`).
+La instalación es un servicio tuyo: no lleva el 60% automático, cobras lo que escribas.
+
 ## Uso
 
 ```bash

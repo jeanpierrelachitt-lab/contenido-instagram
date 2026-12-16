@@ -62,6 +62,15 @@ pre{background:var(--pan);border-radius:8px;padding:14px;overflow-x:auto;font-si
 .note{color:var(--mut);font-size:14px}
 @media(max-width:820px){.it{grid-template-columns:52px minmax(0,1fr)}.it>:not(.ck){grid-column:2}}
 @media print{.top{background:none;color:#000}.acts,#msg,select{display:none}}
+.inst{margin-bottom:12px;max-width:760px}.inst summary{cursor:pointer;min-height:40px;font-weight:600}
+.inst label{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:10px;align-items:center;font-size:15px;padding:4px 0}
+.inst input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px;min-height:44px;text-align:right}
+@media(max-width:600px){.inst label{grid-template-columns:minmax(0,1fr)}}
+.climail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:12px;max-width:760px}
+.climail label{font-size:14px;color:var(--mut)}
+.climail input{display:block;width:100%;margin-top:3px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px;min-height:44px}
+.lnk{display:inline-flex;align-items:center;text-decoration:none}.lnk[hidden]{display:none}
+@media(max-width:600px){.climail{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -78,10 +87,17 @@ pre{background:var(--pan);border-radius:8px;padding:14px;overflow-x:auto;font-si
     <div id="sin"></div>
   </section>
   <section class="box">
+    <div class="climail">
+      <label>Correo del cliente<input id="c-mail" type="email" autocomplete="email" placeholder="abastecimiento@minera.cl"></label>
+      <label>Nombre del contacto (opcional)<input id="c-nom" autocomplete="name"></label>
+    </div>
     <div class="acts">
       <button class="btn" id="b-cli" type="button">Cotización para el cliente</button>
       <button class="btn alt" id="b-oc" type="button">Lista de compras a proveedores</button>
+      <button class="btn alt" id="b-mail" type="button">Correo al cliente</button>
       <button class="btn alt" id="b-copy" type="button">Copiar</button>
+      <a class="btn alt lnk" id="a-gmail" target="_blank" rel="noopener" hidden>Abrir en Gmail</a>
+      <a class="btn alt lnk" id="a-mailto" hidden>Abrir en otro correo</a>
       <button class="btn alt" id="b-print" type="button">Imprimir / PDF</button>
     </div>
     <div id="msg" role="status"></div>
@@ -219,6 +235,7 @@ $('b-copy').addEventListener('click', async () => {
   catch (e) { $('msg').textContent = 'No se pudo copiar; selecciona el texto manualmente.'; }
 });
 $('b-print').addEventListener('click', () => { try { window.print(); } catch (e) { $('msg').textContent = 'Imprimir no está disponible aquí.'; } });
+/*__CORREO__*/
 render();
 }
 </script>
