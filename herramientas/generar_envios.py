@@ -42,7 +42,7 @@ pre{white-space:pre-wrap;background:#f6f6f6;padding:10px;border-radius:8px;font-
 <label>Link encuesta / ideas para 2027 (opcional)<input data-k="LINK"></label>
 <label>Instagram<input data-k="IG" placeholder="@chacanaemprende"></label>
 <label>Correo de contacto<input data-k="CORREO"></label>
-<label>Firma (nombre / cargo)<input data-k="FIRMA"></label>
+<label>Firma (nombre / cargo)<input data-k="FIRMA" placeholder="Jean Pierre Lachitt Fritis, Director Ejecutivo"></label>
 </fieldset>
 <h3>Vista previa</h3><pre id="pv"></pre>
 <p><button class="g" id="cco">Copiar todos los correos (para CCO)</button> <span id="st"></span></p>
@@ -52,34 +52,45 @@ const P=__DATA__;
 const f=[...document.querySelectorAll('[data-k]')], S=JSON.parse(localStorage.ch||'{}'), sent=JSON.parse(localStorage.chs||'{}');
 f.forEach(i=>{i.value=S[i.dataset.k]||'';i.oninput=()=>{S[i.dataset.k]=i.value;localStorage.ch=JSON.stringify(S);draw()}});
 const v=k=>S[k]&&S[k].trim()?S[k].trim():'['+k+']';
-function wsp(p){return `Hola ${p.nombre} 👋 Te escribimos desde *Chacana Emprende*.
+const NOTA='https://www.atacamanoticias.cl/2026/11/25/copiapo-mas-de-150-asistentes-consolidan-a-chacana-emprende-como-un-gran-polo-de-innovacion-y-emprendimiento-indigena/';
+function wsp(p){return `Hola ${p.nombre} 👋 Te escribimos desde *Fundación Atacamita*.
 
-Solo queríamos decirte *GRACIAS* 💛 por ser parte de Chacana Emprende 2026.
+¡*GRACIAS* 💛 por ser parte del *Encuentro Regional Chacana Emprende Atacama 2026*!
 
-Fuimos *121 emprendedoras y emprendedores* de Copiapó, Vallenar, Chañaral, Caldera, Huasco y más comunas, compartiendo ideas, aprendizajes y redes. Tu presencia hizo la diferencia 🙌
+Fuimos *más de 150 personas* en el Hotel Antay de Copiapó: emprendedores indígenas, comunidades, empresas, autoridades y delegaciones de Australia, Argentina, Perú y Bolivia, *conectando territorios y fortaleciendo comunidades* 🌄
 
-Y esto recién comienza: *ya estamos preparando Chacana Emprende 2027* 🌱${S.LINK?'\n\n¿Qué te gustaría aprender o vivir el próximo año? Cuéntanos en 1 minuto 👉 '+S.LINK:'\n\n¿Qué te gustaría aprender o vivir el próximo año? Respóndenos este mensaje, ¡te leemos!'}
+Tu presencia hizo posible este encuentro 🙌
 
-Síguenos en ${v('IG')} para ser de los primeros en enterarte.
+📰 Revive lo que logramos juntos: ${NOTA}
 
+Y esto recién comienza: *ya estamos preparando Chacana Emprende 2027* 🌱${S.LINK?'\n¿Qué te gustaría vivir el próximo año? Cuéntanos en 1 minuto 👉 '+S.LINK:'\n¿Qué te gustaría vivir el próximo año? Respóndenos este mensaje, ¡te leemos!'}
+
+Síguenos en ${v('IG')} para enterarte primero.
 ¡Seguimos emprendiendo juntos! 🚀`}
-function asunto(p){return p.nombre+', gracias por ser parte de Chacana Emprende 2026 💛'}
+function asunto(p){return p.nombre+', gracias por ser parte de Chacana Emprende Atacama 2026 💛'}
 function correo(p){return `Hola ${p.nombre}:
 
-Gracias. Así, en simple y de corazón: gracias por ser parte de Chacana Emprende 2026.
+Desde Fundación Atacamita queremos darte las gracias, de corazón, por ser parte del Encuentro Regional Chacana Emprende Atacama 2026.
 
-Este año nos reunimos 121 emprendedoras, emprendedores, empresas e instituciones de Copiapó, Vallenar, Chañaral, Caldera, Huasco, Diego de Almagro, Tierra Amarilla y otras comunas. Fue un encuentro diverso y con raíces: casi la mitad de quienes participaron pertenece a pueblos originarios —diaguita, colla, aymara, mapuche, chango y quechua—, y eso le da a Chacana Emprende su identidad más profunda.
+Bajo el lema "Conectando territorios, fortaleciendo comunidades", nos reunimos más de 150 personas en el Hotel Antay de Copiapó: emprendedoras y emprendedores indígenas, comunidades, empresas, la industria minera, autoridades regionales, Corfo, gremios y delegaciones internacionales de Australia, Argentina, Perú y Bolivia.
 
-Como la chacana, que une caminos y conecta mundos, este espacio fue posible porque cada persona trajo su experiencia, sus preguntas y sus ganas de crecer. Tu participación fue parte esencial de eso.
+Juntos vivimos paneles de expertos, un panel de mujeres líderes y espacios de networking pensados para abrir oportunidades reales de negocio, inversión y encadenamiento comercial. Y, sobre todo, reactivamos una historia de cooperación e intercambio entre los pueblos de la cordillera que existe desde hace más de 11.000 años, proyectándola hacia la innovación, la minería del futuro y la sostenibilidad.
+
+Nada de esto habría sido posible sin ti. Tu participación, tus preguntas y tus conversaciones fueron el corazón del encuentro.
+
+📰 Revive lo que logramos juntos en la nota de Atacama Noticias:
+${NOTA}
 
 Ya estamos pensando en 2027
 
-Chacana Emprende 2027 ya está en marcha, y queremos construirlo contigo. Queremos saber qué te sirvió, qué mejorarías y qué te gustaría aprender el próximo año.
-${S.LINK?'\n👉 Cuéntanos en este breve formulario (toma 1 minuto): '+S.LINK+'\n':'\nRespóndenos este correo con tus ideas: leemos cada mensaje.\n'}
-Mientras tanto, mantengámonos en contacto:
-• Síguenos en Instagram ${v('IG')} para enterarte primero de las fechas, convocatorias y novedades.
-• Comparte tus fotos del encuentro etiquetándonos: nos encanta ver a nuestra comunidad crecer.
+Chacana Emprende 2027 ya está en marcha, y queremos construirlo contigo: con más oportunidades, más conexiones y más emprendimiento con identidad.
+${S.LINK?'\n👉 Cuéntanos qué te sirvió y qué te gustaría vivir el próximo año (toma 1 minuto): '+S.LINK+'\n':'\nRespóndenos este correo con tus ideas para 2027: leemos cada mensaje.\n'}
+Mantengámonos en contacto:
+• Síguenos en Instagram ${v('IG')} para enterarte primero de fechas y convocatorias.
+• Comparte tus fotos del encuentro y etiquétanos.
 • ¿Dudas o propuestas? Escríbenos a ${v('CORREO')}.
+
+Agradecemos también al Gobierno Regional de Atacama y al Consejo Regional, cuyo apoyo hizo posible esta iniciativa.
 
 Gracias por emprender, por creer en tu territorio y por caminar con nosotros.
 
@@ -87,7 +98,7 @@ Gracias por emprender, por creer en tu territorio y por caminar con nosotros.
 
 Con cariño,
 ${v('FIRMA')}
-Equipo Chacana Emprende`}
+Fundación Atacamita · Chacana Emprende`}
 function mark(k){sent[k]=1;localStorage.chs=JSON.stringify(sent);draw()}
 function draw(){const p0=P[0];pv.textContent='— WhatsApp —\n'+wsp(p0)+'\n\n— Correo —\nAsunto: '+asunto(p0)+'\n\n'+correo(p0);
 const faltan=f.filter(i=>!i.value.trim()&&i.dataset.k!=='LINK').length;
