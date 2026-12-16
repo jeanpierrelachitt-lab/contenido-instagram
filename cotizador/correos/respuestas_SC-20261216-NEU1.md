@@ -20,3 +20,14 @@ Enviado: 16-12-2026 15:54 (hora Chile) a 13 proveedores desde redchiledistribuci
 - 16:54 (19:54 UTC): Cruz y Cía (Carolina Pinochet, carolinapinochet@cruzycia.cl) pidió dirección de despacho a las 16:43; se respondió 'Vallejos 785, Copiapó centro' a las 16:53. Esperando cotización de Cruz y Cía y Kaufmann.
 
 **Dirección de despacho:** Vallejos 785, Copiapó centro
+
+## 17:10 — Cotización Cruz y Cía N° 5700565 (Carolina Pinochet, +56 9 6120 2282)
+Vigencia 7 días · pago contado · despacho 36–48 h tras confirmar · flete $16.822 + IVA por neumático (zona urbana) · emite factura.
+
+| Ítem | Marca/modelo | Stock | Costo neto unit. | + flete neto | Venta neta unit. (60% s/producto) | Venta c/IVA unit. |
+|---|---|---|---|---|---|---|
+| 215/75 R16C 116/114R 10PR | Hifly Super2000 | 10 | $74.425 | $16.822 | $135.902 | $161.723 |
+| 215/75 R16C 116/114R 10PR | Sailun Commercio Pro | 16 | $82.890 | $16.822 | $149.446 | $177.841 |
+| 225/75 R16C 121/120R 12PR ×4 | Hifly Super2000 | 20 | $82.850 | $16.822 | $149.382 | $177.765 (total 4: $711.058) |
+
+Nota: el 215 viene en índice R (170 km/h), no T (190 km/h); carga 116/114 igual. Para aceptar piden nombre, teléfono y datos de facturación.
