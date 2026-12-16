@@ -1,3 +1,5 @@
 .agente.json
 propuestas/
 __pycache__/
+correos/enviados.csv
+correos/borradores/

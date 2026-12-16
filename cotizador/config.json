@@ -69,5 +69,17 @@
       "especialidad": "Neumáticos (camión, camioneta, maquinaria/OTR) y repuestos e insumos para maquinaria y vehículos: filtros, lubricantes, baterías.",
       "notas": "Si la página no muestra precio, registrar el producto sin precio: el dueño lo cotiza con Salfa."
     }
-  ]
+  ],
+  "remitente": {
+    "nombre": "Tu nombre (edita config.json)",
+    "cargo": "Abastecimiento",
+    "empresa": "Tu empresa (edita config.json)",
+    "telefono": "",
+    "correo": ""
+  },
+  "correos": {
+    "dias_para_responder": 2,
+    "segundos_entre_envios": 20,
+    "maximo_por_ejecucion": 30
+  }
 }

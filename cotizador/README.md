@@ -72,6 +72,37 @@ guardado en ese navegador y el ítem queda marcado "Precio cotizado a mano por e
 Si Salfa publica precios en su web, cambia `precios_publicos` a `true` y vuelve a correr
 `python configurar_agente.py`.
 
+## Pedir cotización a proveedores por correo
+
+`pedir_cotizaciones.py` arma y envía desde tu correo una "Solicitud de cotización" a los
+proveedores de `correos/proveedores.csv`. **El correo nunca menciona al cliente final**: solo
+productos, cantidades y entrega en Copiapó. Pide precio (neto o con IVA), marca y modelo, stock,
+plazo y costo de despacho, validez, condiciones de pago y si emiten factura.
+
+1. Completa `correos/proveedores.csv`: correo de ventas de cada proveedor, rubros separados por
+   `;` (p. ej. `neumaticos;repuestos`) y `activo` = si/no. Usa solo correos de contacto comercial
+   publicados por la empresa o que te hayan dado.
+2. Completa `remitente` en `config.json` (nombre, cargo, teléfono, correo de respuesta).
+3. Credenciales (no se guardan en archivos). Con Gmail, crea una *contraseña de aplicación*
+   (Cuenta de Google → Seguridad → Verificación en dos pasos → Contraseñas de aplicaciones):
+   ```bash
+   export SMTP_USUARIO="tucorreo@gmail.com"
+   export SMTP_CLAVE="xxxx xxxx xxxx xxxx"
+   ```
+4. Revisa y envía:
+   ```bash
+   # Muestra el correo y guarda borradores .eml, sin enviar:
+   python pedir_cotizaciones.py --propuesta propuestas/PROP-....json --solo-pendientes --a Salfa
+   # Solo los neumáticos, a todos los proveedores de neumáticos, y enviar:
+   python pedir_cotizaciones.py --propuesta propuestas/PROP-....json --filtro neumatico --rubro neumaticos --enviar
+   # Desde una lista propia (CSV con descripcion,cantidad,unidad):
+   python pedir_cotizaciones.py --items mis_items.csv --rubro epp --enviar
+   ```
+   Con `--enviar` pide confirmación escribiendo `si`. Envía de a uno con 20 s de pausa y máximo
+   30 por vez (configurable en `config.json` → `correos`), para que Gmail no lo marque como spam.
+   Queda registro en `correos/enviados.csv` y no repite el mismo envío (salvo `--reenviar`).
+   Con `--propuesta` también se incluyen los ítems "sin oferta confiable".
+
 ## Uso
 
 ```bash
