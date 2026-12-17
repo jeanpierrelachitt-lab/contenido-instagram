@@ -16,3 +16,4 @@ Complemento enviado en los mismos hilos: índice de carga 114/110 o superior (p.
 - Grenlander R/T 265/60R18 114Q — Easy (sin precio visible)
 - Roadcruza RA1100 A/T LT 265/60R18 8PR 114/110S — Falabella (ver ficha)
 Medida confirmada por el usuario: LT 265/60 R18 114/110S. Enviado 2º complemento con la velocidad S a los 3 proveedores.
+Cantidad confirmada por el usuario: 4 unidades (los proveedores ya cotizan precio para 4 u.).
