@@ -15,6 +15,6 @@ Queremos construirlo junto a emprendedores, comunidades, empresas y aliados de A
 ✅ Conectar con otros emprendedores de la región
 ✅ Recibir oportunidades de negocio, capacitación y financiamiento
 
-👉 Únete aquí: [LINK DEL GRUPO]
+👉 Únete aquí: https://chat.whatsapp.com/LlofLD4JUvHCRBbidhNGjm
 
 ¡Te esperamos para seguir emprendiendo con identidad! 🚀
