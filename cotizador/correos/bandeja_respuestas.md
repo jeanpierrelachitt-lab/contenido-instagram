@@ -2,3 +2,8 @@
 
 | Fecha | Remitente | Asunto | Acción |
 |---|---|---|---|
+| 17-12 10:25 | ventas@neumachile.cl | RE: SC-20261216-NEU1 (pide RUT y razón social) | Respondido automático: RUT, giro, dirección; requerimiento ya resuelto |
+| 17-12 10:25 | gonzalo.olivera@empresaspolar.com | Fwd: Revisión antecedentes (documentos para crear cliente/crédito, adjunto formulario xlsx) | Para el usuario: requiere documentos de la empresa |
+| 17-12 10:25 | jcbecerra@prixus.cl | RED CHILE DISTRIBUCION / PRIXUS ERP (invitación de calendario) | Para el usuario: invitación a reunión |
+| 17-12 10:25 | Hostales (Backpackers San Pedro, El Ají Rojo) | Respuestas automáticas a campaña de abarrotes | Ignorado (autorespuesta) |
+| 17-12 10:25 | Mercado Pago, Banco Falabella, Vespucio Norte, Tiendanube | Notificaciones | Ignorado |
