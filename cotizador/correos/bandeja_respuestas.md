@@ -10,3 +10,4 @@
 | 17-12 10:32 | ventas@neumachile.cl | RE: SC-20261216-NEU1 | Enviado complemento: razón social REDCHILE INVERSIONES SPA, quiénes somos, firma completa |
 | 17-12 11:11 | northtrucks.chile@gmail.com | Re: SC-20261216-NEU1 (no manejan neumáticos, solo repuestos mecánicos maquinaria/camiones) | Respondido automático: gracias, requerimiento resuelto, se considera para repuestos |
 | 17-12 11:11 | HeyGen | Promoción | Ignorado |
+| 17-12 12:12 | carlos.llanos@neumachile.cl (cc Paulino Cifuentes, Carlos Valderrama) | RE: SC-20261216-NEU1 (derivó a vendedores zona norte para cotizar) | Respondido automático: gracias, requerimiento resuelto, interés para próximos |
