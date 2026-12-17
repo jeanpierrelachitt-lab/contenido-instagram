@@ -1,8 +1,8 @@
-# Invitación WhatsApp — Sé parte de Chacana Emprende 2027
+# Invitación WhatsApp (general) — Sé parte de Chacana Emprende 2027
 
-Hola {Nombre} 👋 Te escribimos desde *Fundación Atacamita*.
+¡Hola! 👋 Te escribimos desde *Fundación Atacamita*.
 
-Gracias por ser parte de *Chacana Emprende Atacama 2026* 💛 Fuimos más de 150 personas conectando territorios y fortaleciendo comunidades.
+En noviembre realizamos el *Encuentro Regional Chacana Emprende Atacama 2026* 🌄 Más de 150 personas, entre emprendedores indígenas, comunidades, empresas, autoridades y delegaciones de Australia, Argentina, Perú y Bolivia, nos reunimos en Copiapó para conectar territorios y fortalecer comunidades.
 
 📰 Revive el encuentro en la nota de Atacama Noticias:
 https://www.atacamanoticias.cl/2026/11/25/copiapo-mas-de-150-asistentes-consolidan-a-chacana-emprende-como-un-gran-polo-de-innovacion-y-emprendimiento-indigena/
@@ -17,4 +17,4 @@ Queremos construirlo junto a emprendedores, comunidades, empresas y aliados de A
 
 👉 Únete aquí: https://chat.whatsapp.com/LlofLD4JUvHCRBbidhNGjm
 
-¡Te esperamos para seguir emprendiendo con identidad! 🚀
+¡Comparte este mensaje con quienes quieran emprender con identidad! 🚀
