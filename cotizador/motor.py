@@ -27,6 +27,23 @@ def cargar_config(path: Path = CONFIG_PATH) -> dict:
         return json.load(f)
 
 
+def firma(cfg: dict, de: str | None = None) -> list[str]:
+    """Firma de todos los correos: contacto + datos de la empresa (RUT, giro, dirección, web)."""
+    r = cfg.get("remitente", {}) or {}
+    malo = lambda x: not x or "edita config" in x or "ejemplo.cl" in x
+    lin = [r.get("nombre"), r.get("cargo"), r.get("empresa") or cfg.get("empresa")]
+    if r.get("razon_social"):
+        lin.append(f"Razón social: {r['razon_social']}")
+    if r.get("rut"):
+        lin.append(f"RUT: {r['rut']}" + (f" · Giro: {r['giro']}" if r.get("giro") else ""))
+    if r.get("direccion_despacho"):
+        lin.append(f"Dirección: {r['direccion_despacho']}")
+    if r.get("telefono"):
+        lin.append(f"Teléfono / WhatsApp: {r['telefono']}")
+    lin += [r.get("correo") or de, r.get("web")]
+    return [x for x in lin if not malo(x)]
+
+
 def _r(x: float) -> int:
     """Redondeo comercial (0,5 hacia arriba)."""
     return int(math.floor(x + 0.5))
@@ -199,7 +216,7 @@ def armar_propuesta(cfg: dict, solicitud: dict, items: list[dict], sin_oferta: l
         # para recalcular en el panel cuando el dueño ingresa un precio cotizado
         "calculo": {k: cfg[k] for k in ("iva_pct", "margen_pct", "margen_incluye_envio",
                                         "precios_proveedor_incluyen_iva")},
-        "remitente": cfg.get("remitente", {}), "condiciones": cfg.get("condiciones", {}),
+        "remitente": cfg.get("remitente", {}), "firma": firma(cfg), "condiciones": cfg.get("condiciones", {}),
         "gmail_cuenta": cfg.get("gmail_cuenta"),
         "solicitud": solicitud, "items": salida, "sin_oferta": sin_oferta or [], "resumen_agente": resumen,
         "totales_sugeridos": totales(cfg, salida),

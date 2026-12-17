@@ -55,7 +55,9 @@ function correoCliente() {
       `\nTotal neto (productos + instalación): ${clp(n2)}\nIVA ${P.iva_pct}%: ${clp(iva2)}\nTOTAL: ${clp(n2 + iva2)}`
     : `Total neto: ${clp(t.neto)}\nIVA ${P.iva_pct}%: ${clp(t.iva)}\nTOTAL: ${clp(t.total)}`;
   if (instNeto) cond.splice(2, 0, `Instalación (opción 2): en ${S.lugar_entrega || 'el lugar de entrega'}, coordinada con ustedes`);
-  const firma = [R0.nombre, R0.cargo, R0.empresa || P.empresa, R0.telefono, R0.correo].filter(Boolean);
+  const firma = P.firma || [R0.nombre, R0.cargo, R0.empresa || P.empresa, R0.razon_social && 'Razón social: ' + R0.razon_social,
+    R0.rut && 'RUT: ' + R0.rut + (R0.giro ? ' · Giro: ' + R0.giro : ''), R0.direccion_despacho && 'Dirección: ' + R0.direccion_despacho,
+    R0.telefono && 'Teléfono / WhatsApp: ' + R0.telefono, R0.correo, R0.web].filter(Boolean);
   const cuerpo = `${nom ? 'Estimado/a ' + nom : 'Estimados equipo de Abastecimiento' + (S.cliente ? ' de ' + S.cliente : '')}:\n\n` +
     `Junto con saludar, y en respuesta a su solicitud${S.referencia ? ' ' + S.referencia : ''}, les hacemos llegar nuestra propuesta:\n\n` +
     lineas.join('\n') + '\n\n' + totales + '\n\n' + (instNeto ? 'Por favor indicarnos qué opción prefieren.\n\n' : '') +

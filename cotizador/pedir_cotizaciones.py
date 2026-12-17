@@ -105,8 +105,7 @@ def armar_correo(cfg: dict, prov: dict, items: list[dict], ref: str, de: str) ->
     pedir = ["Precio unitario, indicando si es neto o con IVA", "Marca y modelo ofrecido",
              "Stock disponible", f"Plazo de entrega en {cfg['destino']['ciudad']} (despacho o retiro) y costo de despacho",
              "Validez de la oferta y condiciones de pago", "Si emiten factura"]
-    firma = [x for x in [r.get("nombre"), r.get("cargo"), r.get("empresa"), r.get("telefono"), r.get("correo") or de]
-             if x and "edita config" not in x and "ejemplo.cl" not in x]  # no firmar con datos de ejemplo
+    firma = motor.firma(cfg, de)
 
     filas_txt = "\n".join(f"{n}. {i['descripcion']} — {_cant(i['cantidad'])} {i['unidad']}".rstrip(" —")
                           for n, i in enumerate(items, 1))
