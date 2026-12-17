@@ -14,7 +14,7 @@ crecimiento y expansión en un entorno competitivo."
 |---|---|
 | Partner logístico | Logística en la Región de Atacama; simplifica urgencias en faenas mineras cercanas, insumos y materiales. |
 | Bodegas | Espacios a medida para arriendo, según dimensiones y usos del cliente. |
-| Minimarket | ⚠️ El brochure repite el texto de Bodegas. `[CONFIRMAR descripción real]` |
+| ~~Minimarket~~ | **Cerrado.** Quitar del brochure y no usar en contenido. |
 | Patio de comida | Venta de desayunos, coffee, colaciones y almuerzos. |
 | Servicio contable profesional | Administración, gestión financiera y contable, RR. HH., cumplimiento normativo, información para decisiones. |
 | Oficinas virtuales y presenciales | Espacios ejecutivos para proyectar imagen profesional; modalidad remota o física equipada. |
@@ -29,6 +29,6 @@ contacto@muchoderroche.cl · +569 9066 5378
 
 ## Observaciones para corregir en la próxima versión del brochure
 
-- Texto de Minimarket duplicado de Bodegas.
+- Eliminar la sección Minimarket (el servicio cerró; además su texto estaba duplicado de Bodegas).
 - Falta dirección, horarios, link de WhatsApp e Instagram.
 - Falta prueba social (clientes, cifras, fotos reales de los espacios).

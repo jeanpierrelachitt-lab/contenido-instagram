@@ -7,7 +7,7 @@ números reales apenas se conecte la cuenta (`/reporte`).
 ## Objetivo
 
 1. **Leads B2B por DM/WhatsApp** (cotizaciones de logística, bodegas, oficinas, contabilidad, GPS).
-2. **Ventas diarias** del patio de comida y minimarket (público local).
+2. **Ventas diarias** del patio de comida (público local).
 3. **Marca reconocible** en Atacama: "el proveedor que tiene de todo".
 
 ## Públicos
@@ -17,7 +17,7 @@ números reales apenas se conecte la cuenta (`/reporte`).
 | Contratistas y faenas mineras | Urgencias, faena detenida, flotas sin control | Partner logístico, BlackGPS, bodegas |
 | Pymes y empresas que llegan a Atacama | Necesitan dirección, oficina y papeleo en orden | Oficina virtual/presencial, contable, sala |
 | Emprendedores locales | Espacio caro, solos, sin red | Cowork, sala, contable |
-| Trabajadores y vecinos del sector | Comer rico y rápido | Patio de comida, minimarket |
+| Trabajadores y vecinos del sector | Comer rico y rápido | Patio de comida |
 | Comunidad / ONG | Impacto social | Convenio Fundación Atacamita |
 
 ## Pilares de contenido
@@ -27,7 +27,7 @@ números reales apenas se conecte la cuenta (`/reporte`).
 | **Urgencias resueltas** (logística, GPS) | 25 % | "Faena parada a las 6 am: así llegamos" |
 | **Tour de espacios** (bodegas, oficinas, sala, cowork) | 25 % | "Arrienda esta oficina desde [CONFIRMAR]" |
 | **Empresa en orden** (contable, oficina virtual) | 15 % | "3 errores tributarios que te cuestan caro" `[validar con contador]` |
-| **Patio de comida y minimarket** | 20 % | Menú del día, desayuno faenero |
+| **Patio de comida** | 20 % | Menú del día, desayuno faenero |
 | **Marca y comunidad** (equipo, Fundación Atacamita, Atacama) | 15 % | Detrás de escena, programas sociales |
 
 ## Frecuencia

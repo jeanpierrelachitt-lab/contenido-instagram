@@ -18,9 +18,9 @@ Todo dato entre `[CONFIRMAR]` se valida antes de grabar.
 - Portón abriéndose en slow motion → recorrido interior → texto `A TU MEDIDA` → `[CONFIRMAR m² disponibles]`.
 - **CTA:** "Comenta BODEGA y dinos cuántos metros necesitas."
 
-## 3. "Una empresa, 10 servicios" — Presentación de marca (fijar en el perfil)
+## 3. "Una empresa, 9 servicios" — Presentación de marca (fijar en el perfil)
 - **Gancho:** "Oficina, contador, bodega, GPS y almuerzo… con un solo proveedor."
-- 10 cortes de 1,5 s, uno por servicio, con golpe de sonido y nombre en grande.
+- 9 cortes de 1,5 s, uno por servicio (sin minimarket), con golpe de sonido y nombre en grande.
 - Cierre con el rostro de la marca a cámara: "Esto es Mucho Derroche." Logo con la flecha subiendo.
 - **CTA:** "Comenta COTIZA."
 

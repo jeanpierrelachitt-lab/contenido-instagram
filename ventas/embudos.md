@@ -12,7 +12,7 @@ cuando la cuenta esté conectada, o manual) que lo lleva a WhatsApp: **+569 9066
 | `SALA` | Sala de capacitación | Empresas, OTEC, consultores | Fecha + n.º de personas → reserva |
 | `COWORK` | Cowork | Emprendedores | Visita / día de prueba `[CONFIRMAR si existe]` |
 | `GPS` | BlackGPS | Flotas, mineras, transporte | N.º de vehículos → demo y cotización |
-| `MENU` | Patio de comida / minimarket | Trabajadores y vecinos | Menú del día + pedido |
+| `MENU` | Patio de comida | Trabajadores y vecinos | Menú del día + pedido |
 | `COTIZA` | Cualquiera | Todos | Pregunta qué servicio necesita |
 
 ## Escalera

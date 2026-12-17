@@ -25,7 +25,7 @@ destellos (cifras, bordes, "PREMIUM"), nunca como fondo.
 
 - Títulos: **Montserrat ExtraBold**, MAYÚSCULAS, morado o blanco sobre magenta (igual que el brochure).
 - Texto: Open Sans / Montserrat Regular.
-- Cifras grandes y en negrita (`24/7`, `10 SERVICIOS`, `1 SOLO PROVEEDOR`) `[CONFIRMAR cifras]`.
+- Cifras grandes y en negrita (`24/7`, `9 SERVICIOS`, `1 SOLO PROVEEDOR`) `[CONFIRMAR cifras]`.
 
 ## Estética de video
 

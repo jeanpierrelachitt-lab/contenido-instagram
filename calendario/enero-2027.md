@@ -5,9 +5,9 @@ B2B **07:30** o **13:00** · comida **07:00 / 12:00** · marca **20:30**.
 
 | Fecha | Día | Hora | Formato | Pieza | CTA |
 |---|---|---|---|---|---|
-| 2 | Sáb | 20:30 | Reel | Una empresa, 10 servicios (#3) — fijar | COTIZA |
+| 2 | Sáb | 20:30 | Reel | Una empresa, 9 servicios (#3) — fijar | COTIZA |
 | 4 | Lun | 07:30 | Reel | Faena parada a las 6 AM (#1) | URGENTE |
-| 5 | Mar | 13:00 | Carrusel | Nuestros 10 servicios (versión brochure con derroche) | COTIZA |
+| 5 | Mar | 13:00 | Carrusel | Nuestros 9 servicios (versión brochure con derroche) | COTIZA |
 | 6 | Mié | 07:30 | Reel | Tu bodega, a tu medida (#2) | BODEGA |
 | 7 | Jue | 13:00 | Carrusel | 5 señales de que tu flota necesita GPS | GPS |
 | 8 | Vie | 07:00 | Reel | El desayuno faenero (#6) | MENU |
