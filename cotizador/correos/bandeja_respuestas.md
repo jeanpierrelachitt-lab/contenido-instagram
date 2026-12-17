@@ -17,3 +17,4 @@
 | 17-12 | paulino.cifuentes@neumachile.cl | Cierre NEU1 cordial | No requiere respuesta |
 | 17-12 | erojas@localsupply.cl (Compra Local BHP) | Respuesta consulta registro Escondida/Spence | Para el usuario |
 | 17-12 | mailer-daemon | Rebote administracion@campingyhostalquilarcay.cl (campaña abarrotes) | Informado |
+| 17-12 | andreina.marenco1@bhp.com (BHP, proveedores indígenas) | Proveedor indígena de abarrotes y aseo – RedChile | Enviado por pedido del usuario (referida por Elisabeth Rojas, Compra Local) |
