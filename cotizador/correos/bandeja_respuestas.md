@@ -8,3 +8,5 @@
 | 17-12 10:25 | Hostales (Backpackers San Pedro, El Ají Rojo) | Respuestas automáticas a campaña de abarrotes | Ignorado (autorespuesta) |
 | 17-12 10:25 | Mercado Pago, Banco Falabella, Vespucio Norte, Tiendanube | Notificaciones | Ignorado |
 | 17-12 10:32 | ventas@neumachile.cl | RE: SC-20261216-NEU1 | Enviado complemento: razón social REDCHILE INVERSIONES SPA, quiénes somos, firma completa |
+| 17-12 11:11 | northtrucks.chile@gmail.com | Re: SC-20261216-NEU1 (no manejan neumáticos, solo repuestos mecánicos maquinaria/camiones) | Respondido automático: gracias, requerimiento resuelto, se considera para repuestos |
+| 17-12 11:11 | HeyGen | Promoción | Ignorado |
