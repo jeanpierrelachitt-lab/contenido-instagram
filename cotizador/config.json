@@ -79,7 +79,8 @@
     "rut": "76.725.516-0",
     "giro": "Distribuidora",
     "direccion_despacho": "Vallejos 785, Copiapó centro",
-    "web": "www.redchiledistribucion.cl"
+    "web": "www.redchiledistribucion.cl",
+    "razon_social": "REDCHILE INVERSIONES SPA"
   },
   "correos": {
     "dias_para_responder": 2,
