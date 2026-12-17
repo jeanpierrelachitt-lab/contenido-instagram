@@ -71,14 +71,15 @@
     }
   ],
   "remitente": {
-    "nombre": "Tu nombre (edita config.json)",
+    "nombre": "Jean Pierre Lachitt Fritis",
     "cargo": "Abastecimiento",
     "empresa": "REDCHILE DISTRIBUCION",
-    "telefono": "",
+    "telefono": "+56 9 9066 5378",
     "correo": "redchiledistribucion@gmail.com",
     "rut": "76.725.516-0",
     "giro": "Distribuidora",
-    "direccion_despacho": "Vallejos 785, Copiapó centro"
+    "direccion_despacho": "Vallejos 785, Copiapó centro",
+    "web": "www.redchiledistribucion.cl"
   },
   "correos": {
     "dias_para_responder": 2,
