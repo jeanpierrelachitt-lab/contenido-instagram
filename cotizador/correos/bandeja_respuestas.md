@@ -13,3 +13,7 @@
 | 17-12 12:12 | carlos.llanos@neumachile.cl (cc Paulino Cifuentes, Carlos Valderrama) | RE: SC-20261216-NEU1 (derivó a vendedores zona norte para cotizar) | Respondido automático: gracias, requerimiento resuelto, interés para próximos |
 
 **17-12 12:20 — Revisión automática horaria DETENIDA por el usuario.**
+| 17-12 (revisión manual) | NEU2: Cruz y Cía, Neumachile, Kaufmann | — | Sin respuesta aún |
+| 17-12 | paulino.cifuentes@neumachile.cl | Cierre NEU1 cordial | No requiere respuesta |
+| 17-12 | erojas@localsupply.cl (Compra Local BHP) | Respuesta consulta registro Escondida/Spence | Para el usuario |
+| 17-12 | mailer-daemon | Rebote administracion@campingyhostalquilarcay.cl (campaña abarrotes) | Informado |
