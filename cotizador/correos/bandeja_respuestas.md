@@ -7,3 +7,4 @@
 | 17-12 10:25 | jcbecerra@prixus.cl | RED CHILE DISTRIBUCION / PRIXUS ERP (invitación de calendario) | Para el usuario: invitación a reunión |
 | 17-12 10:25 | Hostales (Backpackers San Pedro, El Ají Rojo) | Respuestas automáticas a campaña de abarrotes | Ignorado (autorespuesta) |
 | 17-12 10:25 | Mercado Pago, Banco Falabella, Vespucio Norte, Tiendanube | Notificaciones | Ignorado |
+| 17-12 10:32 | ventas@neumachile.cl | RE: SC-20261216-NEU1 | Enviado complemento: razón social REDCHILE INVERSIONES SPA, quiénes somos, firma completa |
