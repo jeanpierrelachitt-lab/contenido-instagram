@@ -1,53 +1,44 @@
-# Scripts de DM — de comentario a venta
+# Scripts de DM — @mucho_derroche
 
-Regla: responder en menos de 1 hora. Primero agradecer, después una pregunta, después la oferta.
-Nunca enviar un DM sin aprobación (Buzzfy pide confirmación). Campos `[...]` se completan.
+Responder en menos de 1 hora (URGENTE: en minutos). Agradecer → 1 pregunta → siguiente paso.
+Nunca enviar sin aprobación. `[...]` se completa. Datos no confirmados no se dicen.
 
-## RUTA — Red Chile
+## COTIZA (entrada general)
+> ¡Hola [nombre]! 📈 Gracias por escribir a Mucho Derroche. Tenemos logística a faenas, bodegas,
+> oficinas, contabilidad, sala de capacitación, BlackGPS y patio de comida. ¿Qué necesita tu empresa hoy?
 
-**1. Primer mensaje**
-> ¡Buena, [nombre]! 🚚 Gracias por comentar RUTA. Llevamos productos pueblo por pueblo a más de
-> 2.000 clientes en Atacama. Cuéntame, ¿tienes un almacén, un producto local o quieres vender con nosotros?
+## URGENTE — Partner logístico
+> ¡Vamos al tiro! 🚚 Cuéntame: ¿qué necesitas mover, desde dónde y a qué faena, y para cuándo?
+> Escríbenos directo al WhatsApp para coordinar más rápido: https://wa.me/56990665378
 
-**2a. Si es almacén / cliente**
-> Perfecto. ¿En qué localidad estás? Te conecto con el vendedor de tu ruta y te mando el catálogo. [LINK CATÁLOGO]
+## BODEGA
+> ¡Hola [nombre]! 📦 Las bodegas se arman a tu medida. ¿Cuántos m² aprox. necesitas, para qué uso
+> y desde qué fecha? Con eso te mandamos propuesta o agendamos visita.
 
-**2b. Si es productor local**
-> Eso es lo que buscamos 💪 ¿Qué producto haces y cuánto produces al mes? Lo revisamos para sumarlo a la ruta.
+## OFICINA
+> ¡Buena elección! 🏢 ¿Buscas oficina virtual (dirección comercial y gestión) o un espacio físico
+> equipado? ¿Para cuántas personas?
 
-**2c. Si quiere ser vendedor**
-> Vamos con todo. Son cupos a honorarios con respaldo real. ¿En qué comuna vives y tienes movilización?
-> Agenda aquí tu entrevista: [LINK]
+## CONTABLE
+> ¡Hola [nombre]! 📊 ¿Tu empresa ya está funcionando o estás partiendo? ¿Cuántos trabajadores tienes?
+> Te proponemos un diagnóstico de 15 minutos sin costo `[CONFIRMAR que es sin costo]`. ¿Qué día te acomoda?
 
-## MINA — HNB Consultora
+## SALA
+> ¡Perfecto! 🎓 ¿Para qué fecha, cuántas personas y por cuántas horas? Te confirmamos disponibilidad.
 
-**1. Primer mensaje**
-> Hola [nombre] ⛏️ Gracias por escribir MINA. Muchas familias tienen una pertenencia guardada y no saben
-> lo que vale ni si está vigente. ¿Es tuya, heredada o estás pensando comprar?
+## GPS — BlackGPS
+> ¡Hola [nombre]! 🛰️ Somos representantes de BlackGPS en Atacama. ¿Cuántos vehículos o equipos
+> tiene tu flota y qué te interesa más: seguridad, control de rutas o consumo de combustible?
+> Te agendamos una demo.
 
-**2. Calificar**
-> ¿Sabes el nombre de la pertenencia o la comuna donde está? Con eso podemos revisar el Conservador de
-> Minas y el catastro.
+## MENU
+> ¡Hola! 🍽️ Hoy tenemos: [MENÚ DEL DÍA]. Atendemos de [HORARIO] en [DIRECCIÓN]. ¿Te reservo?
+> También hacemos colaciones para empresas 😉
 
-**3. Cierre**
-> Te propongo una llamada de 15 minutos para ver tu caso sin compromiso. ¿Te acomoda [día] a las [hora]?
-
-> ⚠️ Nunca dar valores ni prometer ventas o rentabilidad por DM.
-
-## VECINA — Compra Vecina
-
-> ¡Hola vecino/a! 🛒 Estamos en el Terminal El Agro, Copiapó. Hoy tenemos [PROMO DEL DÍA].
-> Te dejo la ubicación: [LINK MAPS]. ¿Te reservo algo?
-
-## EMPRENDE — Mentoría
-
-> ¡Grande, [nombre]! 🚀 ¿En qué etapa está tu emprendimiento: idea, primeras ventas o ya creciendo?
-> Según eso te recomiendo la próxima sesión o el programa de @fiuda2030.
-
-## Respuestas a objeciones
+## Objeciones
 
 | Objeción | Respuesta |
 |---|---|
-| "¿Cuánto cuesta?" | "Depende de tu caso; por eso partimos con un diagnóstico sin costo. ¿Agendamos?" |
-| "Lo voy a pensar" | "Dale, sin apuro. Te dejo mi WhatsApp por si te surge una duda: [NÚMERO]" |
-| "¿Es seguro / es real?" | "Llevamos años en Atacama, +2.000 clientes. Pásate por @redchile_.cl y ve el trabajo." |
+| "¿Precio?" | "Depende de lo que necesites; con 2 datos te mando propuesta hoy mismo. ¿[pregunta clave]?" |
+| "Ya tengo proveedor" | "Buenísimo. Guárdanos para las urgencias: cuando tu proveedor no llegue, nosotros sí." |
+| "Lo veo después" | "Dale. Te dejo nuestro brochure y WhatsApp: +569 9066 5378." |

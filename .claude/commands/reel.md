@@ -1,8 +1,8 @@
 ---
-description: Guion de reel estilo DERROCHE para @jeanpierre.lachitt
+description: Guion de reel estilo DERROCHE para @mucho_derroche
 argument-hint: <tema>
 ---
-Lee CLAUDE.md, marca/identidad-derroche.md, estrategia/diagnostico.md y ventas/embudos.md.
+Lee CLAUDE.md, marca/identidad-derroche.md, marca/brochure-2025.md, estrategia/plan-inicial.md y ventas/embudos.md.
 Si Buzzfy está disponible, consulta buzzfy_playbook (topic: openings) para los ganchos.
 
 Crea un guion de reel sobre: $ARGUMENTS

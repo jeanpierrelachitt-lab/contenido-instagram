@@ -1,40 +1,31 @@
-# Calendario enero 2027 — 1 pieza principal por día + historias diarias
+# Calendario enero 2027 — @mucho_derroche
 
-Horario base: **21:30** (America/Santiago). Jueves y domingo: pieza fuerte. Miércoles extra 13:00.
-Mezcla: 40 % historia/legado · 25 % cultura pirquinera · 20 % venta envuelta · 15 % útil/legal.
+5 publicaciones/semana + historias diarias. Horarios hipotéticos (validar con Buzzfy):
+B2B **07:30** o **13:00** · comida **07:00 / 12:00** · marca **20:30**.
 
-| Día | Fecha | Formato | Pieza | CTA |
-|---|---|---|---|---|
-| Vie | 1 | Reel | "El desierto también es lujo" (#9) — año nuevo | Compartir |
-| Sáb | 2 | Carrusel | Lo que aprendí en 2026 construyendo 5 negocios | EMPRENDE |
-| Dom | 3 | Reel | El hombre que me enseñó a leer la tierra (#1) | MINA |
-| Lun | 4 | Carrusel | Diccionario del pirquinero parte 3 | Comentar |
-| Mar | 5 | Reel | De vender en la calle a +2.000 clientes (#3) | RUTA |
-| Mié | 6 | Reel 13:00 | Adivina la piedra (#8) | Comentar |
-| Jue | 7 | Reel | Minas legendarias Cap. 3 (#2) | Seguir |
-| Vie | 8 | Carrusel | Herencias mineras: 5 papeles que debes tener | MINA |
-| Sáb | 9 | Reel | Un día en el imperio (#6) | Nombre negocio |
-| Dom | 10 | Carrusel | Historia: la primera venta que hice | RUTA |
-| Lun | 11 | Reel | Respondo tus comentarios (#10) | Comentar |
-| Mar | 12 | Carrusel | Compra Vecina: lo más vendido del Terminal El Agro | VECINA |
-| Mié | 13 | Reel 13:00 | ¿Cuánto vale la mina del abuelo? (#4) | MINA |
-| Jue | 14 | Reel | Minas legendarias Cap. 4 | Seguir |
-| Vie | 15 | Carrusel | Lo que un pirquinero le enseña a un emprendedor parte 2 | EMPRENDE |
-| Sáb | 16 | Reel | Lo que vale una pechaíta (#7) | EMPRENDE |
-| Dom | 17 | Carrusel | Testimonio cliente Red Chile `[CONSEGUIR]` | RUTA |
-| Lun | 18 | Reel | Diccionario del pirquinero en reel (#5) | Comentar |
-| Mar | 19 | Carrusel | Cómo pedir una concesión: parte 2 de 3 | MINA |
-| Mié | 20 | Reel 13:00 | Detrás de escena: carga del camión de ruta | RUTA |
-| Jue | 21 | Reel | Minas legendarias Cap. 5 | Seguir |
-| Vie | 22 | Carrusel | Rincón minero: la historia de cada piedra | Comentar |
-| Sáb | 23 | Reel | Mentoría en vivo: error n.º 1 de un emprendedor | EMPRENDE |
-| Dom | 24 | Carrusel | Mi abuelo y yo: 10 frases del Colorín | Compartir |
-| Lun | 25 | Reel | Buscamos vendedores: así es un día en ruta | RUTA |
-| Mar | 26 | Carrusel | Cómo pedir una concesión: parte 3 de 3 | MINA |
-| Mié | 27 | Reel 13:00 | Proyecto Maricunga: lo que viene `[CONFIRMAR qué se puede decir]` | MARICUNGA |
-| Jue | 28 | Reel | Minas legendarias Cap. 6 | Seguir |
-| Vie | 29 | Carrusel | Fundación Atacamita: lo que hicimos este mes | Compartir |
-| Sáb | 30 | Reel | Repost del reel con más vistas del mes (segunda vida) | — |
-| Dom | 31 | Carrusel | Resumen del mes + gracias comunidad | Todas |
+| Fecha | Día | Hora | Formato | Pieza | CTA |
+|---|---|---|---|---|---|
+| 2 | Sáb | 20:30 | Reel | Una empresa, 10 servicios (#3) — fijar | COTIZA |
+| 4 | Lun | 07:30 | Reel | Faena parada a las 6 AM (#1) | URGENTE |
+| 5 | Mar | 13:00 | Carrusel | Nuestros 10 servicios (versión brochure con derroche) | COTIZA |
+| 6 | Mié | 07:30 | Reel | Tu bodega, a tu medida (#2) | BODEGA |
+| 7 | Jue | 13:00 | Carrusel | 5 señales de que tu flota necesita GPS | GPS |
+| 8 | Vie | 07:00 | Reel | El desayuno faenero (#6) | MENU |
+| 11 | Lun | 07:30 | Reel | Llegaste a Atacama y no tienes oficina (#4) | OFICINA |
+| 12 | Mar | 13:00 | Carrusel | Oficina virtual vs. presencial: cuál te conviene | OFICINA |
+| 13 | Mié | 07:30 | Reel | Lo que tu GPS no te está diciendo (#5) | GPS |
+| 14 | Jue | 13:00 | Carrusel | 3 errores contables que te cuestan caro | CONTABLE |
+| 16 | Sáb | 20:30 | Reel | Un día en Mucho Derroche (#9) | COTIZA |
+| 18 | Lun | 07:30 | Reel | 3 errores contables, versión reel (#7) | CONTABLE |
+| 19 | Mar | 13:00 | Carrusel | Checklist: organiza una capacitación sin estrés | SALA |
+| 20 | Mié | 07:30 | Reel | La sala lista en 10 segundos (#8) | SALA |
+| 21 | Jue | 13:00 | Carrusel | Bodega propia vs. arrendada: números `[CONFIRMAR]` | BODEGA |
+| 23 | Vie | 12:00 | Reel | Almuerzo del viernes / menú semanal | MENU |
+| 25 | Lun | 07:30 | Reel | Segunda urgencia resuelta (caso real) | URGENTE |
+| 26 | Mar | 13:00 | Carrusel | Cowork: emprender acompañado en Copiapó | COWORK |
+| 27 | Mié | 07:30 | Reel | Testimonio de cliente `[CONSEGUIR]` | COTIZA |
+| 28 | Jue | 13:00 | Carrusel | Fundación Atacamita: lo que hicimos | — |
+| 30 | Sáb | 20:30 | Reel | Atacama también es esto (#10) | — |
 
-**Regla 48 h:** si una pieza supera 2x lo normal, la siguiente publicación es su continuación.
+**Historias diarias:** menú del día (MENU) · bodegas/salas disponibles · entrega del día · encuesta.
+**Regla 48 h:** si un reel supera 2x lo normal, repetir formato con otro servicio.
