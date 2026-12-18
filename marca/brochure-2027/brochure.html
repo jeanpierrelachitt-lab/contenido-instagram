@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Brochure 2027 — Inversiones Mucho Derroche</title>
+<style>
+@font-face { font-family: "Montserrat"; src: url("fonts/montserrat.woff2") format("woff2"); font-weight: 100 900; }
+@page { size: A4; margin: 0; }
+:root {
+  --magenta: #C2144F;
+  --morado: #382A57;
+  --violeta: #B76CF0;
+  --purpura: #8E1B9E;
+  --perla: #F4F3F7;
+  --oro: #C9A227;
+  --texto: #2B2440;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { font-family: "Montserrat", sans-serif; color: var(--texto); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always; background: #fff; }
+.page:last-child { page-break-after: auto; }
+
+/* barra lateral magenta, sello del brochure */
+.bar { position: absolute; left: 0; top: 0; bottom: 0; width: 16mm; background: var(--magenta); }
+.bar::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 60mm; background: linear-gradient(180deg, var(--magenta), var(--purpura)); }
+.content { position: absolute; left: 30mm; right: 16mm; top: 18mm; bottom: 18mm; }
+.folio { position: absolute; right: 16mm; bottom: 9mm; font-size: 7.5pt; letter-spacing: .25em; color: #8a83a0; text-transform: uppercase; }
+.folio b { color: var(--magenta); }
+
+.eyebrow { font-size: 8pt; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--magenta); }
+h2 { font-size: 26pt; font-weight: 900; line-height: 1.02; color: var(--morado); text-transform: uppercase; margin-top: 3mm; }
+h2 em { font-style: normal; color: var(--magenta); }
+.lead { font-size: 10.5pt; line-height: 1.55; margin-top: 5mm; max-width: 140mm; color: #4a4362; }
+.rule { width: 22mm; height: 1.4mm; background: var(--oro); margin-top: 6mm; }
+
+/* ---------- PORTADA ---------- */
+.cover { background: var(--perla); }
+.cover .bar { width: 62mm; }
+.cover .bar::after { height: 120mm; }
+.cover .rostro { position: absolute; left: 0; bottom: 0; height: 152mm; z-index: 2; }
+.cover .logo { position: absolute; right: 20mm; top: 20mm; width: 46mm; }
+.cover .title { position: absolute; right: 16mm; left: 102mm; top: 84mm; }
+.cover .title .eyebrow { margin-bottom: 4mm; }
+.cover .title h1 { font-size: 30pt; font-weight: 900; line-height: .98; color: var(--morado); text-transform: uppercase; letter-spacing: -.01em; }
+.cover .title h1 span { color: var(--magenta); }
+.cover .title p { margin-top: 6mm; font-size: 11pt; line-height: 1.5; color: #4a4362; }
+.cover .chips { position: absolute; left: 102mm; right: 16mm; top: 190mm; display: flex; flex-wrap: wrap; gap: 2.2mm; }
+.chip { font-size: 7.6pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--morado); background: #fff; border: .35mm solid #e2dcef; border-radius: 10mm; padding: 1.8mm 3.4mm; }
+.cover .year { position: absolute; right: 16mm; bottom: 18mm; text-align: right; }
+.cover .year .line { width: 70mm; height: 1.2mm; background: var(--magenta); margin-left: auto; margin-bottom: 4mm; }
+.cover .year b { font-size: 30pt; font-weight: 800; color: var(--morado); }
+.cover .year small { display: block; font-size: 8pt; letter-spacing: .3em; color: #8a83a0; text-transform: uppercase; margin-top: 1mm; }
+
+/* ---------- SERVICIOS ---------- */
+.svc { display: grid; grid-template-columns: 15mm 1fr; gap: 0 5mm; padding: 6.5mm 0; border-bottom: .3mm solid #ebe7f3; }
+.svc:last-child { border-bottom: 0; }
+.ico { width: 15mm; height: 15mm; border-radius: 4mm; background: linear-gradient(135deg, var(--violeta), var(--purpura)); display: flex; align-items: center; justify-content: center; }
+.ico svg { width: 8mm; height: 8mm; stroke: #fff; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.svc h3 { font-size: 13.5pt; font-weight: 800; color: var(--morado); text-transform: uppercase; line-height: 1.1; }
+.svc h3 span { font-weight: 500; }
+.svc p { font-size: 9.3pt; line-height: 1.5; color: #4a4362; margin-top: 1.6mm; }
+.svc ul { list-style: none; margin-top: 2.4mm; display: flex; flex-wrap: wrap; gap: 1.6mm 2.2mm; }
+.svc li { font-size: 7.8pt; font-weight: 600; color: var(--morado); background: var(--perla); border-radius: 2mm; padding: 1.2mm 2.4mm; }
+.price { display: inline-flex; gap: 2mm; margin-top: 2.6mm; flex-wrap: wrap; }
+.price span { font-size: 8.2pt; font-weight: 800; color: #fff; background: var(--magenta); border-radius: 2mm; padding: 1.3mm 2.6mm; }
+.price span.alt { background: var(--morado); }
+.price span i { font-style: normal; color: var(--oro); }
+
+.strip { position: absolute; left: 30mm; right: 16mm; bottom: 20mm; background: var(--morado); color: #fff; border-radius: 4mm; padding: 5.5mm 7mm; display: flex; justify-content: space-between; align-items: center; gap: 6mm; }
+.strip b { font-size: 12pt; font-weight: 900; text-transform: uppercase; display: block; }
+.strip p { font-size: 8.8pt; color: #ddd6ee; margin-top: 1mm; }
+.strip .cta { font-size: 10pt; font-weight: 900; white-space: nowrap; background: var(--magenta); border-radius: 10mm; padding: 2.6mm 5mm; }
+/* ---------- POR QUÉ ---------- */
+.pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: 9mm; }
+.pillar { background: var(--perla); border-radius: 4mm; padding: 6mm; border-left: 1.4mm solid var(--magenta); }
+.pillar b { display: block; font-size: 11pt; font-weight: 800; color: var(--morado); text-transform: uppercase; }
+.pillar p { font-size: 9pt; line-height: 1.5; margin-top: 2mm; color: #4a4362; }
+.steps { margin-top: 11mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+.step { position: relative; padding-top: 12mm; }
+.step .n { position: absolute; top: 0; left: 0; font-size: 26pt; font-weight: 900; color: var(--magenta); line-height: 1; }
+.step b { font-size: 10pt; font-weight: 800; color: var(--morado); text-transform: uppercase; display: block; }
+.step p { font-size: 8.8pt; line-height: 1.5; margin-top: 1.5mm; color: #4a4362; }
+.combo { margin-top: 11mm; background: var(--morado); color: #fff; border-radius: 4mm; padding: 7mm 8mm; }
+.combo .eyebrow { color: var(--oro); }
+.combo h4 { font-size: 15pt; font-weight: 900; text-transform: uppercase; margin-top: 2mm; line-height: 1.1; }
+.combo p { font-size: 9pt; line-height: 1.55; margin-top: 2.5mm; color: #ddd6ee; }
+.combo .flow { display: flex; align-items: center; gap: 2mm; margin-top: 4mm; flex-wrap: wrap; }
+.combo .flow span { font-size: 8pt; font-weight: 700; background: rgba(255,255,255,.12); border-radius: 2mm; padding: 1.5mm 2.6mm; }
+.combo .flow i { font-style: normal; color: var(--oro); font-weight: 800; }
+
+/* ---------- CONTACTO ---------- */
+.close { background: var(--morado); color: #fff; }
+.close .bar { background: var(--magenta); }
+.close .logo-wrap { position: absolute; left: 30mm; top: 22mm; background: #fff; border-radius: 5mm; padding: 5mm 6mm; }
+.close .logo-wrap img { width: 38mm; display: block; }
+.close .msg { position: absolute; left: 30mm; right: 16mm; top: 92mm; }
+.close .msg h2 { color: #fff; font-size: 30pt; }
+.close .msg h2 em { color: var(--oro); }
+.close .msg p { font-size: 11pt; line-height: 1.55; color: #ddd6ee; margin-top: 6mm; max-width: 135mm; }
+.close .card { position: absolute; left: 30mm; right: 16mm; top: 170mm; background: #fff; color: var(--morado); border-radius: 5mm; padding: 8mm 9mm; display: grid; grid-template-columns: 1fr 1fr; gap: 6mm 8mm; }
+.close .card div small { display: block; font-size: 7.5pt; letter-spacing: .25em; text-transform: uppercase; color: var(--magenta); font-weight: 700; }
+.close .card div b { display: block; font-size: 12.5pt; font-weight: 800; margin-top: 1.2mm; }
+.close .card .wsp { grid-column: 1 / -1; background: var(--magenta); color: #fff; border-radius: 3.5mm; padding: 5mm 6mm; display: flex; justify-content: space-between; align-items: center; }
+.close .card .wsp small { color: #ffd7e3; }
+.close .card .wsp b { font-size: 20pt; font-weight: 900; }
+.close .card .wsp .cta { font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; background: #fff; color: var(--magenta); border-radius: 10mm; padding: 2.4mm 4.5mm; }
+.close .quote { position: absolute; left: 30mm; right: 16mm; bottom: 20mm; font-size: 9pt; color: #b9b0d4; letter-spacing: .04em; }
+.close .folio { color: #b9b0d4; }
+</style>
+</head>
+<body>
+
+<!-- ============ 1. PORTADA ============ -->
+<section class="page cover">
+  <div class="bar"></div>
+  <img class="rostro" src="img/rostro.png" alt="">
+  <img class="logo" src="img/logo.png" alt="Mucho Derroche Inversiones">
+  <div class="title">
+    <div class="eyebrow">Copiapó · Región de Atacama</div>
+    <h1>Todo lo que tu empresa <span>necesita</span>, en un solo lugar</h1>
+    <p>Espacios para trabajar y capacitar, bodegas, contabilidad, creación de empresas y asesoría senior para pymes.</p>
+  </div>
+  <div class="chips">
+    <span class="chip">Oficinas</span><span class="chip">Sala de capacitación</span><span class="chip">Cowork</span>
+    <span class="chip">Bodegas</span><span class="chip">Contabilidad</span><span class="chip">Creación de empresas</span>
+    <span class="chip">Asesorías pymes</span>
+  </div>
+  <div class="year"><div class="line"></div><b>2027</b><small>Brochure de servicios</small></div>
+</section>
+
+<!-- ============ 2. ESPACIOS ============ -->
+<section class="page">
+  <div class="bar"></div>
+  <div class="content">
+    <div class="eyebrow">01 · Espacios</div>
+    <h2>Un lugar para <em>trabajar,</em><br>capacitar y guardar</h2>
+    <div class="rule"></div>
+
+    <div style="margin-top:6mm">
+      <div class="svc">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg></div>
+        <div>
+          <h3>Oficina física <span>· mensual y por hora</span></h3>
+          <p>Oficinas amobladas en el centro de Copiapó, a pasos de la Plaza de Armas y del transporte público. Arrienda por mes para instalar a tu equipo, o por hora para atender clientes y reuniones.</p>
+          <ul><li>Amobladas</li><li>Wifi</li><li>Ubicación céntrica</li><li>Factura o contrato</li></ul>
+          <div class="price"><span>Por hora desde <i>$5.000</i></span><span class="alt">Plan mensual: cotiza tu oficina</span></div>
+        </div>
+      </div>
+
+      <div class="svc">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="11" rx="1"/><path d="M7 19l2-4M17 19l-2-4M8 9h8"/></svg></div>
+        <div>
+          <h3>Sala de capacitación</h3>
+          <p>Llegas, conectas y dictas: la sala queda montada para capacitaciones, talleres, charlas y reuniones de equipo.</p>
+          <ul><li>Hasta 30 personas</li><li>Proyector y audio</li><li>Climatización</li><li>Wifi de alta velocidad</li><li>Coffee opcional</li><li>Estacionamientos</li></ul>
+          <div class="price"><span>Día completo desde <i>$80.000</i></span><span class="alt">Por hora y media jornada</span></div>
+        </div>
+      </div>
+
+      <div class="svc">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="2.5"/><circle cx="16" cy="8" r="2.5"/><path d="M3 19c0-3 2.2-5 5-5s5 2 5 5M11 19c0-3 2.2-5 5-5s5 2 5 5"/></svg></div>
+        <div>
+          <h3>Cowork</h3>
+          <p>Espacio colaborativo para emprendedores y profesionales independientes. Trabaja acompañado, haz red y genera encadenamientos productivos con otros negocios de la región.</p>
+          <ul><li>Puesto de trabajo</li><li>Comunidad emprendedora</li><li>Sala a pasos</li></ul>
+        </div>
+      </div>
+
+      <div class="svc">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v10H3z"/><path d="M8 20v-6h8v6M8 17h8"/></svg></div>
+        <div>
+          <h3>Bodegas a medida</h3>
+          <p>Arriendo de bodegas según las dimensiones y el uso que necesites: herramientas, insumos, materiales o mercadería, cerca de tu operación.</p>
+          <ul><li>Dimensiones a pedido</li><li>Uso según tu rubro</li><li>Para empresas y contratistas</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="strip"><div><b>Ven a conocer los espacios</b><p>Agenda tu visita y te mostramos oficinas, sala, cowork y bodegas.</p></div><span class="cta">WhatsApp +56 9 8479 9318</span></div>
+  <div class="folio"><b>Mucho Derroche</b> · Brochure 2027 · 02</div>
+</section>
+
+<!-- ============ 3. EMPRESA ============ -->
+<section class="page">
+  <div class="bar"></div>
+  <div class="content">
+    <div class="eyebrow">02 · Tu empresa en orden</div>
+    <h2>De la idea a una <em>empresa</em><br>que crece</h2>
+    <div class="rule"></div>
+    <p class="lead">Te acompañamos desde el primer trámite hasta las decisiones grandes: formalizarte bien, mantener tus números al día y crecer con asesoría de profesionales con experiencia.</p>
+
+    <div style="margin-top:4mm">
+      <div class="svc">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8z"/></svg></div>
+        <div>
+          <h3>Creación de empresas</h3>
+          <p>Formaliza tu negocio de forma correcta, con asesoría en cada paso y el tipo de sociedad que mejor te acomoda (SpA, EIRL, Ltda.).</p>
+          <ul><li>Empresa en un día</li><li>Redacción de estatutos</li><li>Inicio de actividades en el SII</li><li>e-RUT</li><li>Certificado digital</li><li>Facturación y boleta electrónica</li><li>Apoyo en apertura de cuenta</li></ul>
+        </div>
+      </div>
+
+      <div class="svc">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M16 11v4"/></svg></div>
+        <div>
+          <h3>Servicio contable</h3>
+          <p>Contabilidad confiable y al día para que te concentres en vender. Información clara para decidir y cumplimiento normativo sin sorpresas.</p>
+          <ul><li>Contabilidad mensual</li><li>Declaraciones de impuestos</li><li>Remuneraciones y RR. HH.</li><li>Gestión financiera</li><li>Reactivación de empresas</li></ul>
+        </div>
+      </div>
+
+      <div class="svc">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/></svg></div>
+        <div>
+          <h3>Asesorías senior <span>· pymes</span></h3>
+          <p>Profesionales con trayectoria acompañan a dueños de pymes en las decisiones que definen el negocio: ordenar las finanzas, mejorar la rentabilidad, prepararse para crecer y resolver problemas antes de que cuesten caro.</p>
+          <ul><li>Asesoría comercial</li><li>Asesoría financiera</li><li>Asesoría tributaria</li><li>Cobranzas</li><li>Diagnóstico de tu pyme</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="strip"><div><b>¿Partiendo o quieres ordenar tu pyme?</b><p>Cuéntanos en qué etapa está tu negocio y te decimos por dónde empezar.</p></div><span class="cta">WhatsApp +56 9 8479 9318</span></div>
+  <div class="folio"><b>Mucho Derroche</b> · Brochure 2027 · 03</div>
+</section>
+
+<!-- ============ 4. POR QUÉ ============ -->
+<section class="page">
+  <div class="bar"></div>
+  <div class="content">
+    <div class="eyebrow">03 · Por qué Mucho Derroche</div>
+    <h2>Un solo <em>socio</em><br>para tu empresa</h2>
+    <div class="rule"></div>
+    <p class="lead">Oficina, sala, bodega, contador y asesoría en el mismo lugar. Menos proveedores que coordinar, más tiempo para tu negocio.</p>
+
+    <div class="pillars">
+      <div class="pillar"><b>En el centro de Copiapó</b><p>A pasos de la Plaza de Armas, del transporte público y del comercio.</p></div>
+      <div class="pillar"><b>Todo en un lugar</b><p>Espacios y servicios profesionales que se combinan según lo que tu empresa necesita.</p></div>
+      <div class="pillar"><b>Desde el día uno</b><p>Te acompañamos desde la creación de tu empresa hasta su crecimiento.</p></div>
+      <div class="pillar"><b>Compromiso con Atacama</b><p>Convenio con Fundación Atacamita y una comunidad emprendedora que crece en la región.</p></div>
+    </div>
+
+    <div class="steps">
+      <div class="step"><div class="n">01</div><b>Escríbenos</b><p>Cuéntanos qué necesita tu empresa por WhatsApp o correo.</p></div>
+      <div class="step"><div class="n">02</div><b>Te proponemos</b><p>Armamos una propuesta a tu medida, con valores claros.</p></div>
+      <div class="step"><div class="n">03</div><b>Empiezas</b><p>Visitas el espacio o partimos con tu trámite o asesoría.</p></div>
+    </div>
+
+    <div class="combo">
+      <div class="eyebrow">Combina y ahorra tiempo</div>
+      <h4>Tu empresa completa, con un solo contacto</h4>
+      <p>Ejemplo: creas tu empresa, arriendas tu oficina por mes, llevamos tu contabilidad y usas la sala cuando capacitas a tu equipo.</p>
+      <div class="flow"><span>Creación de empresa</span><i>→</i><span>Oficina</span><i>→</i><span>Contabilidad</span><i>→</i><span>Sala</span><i>→</i><span>Asesoría senior</span></div>
+    </div>
+  </div>
+  <div class="folio"><b>Mucho Derroche</b> · Brochure 2027 · 04</div>
+</section>
+
+<!-- ============ 5. CONTACTO ============ -->
+<section class="page close">
+  <div class="bar"></div>
+  <div class="logo-wrap"><img src="img/logo.png" alt="Mucho Derroche Inversiones"></div>
+  <div class="msg">
+    <div class="eyebrow" style="color:#ffd7e3">Conversemos</div>
+    <h2>Tu empresa en Copiapó,<br><em>con derroche.</em></h2>
+    <p>En Inversiones Mucho Derroche somos el socio estratégico que facilita el crecimiento de tu empresa. Cuéntanos qué necesitas y te enviamos una propuesta.</p>
+  </div>
+  <div class="card">
+    <div class="wsp"><div><small>WhatsApp</small><b>+56 9 8479 9318</b></div><span class="cta">Escríbenos</span></div>
+    <div><small>Correo</small><b>contacto@muchoderroche.cl</b></div>
+    <div><small>Web</small><b>muchoderroche.cl</b></div>
+    <div><small>Dirección</small><b>Vallejos 789, Copiapó</b></div>
+    <div><small>Horario</small><b>Lun a vie · 9:00 a 18:00</b></div>
+    <div><small>Instagram</small><b>@mucho_derroche</b></div>
+  </div>
+  <div class="quote">"El éxito de tu negocio comienza con aliados estratégicos que entiendan tus necesidades."</div>
+  <div class="folio"><b style="color:#fff">Mucho Derroche</b> · Brochure 2027 · 05</div>
+</section>
+
+</body>
+</html>

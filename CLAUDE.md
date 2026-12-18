@@ -25,7 +25,7 @@ el contenido tiene que verse y sentirse así.
 ## Antes de crear cualquier cosa, lee
 
 1. `marca/identidad-derroche.md` — voz, estética, paleta de la marca.
-2. `marca/brochure-2025.md` — servicios tal como la empresa los describe.
+2. `marca/brochure-2027/` — **brochure vigente** (PDF y fuente). `marca/brochure-2025.md` es el anterior.
 3. `estrategia/diagnostico.md` — **datos reales de la cuenta**: qué fue viral, audiencia, horarios, precios.
 4. `estrategia/plan-inicial.md` — público, pilares y objetivos.
 5. `ventas/embudos.md` — palabra clave por servicio y siguiente paso.
