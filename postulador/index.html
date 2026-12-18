@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Postulador de proyectos</title>
-<meta name="claude:search" content="Herramienta para escribir y gestionar postulaciones a fondos concursables: asistente paso a paso con plantillas por tipo de fondo (emprendimiento, cultura, ciencia, social), presupuesto, cronograma y lista de documentos, exportable a Word y Markdown. Incluye catálogo de fondos, tablero de seguimiento con plazos y estados, y generador de contenido para Instagram (carruseles, reels, historias). Fondo verde intenso con tarjetas blancas, estilo de aplicación de productividad.">
+<meta name="claude:search" content="Herramienta para escribir y gestionar postulaciones a fondos concursables: asistente paso a paso con plantillas por tipo de fondo (emprendimiento, cultura, ciencia, social, alianzas colaborativas con rúbrica por dimensiones), presupuesto, cronograma y lista de documentos, exportable a Word y Markdown. Incluye catálogo de fondos, tablero de seguimiento con plazos y estados, y generador de contenido para Instagram (carruseles, reels, historias). Fondo verde intenso con tarjetas blancas, estilo de aplicación de productividad.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -34,7 +34,7 @@ label{font-weight:600;font-size:14px;display:block;margin-bottom:4px}
 .muted{color:var(--mute)}.small{font-size:14px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
-.view[hidden]{display:none}
+[hidden]{display:none!important}
 .app{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;align-items:start}
 @media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}}
 aside{background:var(--mist);border-radius:16px;padding:14px}
@@ -170,7 +170,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2200)};
 
 /* ---------- Plantillas ---------- */
-const S=(k,t,max,h)=>({k,t,max,h});
+const S=(k,t,max,h,pts)=>({k,t,max,h,pts});
 const TPL={
  emprende:{name:'Emprendimiento y negocio',secs:[
   S('resumen','Resumen del proyecto',1000,['En 4 a 6 líneas: qué vendes, a quién, qué problema resuelves y qué harás con el fondo.','Escríbelo al final, cuando el resto esté listo.']),
@@ -210,6 +210,17 @@ const TPL={
   S('resultados','Resultados e indicadores',1500,['Indicador, línea base, meta y medio de verificación.']),
   S('sostenibilidad','Sostenibilidad',1500,['Qué queda funcionando cuando termine el financiamiento.']),
   S('_pres','Presupuesto'),S('_cron','Cronograma'),S('_docs','Documentos')]},
+ colaborax:{name:'ColaboraX (7 dimensiones)',docsOpt:true,secs:[
+  S('ident','Identificación',600,['Nombre de la iniciativa (breve).','Categoría de postulación del llamado de este año.','Territorio principal e institución líder.','Contacto: nombre, cargo, email y teléfono.']),
+  S('resumen','Resumen de la iniciativa',800,['¿Qué problema buscan resolver?','¿Quiénes colaboran? Nombra a los actores públicos, privados, de la academia y de la comunidad.','¿Qué cambio han logrado o esperan lograr gracias a la colaboración?']),
+  S('gob','Gobernanza, colaboración y equidad',1000,['Cómo se organizan los actores: reuniones periódicas, acuerdos, roles (quién convoca, impulsa, promueve) y reglas de decisión.','Cómo aseguran voz real de socios y comunidades en las decisiones, no solo una consulta.','Mecanismos para resolver conflictos, transparencia, perspectiva de género, accesibilidad e integridad.','Evidencia sugerida: actas, minutas, acuerdos por email, testimonios comunitarios.'],22),
+  S('epica','Épica común y cambio cultural',1000,['La narrativa que inspira y une a los socios: lema, historia compartida (pasado, presente y futuro).','Alineación con los ODS y con la categoría de postulación.','Cómo la comunican hacia afuera (campañas, vocerías, embajadores) y qué cambios culturales o de conducta han visto.','Evidencia sugerida: manifiesto, video corto, notas de prensa.'],15),
+  S('medicion','Medición compartida y evidencia',1000,['Nombra 2 o 3 indicadores comunes con línea base, meta, frecuencia y responsable.','Da un ejemplo concreto de una decisión que tomaron a partir de esos datos.','Si puedes, desagrega por género, territorio o grupo socioeconómico.','Evidencia sugerida: planilla Excel, informe simple, tablero, encuesta.'],15),
+  S('impacto','Impacto y adicionalidad',1000,['2 o 3 resultados concretos con números (antes y después).','Qué parte del cambio ocurrió solo gracias a la alianza: compara con lo que habría pasado sin ella.','Sinergias: capacidades, recursos, accesos o legitimidad que ningún actor tenía por sí solo.','Evidencia sugerida: informe, carta de validación, certificado, testimonio.'],18),
+  S('viabilidad','Viabilidad y trayectoria',1000,['Cómo se sostiene: fuentes de financiamiento diversificadas (público, privado, filantropía, autogeneración), equipo y procesos.','Aprendizajes importantes que ya aplicaron en el tiempo.','Lo que ya demostraron, no promesas a futuro.','Evidencia sugerida: presupuesto, plan financiero, registro de aprendizajes.'],12),
+  S('escala','Escalabilidad y replicabilidad',1000,['Si ya replicaron el modelo en otra comuna o región, o cuál es el plan para crecer.','Qué está documentado (manual, procesos, roles) y qué condiciones mínimas necesita.','Costo por beneficiario o por resultado, si lo tienen.','Evidencia sugerida: manual, evidencia de réplica, presentaciones.'],10),
+  S('innovacion','Innovación colaborativa y aprendizaje',1000,['Qué tiene de novedoso su forma de colaborar o de resolver el problema.','Un ejemplo concreto de aprendizaje: prueba → resultado → ajuste.','Cómo comparten lo aprendido con otros (talleres, publicaciones).','Evidencia sugerida: documento, presentación, registro de piloto.'],8),
+  S('_docs','Adjuntos')]},
  general:{name:'General',secs:[
   S('resumen','Resumen',1000,['Qué, para quién, dónde, cuándo y con cuánto, en un párrafo.']),
   S('problema','Problema o necesidad',2000,['Datos concretos que demuestren el problema.']),
@@ -222,13 +233,14 @@ const TPL={
   S('sostenibilidad','Sostenibilidad',1200,['Cómo continúa el proyecto después.']),
   S('_pres','Presupuesto'),S('_cron','Cronograma'),S('_docs','Documentos')]}
 };
-const CATS={emprende:['Activos fijos','Capital de trabajo','Habilitación de infraestructura','Marketing','Capacitación','Asesoría'],cultura:['Honorarios','Operación','Difusión','Equipamiento','Inversión'],ciencia:['Personal','Viajes','Gastos de operación','Equipamiento','Gastos de administración'],social:['Recursos humanos','Operación','Equipamiento','Difusión','Administración'],general:['Recursos humanos','Operación','Equipamiento','Difusión','Otros']};
+const CATS={emprende:['Activos fijos','Capital de trabajo','Habilitación de infraestructura','Marketing','Capacitación','Asesoría'],cultura:['Honorarios','Operación','Difusión','Equipamiento','Inversión'],ciencia:['Personal','Viajes','Gastos de operación','Equipamiento','Gastos de administración'],social:['Recursos humanos','Operación','Equipamiento','Difusión','Administración'],general:['Recursos humanos','Operación','Equipamiento','Difusión','Otros'],colaborax:['Público','Privado','Filantropía','Autogeneración']};
 const DOCS={
  emprende:['Cédula de identidad vigente','Certificado de inicio de actividades o RUT de la empresa (si aplica)','Cotizaciones de cada ítem de inversión','Carpeta tributaria o declaración de IVA (si aplica)','Fotos del negocio o prototipo'],
  cultura:['Cédula de identidad vigente','Currículum del responsable y equipo','Cartas de compromiso del equipo','Cotizaciones','Portafolio o respaldo de trayectoria','Cartas de apoyo de espacios o instituciones'],
  ciencia:['Currículum de investigadores','Cartas de patrocinio institucional','Certificado de comité de ética (si aplica)','Cotizaciones de equipos'],
  social:['Certificado de personalidad jurídica vigente','Certificado de directorio vigente','Inscripción en el Registro de Colaboradores del Estado','Cartas de compromiso de socios o beneficiarios','Cotizaciones'],
- general:['Cédula de identidad o RUT de la organización','Currículum del equipo','Cotizaciones','Cartas de apoyo']
+ general:['Cédula de identidad o RUT de la organización','Currículum del equipo','Cotizaciones','Cartas de apoyo'],
+ colaborax:['Gobernanza: estatuto, organigrama, actas o minutas','Épica: manifiesto, video o nota de prensa','Medición e impacto: planilla de beneficiarios, informe o tablero','Impacto: carta de validación o testimonio de terceros','Viabilidad: presupuesto o plan de financiamiento','Escala: manual o evidencia de réplica']
 };
 
 /* ---------- Catálogo de fondos ---------- */
@@ -249,6 +261,7 @@ const FUNDS=[
  F('anid','Fondecyt Regular, Iniciación y Postdoctorado','ANID','ciencia','Ciencia','Investigadores con respaldo de una institución.',['La metodología debe responder objetivo por objetivo.','Productividad reciente del equipo es clave.'],'https://anid.cl'),
  F('fndr','FNDR 8% y fondos regionales','Gobierno Regional','social','Social','Organizaciones sin fines de lucro y municipios de la región.',['Inscríbete con tiempo en el Registro de Colaboradores del Estado.','Cada región publica sus propias bases y líneas.'],'https://www.gob.cl'),
  F('municipal','Fondos municipales y FONDEVE','Municipalidad','social','Social','Juntas de vecinos, clubes y organizaciones comunitarias de la comuna.',['Pide la ficha a la oficina de organizaciones comunitarias de tu municipio.'],'https://www.gob.cl'),
+ F('colaborax','ColaboraX 2026','ColaboraX','colaborax','Colaboración','Iniciativas colaborativas entre sector público, privado, sociedad civil y academia: grandes consorcios, pymes, municipios, fundaciones o alianzas locales, desde pilotos hasta iniciativas consolidadas. Premia con reconocimiento y difusión (Reporte ColaboraX y cuerpo de Innovación de El Mercurio).',['Se evalúa en 7 dimensiones sobre 100 puntos; Gobernanza (22) e Impacto (18) pesan más.','Destaca siempre lo que logran juntos y que no se lograría por separado.','Usa cifras y ejemplos; si no tienes datos avanzados, cuenta lo que haces con lo que tienes.','Hasta 6 adjuntos generales, opcionales. Dudas: colaboracionextrema@gulliver.cl'],''),
  F('otro','Otro fondo o convocatoria','Cualquiera','general','Otros','Fundaciones, empresas, embajadas, fondos internacionales o concursos privados.',['Copia los criterios de evaluación de las bases y usa sus mismas palabras.'],'')
 ];
 const fund=id=>FUNDS.find(f=>f.id===id)||FUNDS.at(-1);
@@ -291,7 +304,7 @@ function progress(p){
 function isDone(p,s){
   if(s.k==='_pres')return p.pres.some(r=>r.item&&+r.monto>0);
   if(s.k==='_cron')return p.cron.some(r=>r.act);
-  if(s.k==='_docs'){const l=DOCS[fund(p.fondo).tpl];return l.length&&l.every(d=>p.docs[d])}
+  if(s.k==='_docs'){const l=DOCS[fund(p.fondo).tpl];return tplOf(p).docsOpt?l.some(d=>p.docs[d]):l.length&&l.every(d=>p.docs[d])}
   return (p.sec[s.k]||'').trim().length>=80;
 }
 const daysLeft=p=>{const d=pdate(p.cierre);return d?Math.round((d-today())/864e5):null};
@@ -314,8 +327,8 @@ function renderEditor(){
    </div>
    <div class="row" style="margin-top:16px;justify-content:space-between"><span class="small"><b>${pr} %</b> completo · plantilla ${esc(t.name)}</span><span class="small">${dl(daysLeft(p))}</span></div>
    <div class="meter" style="margin-top:6px"><i style="width:${pr}%"></i></div>
-   <div class="steps" role="tablist">${t.secs.map((x,i)=>`<button role="tab" data-step="${i}" aria-current="${i===step}" class="${isDone(p,x)?'done':''}">${isDone(p,x)?'✓ ':''}${esc(x.t)}</button>`).join('')}</div>
-   <h2>${esc(s.t)}</h2>
+   <div class="steps" role="tablist">${t.secs.map((x,i)=>`<button role="tab" data-step="${i}" aria-current="${i===step}" class="${isDone(p,x)?'done':''}">${isDone(p,x)?'✓ ':''}${esc(x.t)}${x.pts?` · ${x.pts} pts`:''}</button>`).join('')}</div>
+   <h2>${esc(s.t)}</h2>${s.pts?`<p class="small" style="margin:6px 0 0"><b>${s.pts} de 100 puntos</b> en la evaluación</p><div class="meter" style="margin-top:6px;max-width:320px"><i style="width:${s.pts/22*100}%"></i></div>`:''}
    <div id="sec">${secBody(p,s,f)}</div>
    <div class="row" style="margin-top:18px;justify-content:space-between">
     <div class="row"><button data-step="${Math.max(0,step-1)}" ${step?'':'disabled'}>Anterior</button><button class="pri" data-step="${Math.min(t.secs.length-1,step+1)}" ${step<t.secs.length-1?'':'disabled'}>Siguiente</button></div>
@@ -343,7 +356,7 @@ function secBody(p,s,f){
   }
   if(s.k==='_docs'){
     const l=DOCS[f.tpl];
-    return `<div class="hint">Documentos que suelen pedir los fondos de tipo ${esc(TPL[f.tpl].name.toLowerCase())}. Confirma la lista exacta en las bases.</div>
+    return `<div class="hint">${TPL[f.tpl].docsOpt?'Respaldos sugeridos por las bases. Son opcionales: marca los que tienes y adjunta solo lo disponible.':`Documentos que suelen pedir los fondos de tipo ${esc(TPL[f.tpl].name.toLowerCase())}. Confirma la lista exacta en las bases.`}</div>
      ${l.map((d,i)=>`<label style="display:flex;gap:10px;align-items:center;font-weight:500;font-size:16px;min-height:44px"><input type="checkbox" id="doc-${i}" data-doc="${esc(d)}" style="width:22px;min-height:22px"${p.docs[d]?' checked':''}> ${esc(d)}</label>`).join('')}
      <div class="hint" style="margin-top:16px"><b>Consejos para ${esc(f.n)}</b><ul>${f.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${f.url?`<p style="margin:8px 0 0">Bases oficiales: <a href="${f.url}" target="_blank" rel="noopener">${esc(f.url.replace('https://',''))}</a></p>`:''}</div>`;
   }
@@ -372,7 +385,7 @@ function toMd(p){
     if(s.k==='_pres'){o+=`\n## ${s.t}\n\n| Ítem | Categoría | Solicitado | Aporte propio |\n|---|---|---:|---:|\n`+p.pres.filter(r=>r.item).map(r=>`| ${r.item} | ${r.cat} | ${clp(r.monto)} | ${clp(r.propio)} |`).join('\n')+`\n| **Total** | | **${clp(p.pres.reduce((a,r)=>a+(+r.monto||0),0))}** | **${clp(p.pres.reduce((a,r)=>a+(+r.propio||0),0))}** |\n`}
     else if(s.k==='_cron'){o+=`\n## ${s.t}\n\n`+p.cron.filter(r=>r.act).map(r=>`- ${r.act}: mes ${r.ini} a mes ${r.fin}`).join('\n')+'\n'}
     else if(s.k==='_docs'){o+=`\n## ${s.t}\n\n`+DOCS[f.tpl].map(d=>`- [${p.docs[d]?'x':' '}] ${d}`).join('\n')+'\n'}
-    else o+=`\n## ${s.t}\n\n${(p.sec[s.k]||'').trim()||'(pendiente)'}\n`;
+    else o+=`\n## ${s.t}${s.pts?` (${s.pts} pts)`:''}\n\n${(p.sec[s.k]||'').trim()||'(pendiente)'}\n`;
   });return o;
 }
 function toDoc(p){
@@ -454,7 +467,7 @@ const PIEZAS={
  servicio:'Post: te ayudamos a postular',
  avance:'Post: anuncia tu proyecto'
 };
-const HASH={emprende:'#emprendimiento #emprendedores #pyme #fondosconcursables #chile',cultura:'#cultura #arte #fondosdecultura #gestioncultural #chile',ciencia:'#ciencia #investigacion #anid #academia #chile',social:'#comunidad #organizacionessociales #fondosconcursables #juntadevecinos #chile',general:'#fondosconcursables #proyectos #postulacion #chile'};
+const HASH={emprende:'#emprendimiento #emprendedores #pyme #fondosconcursables #chile',cultura:'#cultura #arte #fondosdecultura #gestioncultural #chile',ciencia:'#ciencia #investigacion #anid #academia #chile',social:'#comunidad #organizacionessociales #fondosconcursables #juntadevecinos #chile',general:'#fondosconcursables #proyectos #postulacion #chile',colaborax:'#colaborax #colaboracion #alianzas #innovacionsocial #ods #chile'};
 function igData(){
   const f=fund(igFund),marca=$('#ig-marca').value.trim()||'Tu marca',cta=$('#ig-cta').value.trim()||'Escríbenos por DM y revisamos tu proyecto',tono=$('#ig-tono').value,t=TPL[f.tpl];
   const hi={cercano:'¿Vas a postular',profesional:'Si su organización postulará',motivador:'Este año tu proyecto puede ganar'}[tono];
