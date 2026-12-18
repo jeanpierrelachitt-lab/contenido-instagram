@@ -28,6 +28,7 @@ Lo normal de un reel en esta cuenta: 840 de alcance, 1.400 vistas, 2,5 compartid
 | 🥈 | [Reel "Estamos construyendo espacios… a pasos de la plaza de armas"](https://www.instagram.com/reel/DLktl8NOiHR/) (jul 2025) | **3,8x vistas** (5.266), 3,4x alcance, 5x compartidos | Obra en construcción + ubicación + urgencia ("reserva antes de que estén listos") |
 | 🥉 | [Carrusel "Oficinas virtuales para emprendedores"](https://www.instagram.com/p/DIMYOmst7sd/) (abr 2025) | **2x alcance**, 2,3x interacciones | Beneficios claros para formalizarse (domicilio tributario) |
 | 4 | [Reel "Charlas Éxito Emprendedor Atacama"](https://www.instagram.com/reel/DHuiaUtNu-w/) (mar 2025) | 1,45x vistas, 4x comentarios | Comunidad y evento semanal con invitados |
+| ⭐ | [Reel "¿Sigues aceptando solo efectivo? ¡Mejor formalízate!"](https://www.instagram.com/reel/DFskSotp20j/) (feb 2025) | **104 likes y 22 comentarios**, el reel con más likes de la cuenta (fuera del período de comparación) | Pregunta que pica al emprendedor informal + solución en un día |
 | 5 | [Reel "¿Vas a iniciar actividades ante el SII?"](https://www.instagram.com/reel/DK4n9BgObTi/) (jun 2025) | 1,3x alcance, 6x guardados, 3,3x comentarios | Pregunta de alguien que está partiendo + solución concreta |
 
 ## Lo que no funcionó
