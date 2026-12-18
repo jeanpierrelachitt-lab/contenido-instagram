@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postulador de proyectos</title>
+<meta name="claude:search" content="Herramienta para escribir y gestionar postulaciones a fondos concursables: asistente paso a paso con plantillas por tipo de fondo (emprendimiento, cultura, ciencia, social), presupuesto, cronograma y lista de documentos, exportable a Word y Markdown. Incluye catálogo de fondos, tablero de seguimiento con plazos y estados, y generador de contenido para Instagram (carruseles, reels, historias). Fondo verde intenso con tarjetas blancas, estilo de aplicación de productividad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e8f3ed);--mute:light-dark(#4b5560,#9fb3a8);--green:#00a862;--gdeep:light-dark(#008a50,#00c475);--mist:light-dark(#eafaf2,#0d2419);--line:light-dark(#d5e6dc,#1f3a2c);--card:light-dark(#fff,#0b1c14);--warn:light-dark(#b3261e,#ff8a80);--amber:light-dark(#8a5a00,#ffc65c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:clamp(22px,2.6vw,30px)}h3{font-size:18px}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--green);color:#04140b}
+header p{margin:.4em 0 0;max-width:62ch;font-size:17px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}
+nav a{color:#04140b;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;background:rgba(255,255,255,.35)}
+nav a[aria-current=page]{background:#04140b;color:#fff}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffd400;outline-offset:2px}
+button,.btn{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--green);border-color:var(--green);color:#04140b}
+button.ghost{background:transparent}
+button.sm{min-height:36px;padding:0 10px;font-size:14px}
+button:disabled{opacity:.5;cursor:default}
+input,select,textarea{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:170px;resize:vertical;line-height:1.55}
+label{font-weight:600;font-size:14px;display:block;margin-bottom:4px}
+.muted{color:var(--mute)}.small{font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.view[hidden]{display:none}
+.app{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}}
+aside{background:var(--mist);border-radius:16px;padding:14px}
+aside ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+aside li button{width:100%;text-align:left;background:transparent;border:0;padding:10px;border-radius:10px;display:block;height:auto}
+aside li button[aria-current=true]{background:var(--card);box-shadow:0 0 0 1px var(--line)}
+aside li b{display:block;font-weight:600;overflow-wrap:anywhere}
+.editor{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,28px)}
+.steps{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin:16px 0}
+.steps button{flex:none;min-height:40px;font-weight:500;font-size:14px;border-radius:999px}
+.steps button.done{border-color:var(--green)}
+.steps button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.meter{height:10px;border-radius:99px;background:var(--mist);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--green)}
+.hint{background:var(--mist);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:15px}
+.hint ul{margin:6px 0 0;padding-left:20px}
+.count{font-size:14px;text-align:right;margin-top:4px}
+.count.over{color:var(--warn);font-weight:600}
+table{border-collapse:collapse;width:100%}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td input,td select{min-height:40px;padding:6px 8px}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin-top:18px}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card);display:flex;flex-direction:column;gap:8px}
+.card .tag{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--mist);color:var(--gdeep)}
+.card ul{margin:0;padding-left:20px;font-size:15px}
+.card .foot{margin-top:auto;padding-top:8px}
+a{color:var(--gdeep)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pipe{display:grid;gap:8px;margin:18px 0}
+.pipe div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.5em;gap:10px;align-items:center;font-size:15px}
+.pipe span.bar{height:22px;background:var(--mist);border-radius:6px;overflow:hidden}
+.pipe span.bar i{display:block;height:100%;background:var(--green)}
+.big{font:700 clamp(30px,4vw,44px)/1 "Space Grotesk",sans-serif}
+.kpis{display:flex;gap:28px;flex-wrap:wrap;margin-top:10px}
+.late{color:var(--warn);font-weight:600}.soon{color:var(--amber);font-weight:600}
+.empty{border:2px dashed var(--line);border-radius:18px;padding:clamp(20px,4vw,48px);text-align:center}
+.ig{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.ig{grid-template-columns:minmax(0,1fr)}}
+.phone{max-width:440px;width:100%;justify-self:center;border-radius:22px;border:1px solid var(--line);overflow:hidden;background:var(--card)}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+.slide{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/5;background:var(--green);color:#04140b;padding:28px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.slide:nth-child(even){background:#04140b;color:#eafaf2}
+.slide b{font:700 clamp(22px,3vw,30px)/1.1 "Space Grotesk",sans-serif}
+.slide small{font-size:14px;opacity:.8}
+.cap{padding:14px 16px;white-space:pre-wrap;font-size:15px;border-top:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:600;z-index:9}
+.toast[hidden]{display:none}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);max-width:min(560px,92vw);padding:22px}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Postulador de proyectos</h1>
+  <p>Escribe tu postulación sección por sección con la plantilla de cada fondo, controla plazos y estados, y prepara el contenido para Instagram.</p>
+  <nav id="nav">
+    <a href="#postular">Postular</a>
+    <a href="#fondos">Fondos</a>
+    <a href="#seguimiento">Seguimiento</a>
+    <a href="#instagram">Instagram</a>
+  </nav>
+</div></header>
+
+<main>
+<section id="v-postular" class="view band"><div class="wrap app">
+  <aside>
+    <div class="row" style="justify-content:space-between"><h3>Mis postulaciones</h3><button class="pri sm" id="new">Nueva</button></div>
+    <ul id="plist"></ul>
+    <p class="small muted" id="store">Guardado en este navegador.</p>
+  </aside>
+  <div id="editor"></div>
+</div></section>
+
+<section id="v-fondos" class="view band" hidden><div class="wrap">
+  <h2>Fondos y plantillas</h2>
+  <p class="muted">Cada fondo usa una plantilla con las secciones que suele pedir. Montos, plazos y requisitos cambian cada año: confírmalos siempre en las bases vigentes.</p>
+  <div class="filters" id="ffil"></div>
+  <div class="cards" id="fcards"></div>
+</div></section>
+
+<section id="v-seguimiento" class="view band" hidden><div class="wrap">
+  <h2 id="sg-title">Seguimiento</h2>
+  <div class="kpis" id="kpis"></div>
+  <div class="pipe" id="pipe"></div>
+  <div class="scroll"><table class="stack" id="ttable"><thead><tr><th>Proyecto</th><th>Fondo</th><th>Cierre</th><th>Faltan</th><th>Avance</th><th>Estado</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section id="v-instagram" class="view band" hidden><div class="wrap">
+  <h2>Contenido para Instagram</h2>
+  <p class="muted">Piezas listas para publicar sobre postulaciones a fondos. Ajusta los datos y copia el texto.</p>
+  <div class="ig" style="margin-top:18px">
+    <div class="editor">
+      <label for="ig-marca">Tu marca o cuenta</label><input id="ig-marca" placeholder="Ej.: Taller de Proyectos">
+      <div style="height:10px"></div>
+      <label for="ig-fondo">Fondo destacado</label><select id="ig-fondo"></select>
+      <div style="height:10px"></div>
+      <label for="ig-pieza">Pieza</label><select id="ig-pieza"></select>
+      <div style="height:10px"></div>
+      <label for="ig-tono">Tono</label>
+      <select id="ig-tono"><option value="cercano">Cercano</option><option value="profesional">Profesional</option><option value="motivador">Motivador</option></select>
+      <div style="height:10px"></div>
+      <label for="ig-cta">Llamado a la acción</label><input id="ig-cta" placeholder="Ej.: Escríbenos por DM">
+      <div class="row" style="margin-top:14px"><button class="pri" id="ig-copy">Copiar texto</button><button id="ig-ai" hidden>Reescribir con IA</button></div>
+      <p class="small muted" id="ig-status"></p>
+    </div>
+    <div class="phone" id="ig-out"></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">Plantillas orientativas. Revisa las bases oficiales de cada convocatoria antes de enviar.</div></footer>
+
+<dialog id="dlg"><h3 id="dlg-t"></h3><div id="dlg-b" style="margin:12px 0"></div><div class="row" id="dlg-a"></div></dialog>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clp=n=>'$'+Math.round(+n||0).toLocaleString('es-CL');
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const pdate=s=>{if(!s)return null;const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const fdate=s=>{const d=pdate(s);return d?d.toLocaleDateString('es-CL',{day:'numeric',month:'short',year:'numeric'}):'Sin fecha'};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2200)};
+
+/* ---------- Plantillas ---------- */
+const S=(k,t,max,h)=>({k,t,max,h});
+const TPL={
+ emprende:{name:'Emprendimiento y negocio',secs:[
+  S('resumen','Resumen del proyecto',1000,['En 4 a 6 líneas: qué vendes, a quién, qué problema resuelves y qué harás con el fondo.','Escríbelo al final, cuando el resto esté listo.']),
+  S('problema','Problema u oportunidad',2000,['Describe el problema del cliente con datos concretos (cifras, encuestas, ventas actuales).','Evita frases generales como "existe una gran necesidad".']),
+  S('propuesta','Propuesta de valor',2000,['Qué hace distinto a tu producto o servicio.','Por qué un cliente te elegiría a ti y no a la competencia.']),
+  S('mercado','Mercado y clientes',2000,['Quién es tu cliente: edad, ubicación, tipo de empresa.','Cuántos clientes potenciales hay en tu zona y cómo llegarás a ellos.']),
+  S('competencia','Competencia',1500,['Nombra 2 o 3 competidores reales y compara precio, calidad y ubicación.']),
+  S('modelo','Modelo de negocio',2000,['Cómo ganas dinero: precio, costos, margen, canales de venta.','Incluye proyección de ventas simple a 12 meses.']),
+  S('equipo','Equipo y experiencia',1500,['Experiencia del emprendedor en el rubro, cursos, ventas anteriores.']),
+  S('metas','Metas e indicadores',1500,['Metas medibles: ventas mensuales, nuevos clientes, empleos generados, formalización.']),
+  S('_pres','Plan de inversión'),S('_cron','Cronograma'),S('_docs','Documentos')]},
+ cultura:{name:'Cultura y artes',secs:[
+  S('resumen','Resumen',1000,['Qué obra o actividad harás, dónde, cuándo y para quién.']),
+  S('fundamentacion','Fundamentación',3000,['Por qué este proyecto es relevante hoy y para este territorio o disciplina.','Conecta con antecedentes, necesidades del público o vacíos del medio.']),
+  S('objetivos','Objetivo general y específicos',1500,['Un objetivo general y 2 a 4 específicos, cada uno con verbo en infinitivo y verificable.']),
+  S('descripcion','Descripción de la obra o actividades',3000,['Etapas: preproducción, producción, difusión, cierre.','Formato, duración, número de funciones o ejemplares.']),
+  S('trayectoria','Trayectoria del responsable y equipo',2000,['Obras anteriores, premios, funciones, publicaciones. Adjunta respaldos.']),
+  S('publico','Público y plan de difusión',2000,['Público objetivo y cantidad estimada de asistentes o lectores.','Canales de difusión: redes, prensa, alianzas.']),
+  S('retribucion','Retribución e impacto',1500,['Actividades gratuitas, talleres, funciones en escuelas o comunas con menos acceso.']),
+  S('_pres','Presupuesto'),S('_cron','Cronograma'),S('_docs','Documentos')]},
+ ciencia:{name:'Investigación y ciencia',secs:[
+  S('resumen','Resumen',1500,['Pregunta, método y resultado esperado en un párrafo.']),
+  S('hipotesis','Pregunta e hipótesis',1500,['Formula una pregunta precisa y una hipótesis que se pueda poner a prueba.']),
+  S('estado','Estado del arte',4000,['Qué se sabe, qué falta y cómo tu proyecto llena ese vacío. Cita fuentes recientes.']),
+  S('objetivos','Objetivos',1500,['General y específicos, alineados con la hipótesis.']),
+  S('metodologia','Metodología',4000,['Diseño, muestra, técnicas, análisis y aspectos éticos por objetivo.']),
+  S('resultados','Resultados esperados y difusión',2000,['Publicaciones, datos, formación de estudiantes, transferencia.']),
+  S('equipo','Equipo e instalaciones',1500,['Rol de cada integrante y capacidades disponibles.']),
+  S('_pres','Presupuesto'),S('_cron','Plan de trabajo'),S('_docs','Documentos')]},
+ social:{name:'Social y comunitario',secs:[
+  S('resumen','Resumen',1000,['Qué harán, con quién, dónde y qué cambiará.']),
+  S('diagnostico','Diagnóstico',2500,['Problema del territorio con datos (encuestas, catastros, registros municipales).','Quiénes lo viven y desde cuándo.']),
+  S('beneficiarios','Beneficiarios',1200,['Directos e indirectos, cantidad, características y cómo se seleccionan.']),
+  S('objetivos','Objetivos',1500,['Un objetivo general y 2 a 4 específicos.']),
+  S('actividades','Actividades',2500,['Cada actividad con responsable, lugar y frecuencia.']),
+  S('participacion','Participación comunitaria',1500,['Cómo participa la comunidad en el diseño, ejecución y evaluación.']),
+  S('resultados','Resultados e indicadores',1500,['Indicador, línea base, meta y medio de verificación.']),
+  S('sostenibilidad','Sostenibilidad',1500,['Qué queda funcionando cuando termine el financiamiento.']),
+  S('_pres','Presupuesto'),S('_cron','Cronograma'),S('_docs','Documentos')]},
+ general:{name:'General',secs:[
+  S('resumen','Resumen',1000,['Qué, para quién, dónde, cuándo y con cuánto, en un párrafo.']),
+  S('problema','Problema o necesidad',2000,['Datos concretos que demuestren el problema.']),
+  S('descripcion','Descripción del proyecto',2500,['Qué harás y cómo resuelve el problema.']),
+  S('objetivos','Objetivos',1500,['General y específicos, medibles.']),
+  S('beneficiarios','Beneficiarios',1200,['Quiénes y cuántos.']),
+  S('metodologia','Metodología y actividades',2500,['Pasos, responsables y plazos.']),
+  S('equipo','Equipo',1500,['Experiencia relevante de cada integrante.']),
+  S('resultados','Resultados e indicadores',1500,['Qué medirás y cómo lo verificarás.']),
+  S('sostenibilidad','Sostenibilidad',1200,['Cómo continúa el proyecto después.']),
+  S('_pres','Presupuesto'),S('_cron','Cronograma'),S('_docs','Documentos')]}
+};
+const CATS={emprende:['Activos fijos','Capital de trabajo','Habilitación de infraestructura','Marketing','Capacitación','Asesoría'],cultura:['Honorarios','Operación','Difusión','Equipamiento','Inversión'],ciencia:['Personal','Viajes','Gastos de operación','Equipamiento','Gastos de administración'],social:['Recursos humanos','Operación','Equipamiento','Difusión','Administración'],general:['Recursos humanos','Operación','Equipamiento','Difusión','Otros']};
+const DOCS={
+ emprende:['Cédula de identidad vigente','Certificado de inicio de actividades o RUT de la empresa (si aplica)','Cotizaciones de cada ítem de inversión','Carpeta tributaria o declaración de IVA (si aplica)','Fotos del negocio o prototipo'],
+ cultura:['Cédula de identidad vigente','Currículum del responsable y equipo','Cartas de compromiso del equipo','Cotizaciones','Portafolio o respaldo de trayectoria','Cartas de apoyo de espacios o instituciones'],
+ ciencia:['Currículum de investigadores','Cartas de patrocinio institucional','Certificado de comité de ética (si aplica)','Cotizaciones de equipos'],
+ social:['Certificado de personalidad jurídica vigente','Certificado de directorio vigente','Inscripción en el Registro de Colaboradores del Estado','Cartas de compromiso de socios o beneficiarios','Cotizaciones'],
+ general:['Cédula de identidad o RUT de la organización','Currículum del equipo','Cotizaciones','Cartas de apoyo']
+};
+
+/* ---------- Catálogo de fondos ---------- */
+const F=(id,n,org,tpl,area,para,tips,url)=>({id,n,org,tpl,area,para,tips,url});
+const FUNDS=[
+ F('sercotec-semilla','Capital Semilla Emprende','Sercotec','emprende','Emprendimiento','Personas mayores de 18 sin inicio de actividades en primera categoría, con una idea de negocio.',['La coherencia entre problema, inversión y metas pesa mucho.','Cotiza cada ítem; los montos sin respaldo restan puntos.'],'https://www.sercotec.cl'),
+ F('sercotec-abeja','Capital Abeja Emprende','Sercotec','emprende','Emprendimiento','Mujeres emprendedoras sin inicio de actividades.',['Destaca la autonomía económica que genera el negocio.','Muestra ventas o pruebas de mercado si las tienes.'],'https://www.sercotec.cl'),
+ F('sercotec-crece','Crece / Fondo de desarrollo de negocios','Sercotec','emprende','Emprendimiento','Micro y pequeñas empresas con inicio de actividades y ventas.',['Usa tus ventas reales como línea base de las metas.'],'https://www.sercotec.cl'),
+ F('corfo-inicia','Semilla Inicia','CORFO','emprende','Innovación','Emprendimientos innovadores en etapa temprana con potencial de escalar.',['Explica qué es innovador y validado con clientes.','Muestra equipo con dedicación al proyecto.'],'https://www.corfo.cl'),
+ F('corfo-expande','Semilla Expande','CORFO','emprende','Innovación','Emprendimientos innovadores con producto mínimo viable y primeras ventas.',['Incluye métricas de tracción: ventas, usuarios, crecimiento mensual.'],'https://www.corfo.cl'),
+ F('startup','Start-Up Chile','CORFO','emprende','Innovación','Startups chilenas y extranjeras de base tecnológica.',['Pitch en inglés claro y métricas de crecimiento.'],'https://startupchile.org'),
+ F('fosis','Yo Emprendo','FOSIS','emprende','Emprendimiento','Personas en situación de vulnerabilidad según el Registro Social de Hogares.',['Revisa tu tramo del Registro Social de Hogares antes de postular.'],'https://www.fosis.gob.cl'),
+ F('fondart','Fondart Nacional y Regional','Ministerio de las Culturas','cultura','Cultura','Artistas, gestores y organizaciones de artes visuales, escénicas, diseño, arquitectura y más.',['La fundamentación y la trayectoria pesan fuerte en la evaluación.','Respeta los límites de caracteres de la plataforma.'],'https://www.fondosdecultura.cl'),
+ F('musica','Fondo de la Música','Ministerio de las Culturas','cultura','Cultura','Músicos, productores y organizaciones del sector musical.',['Adjunta enlaces a grabaciones o presentaciones anteriores.'],'https://www.fondosdecultura.cl'),
+ F('audiovisual','Fondo Audiovisual','Ministerio de las Culturas','cultura','Cultura','Realizadores, productoras y organizaciones audiovisuales.',['Guion, carpeta de dirección y plan de rodaje coherentes con el presupuesto.'],'https://www.fondosdecultura.cl'),
+ F('libro','Fondo del Libro y la Lectura','Ministerio de las Culturas','cultura','Cultura','Escritores, editoriales, bibliotecas y mediadores de lectura.',['Incluye muestra del manuscrito o plan editorial.'],'https://www.fondosdecultura.cl'),
+ F('iber','Ibermedia, Iberescena y programas iberoamericanos','Cooperación iberoamericana','cultura','Internacional','Coproducciones y proyectos escénicos o audiovisuales entre países iberoamericanos.',['Necesitas socios de otros países y cartas de compromiso.'],'https://www.programaibermedia.com'),
+ F('anid','Fondecyt Regular, Iniciación y Postdoctorado','ANID','ciencia','Ciencia','Investigadores con respaldo de una institución.',['La metodología debe responder objetivo por objetivo.','Productividad reciente del equipo es clave.'],'https://anid.cl'),
+ F('fndr','FNDR 8% y fondos regionales','Gobierno Regional','social','Social','Organizaciones sin fines de lucro y municipios de la región.',['Inscríbete con tiempo en el Registro de Colaboradores del Estado.','Cada región publica sus propias bases y líneas.'],'https://www.gob.cl'),
+ F('municipal','Fondos municipales y FONDEVE','Municipalidad','social','Social','Juntas de vecinos, clubes y organizaciones comunitarias de la comuna.',['Pide la ficha a la oficina de organizaciones comunitarias de tu municipio.'],'https://www.gob.cl'),
+ F('otro','Otro fondo o convocatoria','Cualquiera','general','Otros','Fundaciones, empresas, embajadas, fondos internacionales o concursos privados.',['Copia los criterios de evaluación de las bases y usa sus mismas palabras.'],'')
+];
+const fund=id=>FUNDS.find(f=>f.id===id)||FUNDS.at(-1);
+const ESTADOS=['Idea','En redacción','Revisión','Enviada','Adjudicada','No adjudicada'];
+
+/* ---------- Estado y almacenamiento ---------- */
+const created=new Set();let P=[],cur=null,step=0,view='postular',db=null,col=null,igFund='sercotec-semilla',igPieza='pasos';
+const LS='postulador.v1';
+const lsLoad=()=>{try{return JSON.parse(localStorage.getItem(LS))||[]}catch{return[]}};
+const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify(P))}catch{}};
+const timers={},chains={};
+function persist(p){
+  p.updated=Date.now();
+  if(!col){lsSave();return}
+  clearTimeout(timers[p.id]);
+  timers[p.id]=setTimeout(()=>{chains[p.id]=(chains[p.id]||Promise.resolve()).then(()=>col.doc(p.id).set(JSON.parse(JSON.stringify(p)))).catch(()=>toast('No se pudo guardar'))},700);
+}
+function removeP(id){P=P.filter(p=>p.id!==id);if(col)col.doc(id).delete().catch(()=>{});else lsSave()}
+
+function newP(fid,name){
+  const f=fund(fid);
+  const p={id:uid(),nombre:name||'Proyecto sin título',fondo:f.id,cierre:'',estado:'Idea',monto:'',sec:{},pres:[{item:'',cat:CATS[f.tpl][0],monto:0,propio:0}],cron:[{act:'',ini:1,fin:2}],docs:{},updated:Date.now()};
+  P.unshift(p);created.add(p.id);persist(p);cur=p.id;step=0;go('postular');
+}
+const sample={id:'ej',nombre:'Panadería de masa madre "Miga Viva"',fondo:'sercotec-semilla',cierre:'',estado:'En redacción',monto:'3500000',
+ sec:{resumen:'Panadería artesanal de masa madre en mi barrio, con venta directa y despacho a cafeterías. Con el fondo compraré un horno de convección y una amasadora para pasar de 40 a 150 panes diarios.',
+ problema:'Hoy produzco 40 panes al día en un horno doméstico y tengo pedidos de 3 cafeterías que no puedo cubrir. En una encuesta a 60 vecinos, 41 dijeron que comprarían pan de masa madre al menos una vez por semana y que el local más cercano está a 4 km.',
+ propuesta:'Pan de fermentación lenta (48 h), harinas locales y entrega el mismo día. Precio 20 % menor que las panaderías gourmet del centro.'},
+ pres:[{item:'Horno de convección 5 bandejas',cat:'Activos fijos',monto:1900000,propio:0},{item:'Amasadora espiral 20 L',cat:'Activos fijos',monto:850000,propio:0},{item:'Harina y materias primas (3 meses)',cat:'Capital de trabajo',monto:450000,propio:100000},{item:'Etiquetas y bolsas con marca',cat:'Marketing',monto:300000,propio:0}],
+ cron:[{act:'Compra e instalación de equipos',ini:1,fin:2},{act:'Pruebas de producción',ini:2,fin:3},{act:'Lanzamiento y venta a cafeterías',ini:3,fin:6}],docs:{'Cédula de identidad vigente':true,'Cotizaciones de cada ítem de inversión':true},updated:Date.now()};
+function loadSample(){const p=JSON.parse(JSON.stringify(sample));p.id=uid();const d=today();d.setDate(d.getDate()+24);p.cierre=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;P.unshift(p);created.add(p.id);persist(p);cur=p.id;step=0;go('postular')}
+
+/* ---------- Cálculos ---------- */
+const tplOf=p=>TPL[fund(p.fondo).tpl];
+function progress(p){
+  const secs=tplOf(p).secs;let done=0;
+  secs.forEach(s=>{if(isDone(p,s))done++});
+  return Math.round(done/secs.length*100);
+}
+function isDone(p,s){
+  if(s.k==='_pres')return p.pres.some(r=>r.item&&+r.monto>0);
+  if(s.k==='_cron')return p.cron.some(r=>r.act);
+  if(s.k==='_docs'){const l=DOCS[fund(p.fondo).tpl];return l.length&&l.every(d=>p.docs[d])}
+  return (p.sec[s.k]||'').trim().length>=80;
+}
+const daysLeft=p=>{const d=pdate(p.cierre);return d?Math.round((d-today())/864e5):null};
+const dl=n=>n===null?'—':n<0?`<span class="late">Cerró hace ${-n} d</span>`:n===0?'<span class="late">Hoy</span>':n<=7?`<span class="soon">${n} días</span>`:`${n} días`;
+
+/* ---------- Vista: Postular ---------- */
+function renderList(){
+  $('#plist').innerHTML=P.length?P.map(p=>`<li><button data-open="${esc(p.id)}" aria-current="${p.id===cur}"><b>${esc(p.nombre)}</b><span class="small muted">${esc(fund(p.fondo).n)} · ${progress(p)} %</span></button></li>`).join(''):'<li class="small muted">Aún no tienes postulaciones.</li>';
+}
+function renderEditor(){
+  const p=P.find(x=>x.id===cur);const ed=$('#editor');
+  if(!p){ed.innerHTML=`<div class="empty"><h2>Empieza una postulación</h2><p class="muted">Elige el fondo y te mostraremos las secciones que suele pedir, con consejos y límites de caracteres.</p><div class="row" style="justify-content:center;margin-top:16px"><button class="pri" data-new>Nueva postulación</button><button data-go="fondos">Ver fondos</button><button class="ghost" data-sample>Cargar ejemplo</button></div></div>`;return}
+  const t=tplOf(p),s=t.secs[step]||t.secs[0],pr=progress(p),f=fund(p.fondo);
+  ed.innerHTML=`<div class="editor">
+   <div class="grid2">
+    <div><label for="p-nombre">Nombre del proyecto</label><input id="p-nombre" value="${esc(p.nombre)}"></div>
+    <div><label for="p-fondo">Fondo</label><select id="p-fondo">${FUNDS.map(x=>`<option value="${x.id}"${x.id===p.fondo?' selected':''}>${esc(x.n)} · ${esc(x.org)}</option>`).join('')}</select></div>
+    <div><label for="p-cierre">Fecha de cierre</label><input id="p-cierre" type="date" value="${esc(p.cierre)}"></div>
+    <div><label for="p-estado">Estado</label><select id="p-estado">${ESTADOS.map(e=>`<option${e===p.estado?' selected':''}>${e}</option>`).join('')}</select></div>
+   </div>
+   <div class="row" style="margin-top:16px;justify-content:space-between"><span class="small"><b>${pr} %</b> completo · plantilla ${esc(t.name)}</span><span class="small">${dl(daysLeft(p))}</span></div>
+   <div class="meter" style="margin-top:6px"><i style="width:${pr}%"></i></div>
+   <div class="steps" role="tablist">${t.secs.map((x,i)=>`<button role="tab" data-step="${i}" aria-current="${i===step}" class="${isDone(p,x)?'done':''}">${isDone(p,x)?'✓ ':''}${esc(x.t)}</button>`).join('')}</div>
+   <h2>${esc(s.t)}</h2>
+   <div id="sec">${secBody(p,s,f)}</div>
+   <div class="row" style="margin-top:18px;justify-content:space-between">
+    <div class="row"><button data-step="${Math.max(0,step-1)}" ${step?'':'disabled'}>Anterior</button><button class="pri" data-step="${Math.min(t.secs.length-1,step+1)}" ${step<t.secs.length-1?'':'disabled'}>Siguiente</button></div>
+    <div class="row"><button data-exp="doc" class="dl" hidden>Descargar Word</button><button data-exp="md" class="dl" hidden>Descargar Markdown</button><button data-exp="copy">Copiar todo</button><button class="ghost" data-del>Eliminar</button></div>
+   </div></div>`;
+  showDl();
+}
+function secBody(p,s,f){
+  if(s.k==='_pres'){
+    const cats=CATS[f.tpl],tot=p.pres.reduce((a,r)=>a+(+r.monto||0),0),own=p.pres.reduce((a,r)=>a+(+r.propio||0),0);
+    const byCat=cats.map(c=>[c,p.pres.filter(r=>r.cat===c).reduce((a,r)=>a+(+r.monto||0),0)]).filter(x=>x[1]);
+    return `<div class="hint">Cada ítem debe tener una cotización. Revisa en las bases los topes por categoría y si se exige aporte propio.</div>
+     <div class="scroll"><table class="stack"><thead><tr><th>Ítem</th><th>Categoría</th><th class="num">Monto solicitado</th><th class="num">Aporte propio</th><th></th></tr></thead><tbody>
+     ${p.pres.map((r,i)=>`<tr><td><input id="pr-item-${i}" data-pr="${i}" data-f="item" value="${esc(r.item)}" placeholder="Descripción"></td><td><select id="pr-cat-${i}" data-pr="${i}" data-f="cat">${cats.map(c=>`<option${c===r.cat?' selected':''}>${c}</option>`).join('')}</select></td><td><input id="pr-monto-${i}" class="num" type="number" min="0" step="1000" data-pr="${i}" data-f="monto" value="${+r.monto||0}"></td><td><input id="pr-propio-${i}" class="num" type="number" min="0" step="1000" data-pr="${i}" data-f="propio" value="${+r.propio||0}"></td><td><button class="sm ghost" data-prdel="${i}" aria-label="Quitar ítem">Quitar</button></td></tr>`).join('')}
+     </tbody></table></div>
+     <div class="row" style="margin-top:10px"><button class="sm" data-pradd>Agregar ítem</button></div>
+     <div class="kpis" id="prsum">${presSum(p,cats)}</div>`;
+  }
+  if(s.k==='_cron'){
+    const max=Math.max(6,...p.cron.map(r=>+r.fin||1));
+    return `<div class="hint">Ordena las actividades por mes. Debe calzar con el plazo máximo de ejecución que indican las bases.</div>
+     ${p.cron.map((r,i)=>`<div class="grid2" style="grid-template-columns:minmax(0,3fr) minmax(0,1fr) minmax(0,1fr) auto;align-items:end;margin-bottom:8px"><div><label for="cr-act-${i}">Actividad</label><input id="cr-act-${i}" data-cr="${i}" data-f="act" value="${esc(r.act)}"></div><div><label for="cr-ini-${i}">Mes inicio</label><input id="cr-ini-${i}" type="number" min="1" max="36" data-cr="${i}" data-f="ini" value="${+r.ini||1}"></div><div><label for="cr-fin-${i}">Mes fin</label><input id="cr-fin-${i}" type="number" min="1" max="36" data-cr="${i}" data-f="fin" value="${+r.fin||1}"></div><button class="sm ghost" data-crdel="${i}">Quitar</button></div>`).join('')}
+     <button class="sm" data-cradd>Agregar actividad</button>
+     <div style="margin-top:18px;display:grid;gap:6px" id="gantt">${gantt(p,max)}</div>`;
+  }
+  if(s.k==='_docs'){
+    const l=DOCS[f.tpl];
+    return `<div class="hint">Documentos que suelen pedir los fondos de tipo ${esc(TPL[f.tpl].name.toLowerCase())}. Confirma la lista exacta en las bases.</div>
+     ${l.map((d,i)=>`<label style="display:flex;gap:10px;align-items:center;font-weight:500;font-size:16px;min-height:44px"><input type="checkbox" id="doc-${i}" data-doc="${esc(d)}" style="width:22px;min-height:22px"${p.docs[d]?' checked':''}> ${esc(d)}</label>`).join('')}
+     <div class="hint" style="margin-top:16px"><b>Consejos para ${esc(f.n)}</b><ul>${f.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${f.url?`<p style="margin:8px 0 0">Bases oficiales: <a href="${f.url}" target="_blank" rel="noopener">${esc(f.url.replace('https://',''))}</a></p>`:''}</div>`;
+  }
+  const v=p.sec[s.k]||'';
+  return `<div class="hint"><ul>${s.h.map(h=>`<li>${esc(h)}</li>`).join('')}</ul></div>
+   <label for="sec-text" class="muted">Tu texto</label>
+   <textarea id="sec-text" data-sec="${s.k}" placeholder="Escribe aquí…">${esc(v)}</textarea>
+   <div class="count" id="cnt">${v.length} / ${s.max} caracteres</div>
+   <div class="row ai" hidden style="margin-top:8px"><button class="sm" data-ai="mejorar">Mejorar redacción con IA</button><button class="sm ghost" data-ai="ideas">Sugerir ideas</button><span class="small muted" id="ai-st"></span></div>`;
+}
+function presSum(p,cats){
+  const tot=p.pres.reduce((a,r)=>a+(+r.monto||0),0),own=p.pres.reduce((a,r)=>a+(+r.propio||0),0);
+  const by=cats.map(c=>[c,p.pres.filter(r=>r.cat===c).reduce((a,r)=>a+(+r.monto||0),0)]).filter(x=>x[1]);
+  return `<div><div class="big">${clp(tot)}</div><span class="small muted">Monto solicitado</span></div><div><div class="big">${clp(own)}</div><span class="small muted">Aporte propio</span></div>
+   <div style="flex:1 1 260px;display:grid;gap:6px">${by.map(([c,v])=>`<div class="small">${esc(c)} · ${clp(v)} (${Math.round(v/tot*100)} %)<div class="meter"><i style="width:${v/tot*100}%"></i></div></div>`).join('')}</div>`;
+}
+function gantt(p,max){
+  return `<div class="small muted" style="display:grid;grid-template-columns:minmax(0,10em) repeat(${max},minmax(0,1fr));gap:2px"><span></span>${Array.from({length:max},(_,i)=>`<span style="text-align:center">M${i+1}</span>`).join('')}</div>`+
+   p.cron.filter(r=>r.act).map(r=>`<div style="display:grid;grid-template-columns:minmax(0,10em) repeat(${max},minmax(0,1fr));gap:2px;align-items:center"><span class="small" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.act)}</span>${Array.from({length:max},(_,i)=>`<span style="height:18px;border-radius:4px;background:${i+1>=+r.ini&&i+1<=+r.fin?'var(--green)':'var(--mist)'}"></span>`).join('')}</div>`).join('');
+}
+
+/* ---------- Exportar ---------- */
+function toMd(p){
+  const t=tplOf(p),f=fund(p.fondo);let o=`# ${p.nombre}\n\nFondo: ${f.n} (${f.org})\nCierre: ${fdate(p.cierre)}\nEstado: ${p.estado}\n`;
+  t.secs.forEach(s=>{
+    if(s.k==='_pres'){o+=`\n## ${s.t}\n\n| Ítem | Categoría | Solicitado | Aporte propio |\n|---|---|---:|---:|\n`+p.pres.filter(r=>r.item).map(r=>`| ${r.item} | ${r.cat} | ${clp(r.monto)} | ${clp(r.propio)} |`).join('\n')+`\n| **Total** | | **${clp(p.pres.reduce((a,r)=>a+(+r.monto||0),0))}** | **${clp(p.pres.reduce((a,r)=>a+(+r.propio||0),0))}** |\n`}
+    else if(s.k==='_cron'){o+=`\n## ${s.t}\n\n`+p.cron.filter(r=>r.act).map(r=>`- ${r.act}: mes ${r.ini} a mes ${r.fin}`).join('\n')+'\n'}
+    else if(s.k==='_docs'){o+=`\n## ${s.t}\n\n`+DOCS[f.tpl].map(d=>`- [${p.docs[d]?'x':' '}] ${d}`).join('\n')+'\n'}
+    else o+=`\n## ${s.t}\n\n${(p.sec[s.k]||'').trim()||'(pendiente)'}\n`;
+  });return o;
+}
+function toDoc(p){
+  const t=tplOf(p),f=fund(p.fondo);
+  let h=`<html><head><meta charset="utf-8"><title>${esc(p.nombre)}</title><style>body{font-family:Calibri,Arial;font-size:11pt}h1{font-size:20pt}h2{font-size:14pt;color:#00753f}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}</style></head><body><h1>${esc(p.nombre)}</h1><p>Fondo: ${esc(f.n)} (${esc(f.org)})<br>Cierre: ${esc(fdate(p.cierre))}</p>`;
+  t.secs.forEach(s=>{
+    h+=`<h2>${esc(s.t)}</h2>`;
+    if(s.k==='_pres')h+=`<table><tr><th>Ítem</th><th>Categoría</th><th>Solicitado</th><th>Aporte propio</th></tr>${p.pres.filter(r=>r.item).map(r=>`<tr><td>${esc(r.item)}</td><td>${esc(r.cat)}</td><td>${clp(r.monto)}</td><td>${clp(r.propio)}</td></tr>`).join('')}<tr><th>Total</th><th></th><th>${clp(p.pres.reduce((a,r)=>a+(+r.monto||0),0))}</th><th>${clp(p.pres.reduce((a,r)=>a+(+r.propio||0),0))}</th></tr></table>`;
+    else if(s.k==='_cron')h+=`<table><tr><th>Actividad</th><th>Inicio</th><th>Fin</th></tr>${p.cron.filter(r=>r.act).map(r=>`<tr><td>${esc(r.act)}</td><td>Mes ${+r.ini}</td><td>Mes ${+r.fin}</td></tr>`).join('')}</table>`;
+    else if(s.k==='_docs')h+=`<ul>${DOCS[f.tpl].map(d=>`<li>${p.docs[d]?'☑':'☐'} ${esc(d)}</li>`).join('')}</ul>`;
+    else h+=(p.sec[s.k]||'(pendiente)').split(/\n+/).map(x=>`<p>${esc(x)}</p>`).join('');
+  });return h+'</body></html>';
+}
+let downloads=null;
+const showDl=()=>document.querySelectorAll('.dl').forEach(b=>b.hidden=!downloads);
+async function exp(kind){
+  const p=P.find(x=>x.id===cur);if(!p)return;
+  const base=p.nombre.replace(/[^\w\sáéíóúñÁÉÍÓÚÑ-]/g,'').trim().replace(/\s+/g,'-')||'postulacion';
+  try{
+    if(kind==='copy'){await navigator.clipboard.writeText(toMd(p));toast('Texto copiado');return}
+    const data=kind==='doc'?new Blob(['\ufeff'+toDoc(p)],{type:'application/msword'}):new Blob([toMd(p)],{type:'text/markdown'});
+    await downloads.save({filename:`${base}.${kind}`,data});toast('Archivo listo');
+  }catch{toast(kind==='copy'?'No se pudo copiar':'Descarga cancelada')}
+}
+
+/* ---------- IA ---------- */
+let ai=null;
+async function aiSec(mode){
+  const p=P.find(x=>x.id===cur);const s=tplOf(p).secs[step];const f=fund(p.fondo);const st=$('#ai-st');const ta=$('#sec-text');
+  const ctx=tplOf(p).secs.filter(x=>!x.k.startsWith('_')&&x.k!==s.k&&p.sec[x.k]).map(x=>`${x.t}: ${p.sec[x.k]}`).join('\n').slice(0,3000);
+  const prompt=mode==='mejorar'
+   ?`Eres asesor experto en postulación a fondos concursables en Chile. Reescribe la sección "${s.t}" de una postulación al fondo ${f.n} (${f.org}) para que sea clara, concreta y convincente para un evaluador. No inventes cifras, nombres ni hechos: si falta un dato, deja [completar: ...]. Máximo ${s.max} caracteres. Responde solo con el texto final, en español, sin títulos.\n\nPautas de la sección:\n- ${s.h.join('\n- ')}\n\nContexto del proyecto:\nNombre: ${p.nombre}\n${ctx}\n\nTexto actual:\n${ta.value}`
+   :`Eres asesor experto en postulación a fondos concursables en Chile. Para la sección "${s.t}" de una postulación al fondo ${f.n}, da 5 ideas o preguntas concretas que el postulante debería responder, considerando su proyecto. Lista breve con guiones, en español, sin introducción.\n\nProyecto: ${p.nombre}\n${ctx}\n\nBorrador actual:\n${ta.value||'(vacío)'}`;
+  const before=ta.value;st.textContent='Pensando…';
+  document.querySelectorAll('[data-ai]').forEach(b=>b.disabled=true);
+  try{
+    const r=await ai(prompt,{cache:false,onText:({text})=>{if(mode==='mejorar'){ta.value=text}else st.textContent=''}});
+    if(mode==='mejorar'){ta.value=r.text.trim();p.sec[s.k]=ta.value;persist(p);st.innerHTML='Listo. <button class="sm ghost" id="undo-ai">Deshacer</button>';$('#undo-ai').onclick=()=>{ta.value=before;p.sec[s.k]=before;persist(p);st.textContent='Restaurado'};updCount()}
+    else showDlg('Ideas para '+s.t,`<div style="white-space:pre-wrap">${esc(r.text.trim())}</div>`,[['Cerrar',()=>{}]]),st.textContent='';
+  }catch(e){ta.value=before;st.textContent=e?.code==='rate_limited'?'Límite alcanzado, intenta más tarde.':'No disponible ahora.';if(e?.code==='not_granted')document.querySelectorAll('.ai').forEach(x=>x.hidden=true)}
+  document.querySelectorAll('[data-ai]').forEach(b=>b.disabled=false);
+}
+function updCount(){const ta=$('#sec-text');if(!ta)return;const p=P.find(x=>x.id===cur);const s=tplOf(p).secs[step];const c=$('#cnt');c.textContent=`${ta.value.length} / ${s.max} caracteres`;c.classList.toggle('over',ta.value.length>s.max)}
+
+/* ---------- Diálogo ---------- */
+function showDlg(t,body,acts){const d=$('#dlg');$('#dlg-t').textContent=t;$('#dlg-b').innerHTML=body;$('#dlg-a').innerHTML='';acts.forEach(([l,fn,pri])=>{const b=document.createElement('button');b.textContent=l;if(pri)b.className='pri';b.onclick=()=>{fn();d.close()};$('#dlg-a').append(b)});d.showModal()}
+function askNew(fid){
+  showDlg('Nueva postulación',`<label for="n-nombre">Nombre del proyecto</label><input id="n-nombre" placeholder="Ej.: Taller de cerámica comunitario"><div style="height:10px"></div><label for="n-fondo">Fondo</label><select id="n-fondo">${FUNDS.map(f=>`<option value="${f.id}"${f.id===fid?' selected':''}>${esc(f.n)} · ${esc(f.org)}</option>`).join('')}</select>`,[['Cancelar',()=>{}],['Crear',()=>newP($('#n-fondo').value,$('#n-nombre').value.trim()),true]]);
+}
+
+/* ---------- Vista: Fondos ---------- */
+let fArea='Todos';
+function renderFunds(){
+  const areas=['Todos',...new Set(FUNDS.map(f=>f.area))];
+  $('#ffil').innerHTML=areas.map(a=>`<button class="sm" data-area="${a}" aria-pressed="${a===fArea}">${a}</button>`).join('');
+  $('#fcards').innerHTML=FUNDS.filter(f=>fArea==='Todos'||f.area===fArea).map(f=>`<article class="card"><span class="tag">${esc(f.area)} · ${esc(f.org)}</span><h3>${esc(f.n)}</h3><p class="small" style="margin:0">${esc(f.para)}</p><ul>${f.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p class="small muted" style="margin:0">Plantilla: ${esc(TPL[f.tpl].name)} · ${TPL[f.tpl].secs.length} secciones</p><div class="foot row"><button class="pri sm" data-use="${f.id}">Usar plantilla</button>${f.url?`<a class="small" href="${f.url}" target="_blank" rel="noopener">Sitio oficial</a>`:''}</div></article>`).join('');
+}
+
+/* ---------- Vista: Seguimiento ---------- */
+function renderTrack(){
+  const act=P.filter(p=>!['Adjudicada','No adjudicada'].includes(p.estado));
+  const next=act.filter(p=>daysLeft(p)!==null&&daysLeft(p)>=0).sort((a,b)=>daysLeft(a)-daysLeft(b))[0];
+  $('#sg-title').textContent=next?`Próximo cierre: ${next.nombre}, ${daysLeft(next)===0?'hoy':'en '+daysLeft(next)+' días'}`:'Seguimiento de postulaciones';
+  const adj=P.filter(p=>p.estado==='Adjudicada'),tot=adj.reduce((a,p)=>a+p.pres.reduce((x,r)=>x+(+r.monto||0),0),0);
+  $('#kpis').innerHTML=`<div><div class="big">${act.length}</div><span class="small muted">En curso</span></div><div><div class="big">${P.filter(p=>p.estado==='Enviada').length}</div><span class="small muted">Enviadas</span></div><div><div class="big">${adj.length}</div><span class="small muted">Adjudicadas</span></div><div><div class="big">${clp(tot)}</div><span class="small muted">Monto adjudicado</span></div>`;
+  const mx=Math.max(1,...ESTADOS.map(e=>P.filter(p=>p.estado===e).length));
+  $('#pipe').innerHTML=ESTADOS.map(e=>{const n=P.filter(p=>p.estado===e).length;return `<div><span>${e}</span><span class="bar"><i style="width:${n/mx*100}%"></i></span><b class="num">${n}</b></div>`}).join('');
+  const rows=[...P].sort((a,b)=>(daysLeft(a)??1e9)-(daysLeft(b)??1e9));
+  $('#ttable tbody').innerHTML=rows.length?rows.map(p=>`<tr><td><button class="ghost sm" style="border:0;padding:0;text-align:left;height:auto" data-open="${esc(p.id)}"><b>${esc(p.nombre)}</b></button></td><td>${esc(fund(p.fondo).n)}</td><td>${esc(fdate(p.cierre))}</td><td>${dl(daysLeft(p))}</td><td>${progress(p)} %</td><td><select id="st-${esc(p.id)}" data-st="${esc(p.id)}" aria-label="Estado">${ESTADOS.map(e=>`<option${e===p.estado?' selected':''}>${e}</option>`).join('')}</select></td></tr>`).join(''):`<tr><td colspan="6" class="muted">Sin postulaciones todavía. Crea una en la pestaña Postular.</td></tr>`;
+}
+
+/* ---------- Vista: Instagram ---------- */
+const PIEZAS={
+ pasos:'Carrusel: paso a paso para postular',
+ errores:'Carrusel: 5 errores que restan puntos',
+ checklist:'Carrusel: documentos que necesitas',
+ reel:'Guion de reel (30 s)',
+ historia:'Historias: cuenta regresiva al cierre',
+ servicio:'Post: te ayudamos a postular',
+ avance:'Post: anuncia tu proyecto'
+};
+const HASH={emprende:'#emprendimiento #emprendedores #pyme #fondosconcursables #chile',cultura:'#cultura #arte #fondosdecultura #gestioncultural #chile',ciencia:'#ciencia #investigacion #anid #academia #chile',social:'#comunidad #organizacionessociales #fondosconcursables #juntadevecinos #chile',general:'#fondosconcursables #proyectos #postulacion #chile'};
+function igData(){
+  const f=fund(igFund),marca=$('#ig-marca').value.trim()||'Tu marca',cta=$('#ig-cta').value.trim()||'Escríbenos por DM y revisamos tu proyecto',tono=$('#ig-tono').value,t=TPL[f.tpl];
+  const hi={cercano:'¿Vas a postular',profesional:'Si su organización postulará',motivador:'Este año tu proyecto puede ganar'}[tono];
+  const secs=t.secs.filter(s=>!s.k.startsWith('_'));const docs=DOCS[f.tpl];const mine=P.find(p=>p.id===cur);
+  const M={
+   pasos:{sl:[[`${hi==='Este año tu proyecto puede ganar'?hi:hi+' a '+f.n+'?'}`,'Guarda este paso a paso'],['1. Lee las bases','Marca requisitos, topes y criterios de evaluación.'],['2. Define el problema con datos','Cifras, encuestas, ventas: lo que el evaluador pueda verificar.'],[`3. Completa las ${secs.length} secciones`,secs.slice(0,4).map(s=>s.t).join(' · ')+'…'],['4. Cotiza cada gasto','Sin cotización, el ítem pierde puntos.'],['5. Revisa y envía antes del último día','Las plataformas se saturan al cierre.'],[marca,cta]],cap:`Paso a paso para postular a ${f.n} (${f.org}) 👇\n\nGuárdalo y compártelo con quien esté por postular.\n\n${cta}.`},
+   errores:{sl:[[`5 errores que te restan puntos en ${f.n}`,'Desliza →'],['1. Objetivos que no se pueden medir','Usa verbos y metas verificables.'],['2. Presupuesto sin cotizaciones','Cada ítem necesita respaldo.'],['3. Problema sin datos','"Hay mucha necesidad" no convence a nadie.'],['4. Copiar y pegar de otra postulación','Cada fondo evalúa cosas distintas.'],['5. Postular el último día','La plataforma puede fallar.'],[marca,cta]],cap:`¿Cometiste alguno? 👀 Errores frecuentes al postular a ${f.n}.\n\n${cta}.`},
+   checklist:{sl:[[`Documentos para ${f.n}`,'Checklist para guardar'],...docs.map(d=>['☐ '+d,'']),['Ojo','Confirma la lista exacta en las bases vigentes.'],[marca,cta]],cap:`Checklist de documentos para postular a ${f.n} ✅\n\nRevisa con tiempo: algunos certificados tardan días.\n\n${cta}.`},
+   reel:{sl:[['Gancho (0–3 s)',`"${tono==='profesional'?'Antes de postular a':'¿Vas a postular a'} ${f.n}? Mira esto."`],['Problema (3–10 s)','La mayoría pierde puntos por errores evitables.'],['Valor (10–24 s)',`Tres claves: datos en el problema, objetivos medibles y presupuesto cotizado.`],['Cierre (24–30 s)',cta],['Texto en pantalla',`3 claves para ${f.n}`]],cap:`3 claves para tu postulación a ${f.n} 🎯\n\n${cta}.`},
+   historia:{sl:[['Historia 1',`Se acerca el cierre de ${f.n} ⏳ (sticker de cuenta regresiva)`],['Historia 2','Encuesta: "¿Ya empezaste tu postulación?" Sí / Todavía no'],['Historia 3','Caja de preguntas: "¿Qué duda tienes sobre las bases?"'],['Historia 4',`${marca}: ${cta}`]],cap:'Secuencia de 4 historias con stickers interactivos.'},
+   servicio:{sl:[[`¿Postulas a ${f.n}?`,`${marca} te acompaña`],['Qué hacemos','Revisión de bases, redacción, presupuesto y cronograma.'],['Cómo trabajamos','Partimos de tu idea y la ordenamos en las secciones que pide el fondo.'],['Agenda tu revisión',cta]],cap:`En ${marca} te ayudamos a preparar tu postulación a ${f.n} (${f.org}).\n\nRedacción, presupuesto, cronograma y checklist de documentos.\n\n${cta}.`},
+   avance:{sl:[[mine?mine.nombre:'Nuestro proyecto',`Postulamos a ${f.n}`],['Qué queremos lograr',mine?.sec?.resumen?.slice(0,160)||'Cuéntale a tu comunidad el objetivo del proyecto.'],['Cómo puedes apoyar','Comparte, comenta o escríbenos.'],[marca,cta]],cap:`${mine?mine.nombre:'Nuestro proyecto'} postula a ${f.n} 🙌\n\n${cta}.`}
+  };
+  const d=M[igPieza];d.tags=HASH[f.tpl];return d;
+}
+function renderIG(txt){
+  const d=igData();
+  const caption=txt??`${d.cap}\n\n${d.tags}`;
+  $('#ig-out').innerHTML=`<div class="slides" id="ig-sl" tabindex="0" aria-label="Diapositivas">${d.sl.map(([a,b],i)=>`<div class="slide"><small>${i+1}/${d.sl.length}</small><b>${esc(a)}</b>${b?`<span>${esc(b)}</span>`:''}</div>`).join('')}</div><div class="row" style="padding:8px 12px;justify-content:space-between"><button class="sm ghost" data-sl="-1">Anterior</button><span class="small muted">Desliza para ver cada parte</span><button class="sm ghost" data-sl="1">Siguiente</button></div><div class="cap" id="ig-cap">${esc(caption)}</div>`;
+}
+function igText(){const d=igData();return d.sl.map(([a,b],i)=>`[${i+1}] ${a}${b?' — '+b:''}`).join('\n')+'\n\nTexto de la publicación:\n'+$('#ig-cap').textContent}
+async function igAI(){
+  const st=$('#ig-status'),f=fund(igFund);st.textContent='Escribiendo…';$('#ig-ai').disabled=true;
+  try{const r=await ai(`Escribe el texto de una publicación de Instagram en español de Chile, tono ${$('#ig-tono').value}, para la cuenta "${$('#ig-marca').value||'una asesoría de proyectos'}". Pieza: ${PIEZAS[igPieza]}. Fondo: ${f.n} (${f.org}). No inventes montos, fechas, testimonios ni resultados. Termina con este llamado a la acción: "${$('#ig-cta').value||'Escríbenos por DM'}" y 5 a 8 hashtags. Responde solo con el texto.`,{cache:false,onText:({text})=>$('#ig-cap').textContent=text});
+   $('#ig-cap').textContent=r.text.trim();st.textContent='Texto reescrito. Revísalo antes de publicar.'}
+  catch(e){st.textContent='No disponible ahora.';if(e?.code==='not_granted')$('#ig-ai').hidden=true}
+  $('#ig-ai').disabled=false;
+}
+
+/* ---------- Router ---------- */
+const VIEWS=['postular','fondos','seguimiento','instagram'];
+function go(v){view=VIEWS.includes(v)?v:'postular';if(location.hash!=='#'+view)history.replaceState(null,'','#'+view);render()}
+function render(){
+  VIEWS.forEach(v=>$('#v-'+v).hidden=v!==view);
+  document.querySelectorAll('#nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+view?'page':'false'));
+  if(view==='postular'){renderList();renderEditor();document.querySelectorAll('.ai').forEach(x=>x.hidden=!ai)}
+  if(view==='fondos')renderFunds();
+  if(view==='seguimiento')renderTrack();
+  if(view==='instagram')renderIG();
+  window.claude?.hot?.snapshot?.(()=>({view,cur,step,igFund,igPieza}));
+}
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+
+/* ---------- Eventos ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+  const p=P.find(x=>x.id===cur);
+  if(b.id==='new'||'new' in d){askNew('sercotec-semilla');return}
+  if('sample' in d)return loadSample();
+  if(d.go)return go(d.go);
+  if(d.open){cur=d.open;step=0;return go('postular')}
+  if(d.step!==undefined){step=+d.step;renderEditor();renderList();document.querySelectorAll('.ai').forEach(x=>x.hidden=!ai);$('#editor h2')?.scrollIntoView({block:'nearest'});return}
+  if(d.use)return askNew(d.use);
+  if(d.area){fArea=d.area;return renderFunds()}
+  if(d.exp)return exp(d.exp);
+  if(d.ai)return aiSec(d.ai);
+  if('del' in d&&p){showDlg('¿Eliminar postulación?',`<p>Se borrará <b>${esc(p.nombre)}</b> y todo su contenido.</p>`,[['Cancelar',()=>{}],['Eliminar',()=>{removeP(p.id);cur=P[0]?.id||null;step=0;render()},true]]);return}
+  if('pradd' in d&&p){p.pres.push({item:'',cat:CATS[fund(p.fondo).tpl][0],monto:0,propio:0});persist(p);return renderEditor()}
+  if(d.prdel!==undefined&&p){p.pres.splice(+d.prdel,1);persist(p);return renderEditor()}
+  if('cradd' in d&&p){const l=p.cron.at(-1);p.cron.push({act:'',ini:+(l?.fin||1),fin:+(l?.fin||1)+1});persist(p);return renderEditor()}
+  if(d.crdel!==undefined&&p){p.cron.splice(+d.crdel,1);persist(p);return renderEditor()}
+  if(d.sl){const s=$('#ig-sl');s.scrollBy({left:s.clientWidth*+d.sl,behavior:'smooth'});return}
+  if(b.id==='ig-copy'){navigator.clipboard.writeText(igText()).then(()=>toast('Texto copiado'),()=>toast('No se pudo copiar'));return}
+  if(b.id==='ig-ai')return igAI();
+});
+document.addEventListener('input',e=>{
+  const el=e.target,p=P.find(x=>x.id===cur),d=el.dataset;
+  if(el.id==='ig-marca'||el.id==='ig-cta'||el.id==='ig-tono')return renderIG();
+  if(!p)return;
+  if(el.id==='p-nombre'){p.nombre=el.value;persist(p);renderList();return}
+  if(el.id==='p-cierre'){p.cierre=el.value;persist(p);return}
+  if(d.sec){p.sec[d.sec]=el.value;persist(p);updCount();return}
+  if(d.pr!==undefined){const r=p.pres[+d.pr];r[d.f]=d.f==='monto'||d.f==='propio'?+el.value||0:el.value;persist(p);$('#prsum').innerHTML=presSum(p,CATS[fund(p.fondo).tpl]);return}
+  if(d.cr!==undefined){const r=p.cron[+d.cr];r[d.f]=d.f==='act'?el.value:+el.value||1;persist(p);$('#gantt').innerHTML=gantt(p,Math.max(6,...p.cron.map(x=>+x.fin||1)));return}
+});
+document.addEventListener('change',e=>{
+  const el=e.target,p=P.find(x=>x.id===cur),d=el.dataset;
+  if(el.id==='ig-fondo'){igFund=el.value;return renderIG()}
+  if(el.id==='ig-pieza'){igPieza=el.value;return renderIG()}
+  if(el.id==='ig-tono')return renderIG();
+  if(d.st){const q=P.find(x=>x.id===d.st);if(q){q.estado=el.value;persist(q);renderTrack()}return}
+  if(!p)return;
+  if(el.id==='p-fondo'){const old=fund(p.fondo).tpl;p.fondo=el.value;const nt=fund(p.fondo).tpl;if(old!==nt){p.pres.forEach(r=>{if(!CATS[nt].includes(r.cat))r.cat=CATS[nt][0]})}step=Math.min(step,tplOf(p).secs.length-1);persist(p);renderEditor();renderList();return}
+  if(el.id==='p-estado'){p.estado=el.value;persist(p);return}
+  if(d.doc){p.docs[d.doc]=el.checked;persist(p);renderEditor();renderList()}
+  if(el.id==='p-cierre')renderEditor();
+});
+addEventListener('claude:export',e=>e.detail.setRows('#ttable',P.map(p=>({Proyecto:p.nombre,Fondo:fund(p.fondo).n,Cierre:fdate(p.cierre),Avance:progress(p)+' %',Estado:p.estado}))));
+
+/* ---------- Inicio ---------- */
+$('#ig-fondo').innerHTML=FUNDS.map(f=>`<option value="${f.id}">${esc(f.n)}</option>`).join('');
+$('#ig-pieza').innerHTML=Object.entries(PIEZAS).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('');
+function start(s){
+  s=s||{};P=lsLoad();
+  if(s.igFund)igFund=s.igFund;if(s.igPieza)igPieza=s.igPieza;
+  $('#ig-fondo').value=igFund;$('#ig-pieza').value=igPieza;
+  cur=P.find(p=>p.id===s.cur)?s.cur:P[0]?.id||null;step=s.step||0;
+  go(s.view||location.hash.slice(1)||'postular');
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+
+(async()=>{
+  if(!window.claude?.use)return;
+  claude.use('downloads').then(d=>{downloads=d;showDl()}).catch(()=>{});
+  claude.use('sample').then(s=>{ai=s;if(s){document.querySelectorAll('.ai').forEach(x=>x.hidden=false);$('#ig-ai').hidden=false}}).catch(()=>{});
+  try{
+    const[d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!d||!u)return;const id=await u.id();if(!id)return;
+    db=d;const c=db.collection('data/users/'+id);
+    const tm=setTimeout(()=>{$('#store').textContent='Guardado en este navegador (no se pudo conectar a tu cuenta).'},10000);
+    c.onSnapshot(snap=>{
+      clearTimeout(tm);
+      const remote=snap.docs.map(x=>x.data());
+      if(!col){if(snap.metadata?.fromCache)return;col=c;$('#store').textContent='Guardado en tu cuenta, privado para ti.';
+        P.filter(p=>created.has(p.id)&&!remote.some(r=>r.id===p.id)).forEach(p=>{remote.push(p);persist(p)})}
+      const editing=document.activeElement?.closest?.('#editor');
+      P=remote.map(r=>{const loc=P.find(p=>p.id===r.id);return loc&&timers[r.id]&&loc.updated>r.updated?loc:JSON.parse(JSON.stringify(r))}).sort((a,b)=>b.updated-a.updated);
+      if(!P.find(p=>p.id===cur))cur=P[0]?.id||null;
+      if(view==='postular'){renderList();if(!editing)renderEditor()}else render();
+    },()=>{clearTimeout(tm)});
+  }catch{}
+})();
+}
+</script>
+</body>
+</html>
