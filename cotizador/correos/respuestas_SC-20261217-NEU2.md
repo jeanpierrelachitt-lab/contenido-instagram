@@ -33,3 +33,5 @@ Notas: en Neumachile, el precio unitario parece ya incluir el 38% de descuento (
 
 - 18-12: enviada consulta a Neumachile (stock 4u Wanli SU116, despacho Copiapó, forma de pago, alternativa LT 114/110S exacta) y recordatorio a Kaufmann.
 - 18-12: enviada solicitud NEU2 a Caren (ventas@caren.cl, hilo 1a289ea5904d0f2c). Incluir en la revisión cada 5 min.
+- 18-12 ~13:20 Chile: ampliación a TODOS los proveedores de neumáticos con correo (12 envíos): Salfa (1a289ec76cd35bcb), TiresChile/Varmontt (1a289ec79c37b40c), FJ Automotriz (1a289ec7b8191852), Azedan (1a289ec7c354ed49), GM Lubricentro (1a289ec7f3b853e5), Ferrimex (1a289ec81c47d032), Neumacentro (1a289ec848d95495), Cambiatuneumatico (1a289ec88924ce4e), Neumamerica (1a289ec8b5aa2947), Divalco (1a289ecc2adb5eb0), Neumadiesel (1a289ecc64b396b3), NeumAmérica OTR (1a289ecc8cc246aa).
+- Sin correo (llamar o WhatsApp): Ferrimex WhatsApp +56 9 5960 8609, NEUMAQ (Panamericana Norte 185), Vulcl +56 9 5059 3997, Los Emprendedores +56 9 4420 4329, Neumacentro Service (52) 522 5117, DyD +56 52 221 8498, Kal Tire (Ruta 5 Norte 840).
