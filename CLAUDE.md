@@ -56,6 +56,7 @@ el contenido tiene que verse y sentirse así.
 - **Otras redes en Buzzfy (`social_accounts`)**: YouTube (@jeanpierrelachitt) y LinkedIn
   (Jean Pierre Lachitt Fritis) están conectados pero son **cuentas personales: nunca publicar ahí**.
   TikTok de la empresa: pendiente de crear y conectar; solo usar si la cuenta es de Mucho Derroche.
+- **WhatsApp**: el agente no tiene acceso. **Nunca abrir ni vincular una sesión nueva de WhatsApp** (WhatsApp Web, dispositivo vinculado o código QR) si ya hay una abierta. Para pruebas solo usar links `wa.me`, que abren un chat en la sesión que ya existe.
 - **STEL Order** (`app.stelorder.com`): ERP. La API responde `Invalid APIKEY` (revisar).
 
 ## Comandos
