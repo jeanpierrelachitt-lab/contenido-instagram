@@ -28,3 +28,4 @@
 - 18-12 16:51 UTC revisión: aviso de bloqueo de un reenvío interno de Divalco a yonathan.gonzalez@divalco.cl (nuestro correo sí llegó a divalco_serena). Sin respuestas nuevas.
 - 18-12 17:03 UTC revisión: Azedan aclaraciones; Varmontt no vende neumáticos; código STEL Order. Último visto 17:03:14Z.
 - 18-12 17:21 UTC revisión: Neumachile respondió; negociación enviada. Último visto 17:21:07Z.
+- 18-12 20:30 UTC revisión: aviso de retraso (temporal) de entrega a contacto@fjautomotrizcopiapo.cl (CC de FJ); el principal fjautomotrizcopiapo@gmail.com sí se entregó. Gmail reintenta 67 h. Último visto 20:26:18Z
