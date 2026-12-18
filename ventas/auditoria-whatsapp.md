@@ -56,4 +56,4 @@ Faltan 60 publicaciones más antiguas. Algunos captions vienen cortados y pueden
 3. El **brochure** (se manda a clientes por correo).
 
 Para editar: en la app de Instagram, abre la publicación → **⋯ → Editar** → cambia el número → **Listo**.
-El agente puede hacerlo por Buzzfy solo si la herramienta lo permite y con tu aprobación de cada cambio.
+**Buzzfy no puede editar captions ya publicados** (revisado el 18-dic-2026: solo publica, programa, mueve o cancela posts que aún no salen, y modera comentarios). La edición es manual desde la app.
