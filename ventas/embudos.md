@@ -13,6 +13,9 @@ cuando la cuenta esté conectada, o manual) que lo lleva a WhatsApp: **+569 9066
 | `COWORK` | Cowork | Emprendedores | Visita / día de prueba `[CONFIRMAR si existe]` |
 | `GPS` | BlackGPS | Flotas, mineras, transporte | N.º de vehículos → demo y cotización |
 | `MENU` | Patio de comida | Trabajadores y vecinos | Menú del día + pedido |
+| `VIRTUAL` | Oficina virtual ($50.000/mes IVA incl. · anual $420.000) | Emprendedores que inician actividades | Comuna + giro → contrato remoto |
+| `EMPRESA` | Empresa en un día / inicio SII | Quien quiere formalizarse | Tipo de sociedad → asesoría |
+| `CHARLA` | Charlas Éxito Emprendedor Atacama | Comunidad emprendedora | Inscripción `[CONFIRMAR si siguen]` |
 | `COTIZA` | Cualquiera | Todos | Pregunta qué servicio necesita |
 
 ## Escalera
