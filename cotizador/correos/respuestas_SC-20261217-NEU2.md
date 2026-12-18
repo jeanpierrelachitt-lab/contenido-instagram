@@ -30,3 +30,5 @@ Cantidad confirmada por el usuario: 4 unidades (los proveedores ya cotizan preci
 | Kaufmann | — | Sin respuesta | | | |
 
 Notas: en Neumachile, el precio unitario parece ya incluir el 38% de descuento (el total coincide con el precio unitario); falta confirmar el despacho a Copiapó (Arriero), el stock para 4 unidades y la forma de pago.
+
+- 18-12: enviada consulta a Neumachile (stock 4u Wanli SU116, despacho Copiapó, forma de pago, alternativa LT 114/110S exacta) y recordatorio a Kaufmann.
