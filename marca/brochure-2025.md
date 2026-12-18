@@ -25,7 +25,7 @@ crecimiento y expansión en un entorno competitivo."
 
 ## Contacto
 
-contacto@muchoderroche.cl · +569 9066 5378 (número del brochure; **en redes se usa +56 9 8479 9318**)
+contacto@muchoderroche.cl · **+56 9 8479 9318** (el PDF impreso todavía dice el número antiguo: cambiarlo en la próxima versión)
 
 ## Observaciones para corregir en la próxima versión del brochure
 
