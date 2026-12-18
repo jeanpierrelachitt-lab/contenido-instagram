@@ -23,3 +23,4 @@
 - 18-12 16:14 UTC revisión: rebotes Ferrimex (no existe) y Neumamerica (bloqueado). Último visto 16:12:30Z.
 - 18-12 16:20 UTC revisión: rebote Salfa (bloqueado). Último visto 16:19:20Z.
 - 18-12 16:32 UTC revisión: Azedan cotizó (ver NEU2). Último visto 16:28:32Z.
+- 18-12 16:39 UTC revisión: NeumAmérica OTR cotizó. Último visto 16:38:57Z.
