@@ -32,7 +32,7 @@
 | 9–13 | Portón abriéndose; camioneta sale y toma la ruta por el desierto con el sol saliendo (dron o toma desde el costado). | "…y salimos a la ruta." | **RUMBO A TU FAENA** |
 | 13–16 | Camioneta llegando a la faena, polvo levantándose. Entrega en mano al jefe de turno. | "Llegamos." | **ENTREGADO ✅** |
 | 16–18 | La máquina arranca / operador da el pulgar arriba / apretón de manos. | "Y tu faena vuelve a trabajar." | **FAENA EN MARCHA** |
-| 18–23 | Conductor o rostro de la marca junto a la camioneta, mirando a cámara. | "Urgencias en faenas de Atacama. Guarda este video y comenta URGENTE." | **COMENTA "URGENTE" 👇** · **+569 9066 5378** |
+| 18–23 | Conductor o rostro de la marca junto a la camioneta, mirando a cámara. | "Urgencias en faenas de Atacama. Guarda este video y comenta URGENTE." | **COMENTA "URGENTE" 👇** · **+56 9 8479 9318** |
 
 **Bucle:** el final (celular en la guantera o en el tablero de la camioneta) puede volver a vibrar → corta al plano del inicio.
 
@@ -63,7 +63,7 @@ Cada hora detenida cuesta. Por eso en Mucho Derroche hacemos simple lo urgente:
 
 Guarda este video para el día que lo necesites 📌
 Comenta URGENTE o escribe directo al WhatsApp 👇
-📲 +569 9066 5378
+📲 +56 9 8479 9318
 
 #Atacama #Copiapo #Mineria #Logistica #Faena
 ```

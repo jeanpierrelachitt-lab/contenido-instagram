@@ -32,7 +32,7 @@
 | 11–14 | Reunión con un cliente en la sala, apretón de manos con la oficina de fondo. | "Para recibir a tus clientes como corresponde." | **IMAGEN PROFESIONAL** |
 | 14–17 | Pantalla dividida: un sobre con la dirección comercial / un letrero en la recepción + el ejecutivo trabajando remoto desde otra ciudad. `[CONFIRMAR qué incluye la oficina virtual]` | "Y si tu equipo trabaja remoto, también tenemos oficina virtual." | **OFICINA VIRTUAL** |
 | 17–19 | Plano rápido de la sala de capacitación y del patio de comida. | "Con sala de reuniones y almuerzo a pasos." | **SALA · COLACIONES · TODO EN UN LUGAR** |
-| 19–24 | Rostro de la marca en la puerta de la oficina, invitando a pasar con la mano. | "Llegaste a Atacama. Ya tienes oficina. Comenta OFICINA." | **COMENTA "OFICINA" 👇** · **+569 9066 5378** |
+| 19–24 | Rostro de la marca en la puerta de la oficina, invitando a pasar con la mano. | "Llegaste a Atacama. Ya tienes oficina. Comenta OFICINA." | **COMENTA "OFICINA" 👇** · **+56 9 8479 9318** |
 
 **Bucle:** el último plano (la puerta de la oficina cerrándose) corta a la camioneta del inicio.
 
@@ -65,7 +65,7 @@ En Mucho Derroche tenemos:
 
 Llegaste a Atacama. Ya tienes oficina.
 Comenta OFICINA y te enviamos opciones 👇
-📲 +569 9066 5378
+📲 +56 9 8479 9318
 
 #Atacama #Copiapo #Oficinas #Mineria #Empresas
 ```

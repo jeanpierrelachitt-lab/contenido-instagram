@@ -1,7 +1,7 @@
 # Embudos de venta — @mucho_derroche
 
 Cada pieza termina en **una palabra clave**. Quien comenta recibe un DM (automatización Buzzfy
-cuando la cuenta esté conectada, o manual) que lo lleva a WhatsApp: **+569 9066 5378**.
+cuando la cuenta esté conectada, o manual) que lo lleva a WhatsApp: **+56 9 8479 9318**.
 
 | Palabra clave | Servicio | Para quién | Siguiente paso |
 |---|---|---|---|

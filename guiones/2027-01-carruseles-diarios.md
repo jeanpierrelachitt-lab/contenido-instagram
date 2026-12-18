@@ -34,7 +34,7 @@ y solo desde @mucho_derroche.
 6. 🎓 **SALA DE CAPACITACIÓN** + 🤝 **COWORK**
 7. 🛰️ **BLACKGPS** — representantes en Atacama.
 8. 🍽️ **DESAYUNOS, COLACIONES Y ALMUERZOS** + 💜 **convenio con Fundación Atacamita**.
-9. **UN SOLO PROVEEDOR.** Comenta **COTIZA** · +569 9066 5378
+9. **UN SOLO PROVEEDOR.** Comenta **COTIZA** · +56 9 8479 9318
 
 ### Mié 6 · "Bodega propia o arrendada: 6 preguntas antes de decidir" · BODEGAS → `BODEGA`
 1. **¿BODEGA PROPIA O ARRENDADA?** 6 preguntas antes de decidir 🤔
@@ -65,7 +65,7 @@ y solo desde @mucho_derroche.
 5. **Colaciones y almuerzos** para tu equipo `[foto]`
 6. **¿Tu empresa necesita colaciones?** Lo coordinamos `[CONFIRMAR modalidad y mínimo]`
 7. 📍 `[DIRECCIÓN]` · 🕖 `[HORARIO]`
-8. Comenta **MENU** o escríbenos al +569 9066 5378 👇
+8. Comenta **MENU** o escríbenos al +56 9 8479 9318 👇
 
 ### Sáb 9 · "Llegaste a Atacama: checklist de tu empresa en la primera semana" · OFICINAS → `OFICINA`
 1. **LLEGASTE A ATACAMA** ✅ Checklist de tu empresa en la primera semana

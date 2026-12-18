@@ -9,7 +9,8 @@
 ## La empresa
 
 **Inversiones Mucho Derroche**: socio estratégico para empresas en la **Región de Atacama**.
-Fuente: brochure 2025 (`marca/brochure-2025.md`). Contacto: contacto@muchoderroche.cl · +569 9066 5378.
+Fuente: brochure 2025 (`marca/brochure-2025.md`) y la cuenta de Instagram.
+Contacto: contacto@muchoderroche.cl · **WhatsApp único: +56 9 8479 9318** (el que aparece en Instagram; usar solo este) · muchoderroche.cl
 
 Servicios: Partner logístico (urgencias a faenas mineras) · Bodegas a medida ·
 Patio de comida · Servicio contable profesional · Oficinas virtuales y presenciales ·

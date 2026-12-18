@@ -31,7 +31,7 @@
 | 8–12 | Grabación de pantalla de la plataforma (material oficial de BlackGPS): mapa con la flota en movimiento, zoom a un vehículo. | "Tu flota en el mapa…" | **TU FLOTA EN EL MAPA** `[CONFIRMAR funciones]` |
 | 12–15 | Celular recibiendo una notificación de la plataforma; el jefe de flota la lee tranquilo. | "…y avisos cuando algo no anda bien." | **ALERTAS EN TU CELULAR** `[CONFIRMAR]` |
 | 15–18 | Camioneta en ruta, de día, con el desierto atrás; conductor tranquilo. | "Más seguridad para tu gente y más eficiencia en cada ruta." | **SEGURIDAD · LOGÍSTICA · EFICIENCIA** |
-| 18–23 | Rostro de la marca junto a una camioneta, con el celular mostrando la plataforma a cámara. | "Somos representantes de BlackGPS en Atacama. Comenta GPS y te mostramos cómo funciona." | **COMENTA "GPS" Y PIDE TU DEMO 👇** · **+569 9066 5378** |
+| 18–23 | Rostro de la marca junto a una camioneta, con el celular mostrando la plataforma a cámara. | "Somos representantes de BlackGPS en Atacama. Comenta GPS y te mostramos cómo funciona." | **COMENTA "GPS" Y PIDE TU DEMO 👇** · **+56 9 8479 9318** |
 
 **Bucle:** el último plano (celular con el mapa) se apaga y vuelve a la pregunta del inicio.
 
@@ -62,7 +62,7 @@ En Inversiones Mucho Derroche somos representantes de BlackGPS en la Región de 
 🚚 Rutas y logística más eficientes
 
 Comenta GPS y te mostramos cómo funciona en una demo 👇
-📲 +569 9066 5378
+📲 +56 9 8479 9318
 
 #Atacama #Copiapo #GPS #Flotas #Mineria
 ```

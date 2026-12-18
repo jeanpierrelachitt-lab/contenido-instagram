@@ -45,7 +45,7 @@ Tu empresa en Atacama, con derroche
 📊 Contabilidad · 🛰️ BlackGPS · 🍽️ Patio de comida
 📩 Comenta o escribe COTIZA
 ```
-Link: WhatsApp directo `https://wa.me/56990665378` o página con un botón por servicio.
+Link: WhatsApp directo `https://wa.me/56984799318` o página con un botón por servicio.
 
 ## KPIs (revisar con /reporte)
 

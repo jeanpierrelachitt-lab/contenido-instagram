@@ -25,10 +25,10 @@ crecimiento y expansión en un entorno competitivo."
 
 ## Contacto
 
-contacto@muchoderroche.cl · +569 9066 5378
+contacto@muchoderroche.cl · +569 9066 5378 (número del brochure; **en redes se usa +56 9 8479 9318**)
 
 ## Observaciones para corregir en la próxima versión del brochure
 
 - Eliminar la sección Minimarket (el servicio cerró; además su texto estaba duplicado de Bodegas).
-- Falta dirección, horarios, link de WhatsApp e Instagram.
+- Cambiar el número por el WhatsApp único +56 9 8479 9318 y agregar dirección, horarios e Instagram.
 - Falta prueba social (clientes, cifras, fotos reales de los espacios).

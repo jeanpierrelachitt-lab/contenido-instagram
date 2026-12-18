@@ -9,7 +9,7 @@ Nunca enviar sin aprobación. `[...]` se completa. Datos no confirmados no se di
 
 ## URGENTE — Partner logístico
 > ¡Vamos al tiro! 🚚 Cuéntame: ¿qué necesitas mover, desde dónde y a qué faena, y para cuándo?
-> Escríbenos directo al WhatsApp para coordinar más rápido: https://wa.me/56990665378
+> Escríbenos directo al WhatsApp para coordinar más rápido: https://wa.me/56984799318
 
 ## BODEGA
 > ¡Hola [nombre]! 📦 Las bodegas se arman a tu medida. ¿Cuántos m² aprox. necesitas, para qué uso
@@ -41,4 +41,4 @@ Nunca enviar sin aprobación. `[...]` se completa. Datos no confirmados no se di
 |---|---|
 | "¿Precio?" | "Depende de lo que necesites; con 2 datos te mando propuesta hoy mismo. ¿[pregunta clave]?" |
 | "Ya tengo proveedor" | "Buenísimo. Guárdanos para las urgencias: cuando tu proveedor no llegue, nosotros sí." |
-| "Lo veo después" | "Dale. Te dejo nuestro brochure y WhatsApp: +569 9066 5378." |
+| "Lo veo después" | "Dale. Te dejo nuestro brochure y WhatsApp: +56 9 8479 9318." |

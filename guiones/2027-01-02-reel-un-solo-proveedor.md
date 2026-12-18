@@ -36,7 +36,7 @@
 | 18–20 | 🍽️ Almuerzo humeante servido en cámara lenta; café cayendo. | "Y tu equipo bien comido." | **DESAYUNOS · COLACIONES · ALMUERZOS** |
 | 20–22 | 🌄 Actividad de Fundación Atacamita **o** dron del desierto. | "Todo desde Atacama, con Atacama." | **CONVENIO FUNDACIÓN ATACAMITA** |
 | 22–26 | Vuelve el rostro de la marca, de brazos cruzados (pose del brochure), fondo magenta o instalaciones. | "Esto es Mucho Derroche. ¿Qué necesita tu empresa? Comenta COTIZA." | Logo con la flecha subiendo + **COMENTA "COTIZA" 👇** |
-| 26–28 | Pantalla final fija. | — | **+569 9066 5378 · contacto@muchoderroche.cl** |
+| 26–28 | Pantalla final fija. | — | **+56 9 8479 9318 · contacto@muchoderroche.cl** |
 
 **Bucle:** el último plano (rostro de brazos cruzados) corta directo al primero (caminando), para que el video se repita sin que se note el final.
 
@@ -71,7 +71,7 @@ Somos Inversiones Mucho Derroche y trabajamos para empresas en Atacama:
 💜 Convenio con Fundación Atacamita
 
 ¿Qué necesita tu empresa hoy? Comenta COTIZA y te escribimos 👇
-📲 +569 9066 5378 · contacto@muchoderroche.cl
+📲 +56 9 8479 9318 · contacto@muchoderroche.cl
 
 #Atacama #Copiapo #Mineria #Empresas #Logistica
 ```

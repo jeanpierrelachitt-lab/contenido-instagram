@@ -31,7 +31,7 @@
 | 6–10 | **DESPUÉS:** recorrido por dentro con gimbal o dron interior: pasillo limpio, estanterías ordenadas, pallets alineados. | "Bodegas a tu medida, según el espacio y el uso que necesites." | **BODEGAS A TU MEDIDA** |
 | 10–13 | Tres cortes rápidos de usos distintos: herramientas, insumos de faena y mercadería de comercio. `[CONFIRMAR usos reales]` | "Para herramientas, insumos o mercadería." | **HERRAMIENTAS · INSUMOS · MERCADERÍA** |
 | 13–15 | Candado o portón cerrándose; persona del equipo entregando la llave. | "Tú pones lo que guardas. Nosotros, el espacio." | **TU ESPACIO, TU LLAVE** `[CONFIRMAR acceso y seguridad]` |
-| 15–20 | Rostro de la marca de pie al centro de la bodega, brazos cruzados, plano abierto que muestra todo el espacio. | "¿Cuántos metros necesitas? Comenta BODEGA." | **COMENTA "BODEGA" + LOS M² QUE NECESITAS 👇** · **+569 9066 5378** |
+| 15–20 | Rostro de la marca de pie al centro de la bodega, brazos cruzados, plano abierto que muestra todo el espacio. | "¿Cuántos metros necesitas? Comenta BODEGA." | **COMENTA "BODEGA" + LOS M² QUE NECESITAS 👇** · **+56 9 8479 9318** |
 
 **Bucle:** el portón baja en el último plano y corta al patio desordenado del inicio.
 
@@ -60,7 +60,7 @@ En Mucho Derroche arrendamos bodegas a tu medida en Atacama:
 🏢 A pedido de tu empresa, según el uso
 
 Comenta BODEGA con los metros que necesitas y te enviamos una propuesta 👇
-📲 +569 9066 5378
+📲 +56 9 8479 9318
 
 #Atacama #Copiapo #Bodegas #Mineria #Empresas
 ```

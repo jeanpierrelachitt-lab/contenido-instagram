@@ -60,7 +60,7 @@ Lo normal de un reel en esta cuenta: 840 de alcance, 1.400 vistas, 2,5 compartid
 - Oficinas físicas: 3 oficinas de 16 m² (abril 2025) · oficina desde **$5.000/hora**.
 - Sala: **día completo desde $80.000**; proyector, audio, climatización, wifi, coffee opcional, estacionamientos. Capacidad: **30 personas** (bio y post 2026) o 45 (posts 2025) `[CONFIRMAR]`.
 - Otros servicios: Empresa en un Día, plan de contabilidad, inicio de actividades, charlas "Éxito Emprendedor Atacama", alianza con OTEC (cursos).
-- ⚠️ **4 números de WhatsApp distintos** en las publicaciones (+569 9066 5378, +56 9 8479 9318, +56 9 2855 3907, +56 9 4945 8712). `[CONFIRMAR uno solo]` y usar siempre ese.
+- ✅ **WhatsApp único: +56 9 8479 9318** (el de Instagram, definido el 18-dic-2026). Los otros números de posts antiguos no se usan más.
 - ⚠️ Un post de 2025 dice "somos la única empresa en Atacama que ofrece este servicio": no repetirlo sin comprobarlo.
 
 ## Decisiones
