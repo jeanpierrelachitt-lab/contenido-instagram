@@ -25,3 +25,4 @@
 - 18-12 16:32 UTC revisión: Azedan cotizó (ver NEU2). Último visto 16:28:32Z.
 - 18-12 16:39 UTC revisión: NeumAmérica OTR cotizó. Último visto 16:38:57Z.
 - 18-12 16:45 UTC revisión: respuesta NeumAmérica OTR. Último visto 16:43:36Z.
+- 18-12 16:51 UTC revisión: aviso de bloqueo de un reenvío interno de Divalco a yonathan.gonzalez@divalco.cl (nuestro correo sí llegó a divalco_serena). Sin respuestas nuevas.
