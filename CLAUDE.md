@@ -10,6 +10,7 @@
 
 **Inversiones Mucho Derroche**: socio estratégico para empresas en la **Región de Atacama**.
 Fuente: brochure 2025 (`marca/brochure-2025.md`) y la cuenta de Instagram.
+Dirección: **Vallejos 785, Copiapó** · lun a vie 9:00–18:00
 Contacto: contacto@muchoderroche.cl · **WhatsApp único: +56 9 8479 9318** (el que aparece en Instagram; usar solo este) · muchoderroche.cl
 
 Servicios: Partner logístico (urgencias a faenas mineras) · Bodegas a medida ·

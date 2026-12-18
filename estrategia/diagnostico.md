@@ -55,7 +55,7 @@ Lo normal de un reel en esta cuenta: 840 de alcance, 1.400 vistas, 2,5 compartid
 
 ## Datos reales del negocio que aparecen en la cuenta
 
-- Dirección: **Vallejos 789, Copiapó** (algunos posts dicen 785 y 790 Of. C) `[CONFIRMAR cuál usar]`.
+- ✅ Dirección oficial: **Vallejos 785, Copiapó** (confirmada el 18-dic-2026). Posts antiguos dicen 789 o 790 Of. C: no usar.
 - Horario: lunes a viernes, 9:00 a 18:00.
 - Oficina virtual: **$50.000/mes IVA incluido** · plan anual **$420.000**. Incluye domicilio tributario y comercial, gestión del domicilio ante el SII, recepción de cartas y encomiendas, sala con reserva (se cobra aparte).
 - Oficinas físicas: 3 oficinas de 16 m² (abril 2025) · oficina desde **$5.000/hora**.

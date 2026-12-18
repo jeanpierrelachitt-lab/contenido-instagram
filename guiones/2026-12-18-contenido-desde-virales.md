@@ -28,7 +28,7 @@ Estructura fija (la del viral, mejorada):
   ¿Aún sin oficina? 🏢
   Trabaja en el corazón de Copiapó, a pasos de la plaza de armas.
   ✅ Oficinas amobladas · ✅ Por hora o por mes · ✅ Sala de reuniones
-  📍 Vallejos 789 `[CONFIRMAR]` · Lun a vie 9:00–18:00
+  📍 Vallejos 785, Copiapó · Lun a vie 9:00–18:00
   Comenta OFICINA y agenda tu visita 👇
   #Copiapo #Atacama #Oficinas #Emprendedores #Pymes
   ```
