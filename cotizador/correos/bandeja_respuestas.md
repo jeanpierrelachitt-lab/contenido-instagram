@@ -21,3 +21,4 @@
 
 - 18-12 16:08 UTC: inicio revisión cada 5 min (NEU2). Último correo visto: 2026-12-18T16:01:42Z (invitación Rodrigo Valdebenito). Sin respuestas nuevas de Neumachile/Kaufmann.
 - 18-12 16:14 UTC revisión: rebotes Ferrimex (no existe) y Neumamerica (bloqueado). Último visto 16:12:30Z.
+- 18-12 16:20 UTC revisión: rebote Salfa (bloqueado). Último visto 16:19:20Z.
