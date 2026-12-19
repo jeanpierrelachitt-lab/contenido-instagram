@@ -32,3 +32,4 @@
 - 19-12 01:44 UTC revisión: llegó cotización de Leonprodal S.A. (José Gómez jgomez@leonprodal.cl, cc mcortes@) dirigida a Emilio Aravena Moyano: COT-N°12012026, almacenamiento seco $1.238/día x pallet + última milla Antofagasta $260.000/viaje (camión 2,5 t, máx 30 clientes), neto + IVA, contrato mín. 3 meses, vigencia 15 días. PDF en respuestas/LeonProdal/. No se respondió (no es NEU2). Último visto 01:43:56Z
 - 19-12 06:46 UTC revisión: aviso de retraso (temporal) de entrega a reservas@hotelorigenes.cl (correo de abarrotes, no NEU2). Gmail reintenta 32 h. Último visto 06:42:30Z
 - 19-12 14:59 UTC (11:59 Chile): sin novedades NEU2 desde 06:46 (solo aviso ChatGPT 13:50). Último visto 13:50:11Z. Pausa fin de semana: próxima revisión lunes 21-12 06:30 Chile (09:30 UTC).
+- 19-12 ~15:05 UTC: el usuario pidió PARAR cotizaciones hasta nuevo aviso. Revisión automática cancelada (no se reanuda el lunes). No se escribió a Neumachile (cotización 1442 vence 20-12).
