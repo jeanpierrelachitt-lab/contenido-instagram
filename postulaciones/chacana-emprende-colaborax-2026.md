@@ -1,12 +1,12 @@
 # Postulación ColaboraX 2026 — Chacana Emprende
 
-Borrador preparado con información pública de prensa (nov. 2026). Revisar y completar los campos marcados [completar] antes de enviar.
+Borrador preparado con información pública de prensa (nov. 2026). Cierre de postulaciones: 29 de enero de 2027, en https://comunidad.socialab.com/es/challenge-landing/colaborax2026. Revisar y completar los campos marcados [completar] antes de enviar.
 
 ## Identificación
 
 
 Nombre de la iniciativa: Chacana Emprende
-Categoría: [completar: categoría del llamado 2026]
+Categoría: Un Chile que abre caminos (Desarrollo y oportunidades) [confirmar; alternativa: Un Chile que convive]
 Territorio principal: Región de Atacama (Copiapó), con vínculos con Argentina, Perú y Bolivia
 Institución líder: Fundación Atacamita
 Contacto: Jean Pierre Lachitt Fritis, director ejecutivo de Fundación Atacamita; email [completar]; teléfono [completar]
