@@ -126,7 +126,7 @@ def _enviar(smtp, msg: EmailMessage, pausa: float) -> None:
 
 def recordatorio(cfg: dict, ref: str, sol: dict, p: dict, de: str) -> EmailMessage:
     r = cfg.get("remitente", {})
-    firma = motor.firma(cfg, de)
+    firma = motor.firma(cfg, de, motor.es_neumaticos(sol.get("items")))
     saludo = f"Estimado/a {p['contacto']}" if p.get("contacto") else f"Estimados {p['empresa']}"
     lista = "\n".join(f"- {i['descripcion']} — {pc._cant(i['cantidad'])} {i['unidad']}".rstrip(" —") for i in sol["items"])
     msg = EmailMessage()

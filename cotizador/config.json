@@ -116,5 +116,10 @@
     ],
     "dias_maximos": 7,
     "avisarme": true
+  },
+  "remitente_neumaticos": {
+    "nombre": "Mauricio Sandoval",
+    "telefono": "+56 9 6208 0212",
+    "nota": "Firma para todo correo/cotización de neumáticos (pedido del usuario 28-12-2026)"
   }
 }

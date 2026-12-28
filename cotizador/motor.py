@@ -27,9 +27,17 @@ def cargar_config(path: Path = CONFIG_PATH) -> dict:
         return json.load(f)
 
 
-def firma(cfg: dict, de: str | None = None) -> list[str]:
-    """Firma de todos los correos: contacto + datos de la empresa (RUT, giro, dirección, web)."""
-    r = cfg.get("remitente", {}) or {}
+def es_neumaticos(items) -> bool:
+    """True si algún ítem es un neumático (para usar la firma de neumáticos)."""
+    return any("neum" in str(i.get("descripcion", "")).lower() for i in items or [])
+
+
+def firma(cfg: dict, de: str | None = None, neumaticos: bool = False) -> list[str]:
+    """Firma de todos los correos: contacto + datos de la empresa (RUT, giro, dirección, web).
+    Con neumaticos=True, nombre y teléfono salen de cfg["remitente_neumaticos"]."""
+    r = dict(cfg.get("remitente", {}) or {})
+    if neumaticos:
+        r.update({k: v for k, v in (cfg.get("remitente_neumaticos") or {}).items() if k in ("nombre", "telefono", "cargo") and v})
     malo = lambda x: not x or "edita config" in x or "ejemplo.cl" in x
     lin = [r.get("nombre"), r.get("cargo"), r.get("empresa") or cfg.get("empresa")]
     if r.get("razon_social"):

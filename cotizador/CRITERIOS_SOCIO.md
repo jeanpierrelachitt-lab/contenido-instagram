@@ -11,3 +11,6 @@ Rol: socio comercial. El objetivo es siempre optimizar y conseguir el mejor prec
 7. Mensajes a proveedores: breves, directos, en una sola consulta por vez (no varios correos seguidos).
 8. Margen: 60% sobre el producto; el flete se traspasa al costo. Nunca mencionar al cliente final al proveedor.
 9. Responder siempre en español, corto y al grano: recomendación, números y siguiente paso.
+
+## Firma para neumáticos (usuario, 28-12-2026)
+Todo correo, cotización o solicitud relacionada con **neumáticos** sale firmado por **Mauricio Sandoval, +56 9 6208 0212** (resto de la firma igual: REDCHILE DISTRIBUCION, razón social, RUT, giro, dirección, correo y web). Configurado en config.json → remitente_neumaticos.
