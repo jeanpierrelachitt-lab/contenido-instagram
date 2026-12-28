@@ -77,7 +77,7 @@
     "telefono": "+56 9 9066 5378",
     "correo": "redchiledistribucion@gmail.com",
     "rut": "76.725.516-0",
-    "giro": "Distribuidora",
+    "giro": "Distribuidora y Comercializadora",
     "direccion_despacho": "Vallejos 785, Copiapó centro",
     "web": "www.redchiledistribucion.cl",
     "razon_social": "REDCHILE INVERSIONES SPA"
@@ -121,5 +121,10 @@
     "nombre": "Mauricio Sandoval",
     "telefono": "+56 9 6208 0212",
     "nota": "Firma para todo correo/cotización de neumáticos (pedido del usuario 28-12-2026)"
+  },
+  "numeracion_cotizaciones": {
+    "formato": "{n}-AD",
+    "siguiente": 10002,
+    "ultima": "10001-AD (del Pero, 28-12-2026, borrador)"
   }
 }
