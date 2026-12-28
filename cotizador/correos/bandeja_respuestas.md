@@ -34,3 +34,4 @@
 - 19-12 14:59 UTC (11:59 Chile): sin novedades NEU2 desde 06:46 (solo aviso ChatGPT 13:50). Último visto 13:50:11Z. Pausa fin de semana: próxima revisión lunes 21-12 06:30 Chile (09:30 UTC).
 - 19-12 ~15:05 UTC: el usuario pidió PARAR cotizaciones hasta nuevo aviso. Revisión automática cancelada (no se reanuda el lunes). No se escribió a Neumachile (cotización 1442 vence 20-12).
 - 28-12 cotización REDCHILE RCH-20261228-01 (8x Austone AT01 265/70R18, total $1.063.241) enviada a ventas@neumatic.cl, hilo 1a2bdd40ab54403d. Costo Caren 1526529.
+- 28-12 solicitud de cotización 8x 265/70R18 A/T enviada a ventas@neumatic.cl (Cristóbal Espinoza, PROVEEDOR) con carpeta tributaria sociedad (SII 19-08-2026) y aviso de no considerar el correo anterior. Firma Mauricio Sandoval. Hilo 1a2bdd40ab54403d.
