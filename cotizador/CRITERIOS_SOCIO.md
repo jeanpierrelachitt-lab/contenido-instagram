@@ -14,3 +14,13 @@ Rol: socio comercial. El objetivo es siempre optimizar y conseguir el mejor prec
 
 ## Firma para neumáticos (usuario, 28-12-2026)
 Todo correo, cotización o solicitud relacionada con **neumáticos** sale firmado por **Mauricio Sandoval, +56 9 6208 0212** (resto de la firma igual: REDCHILE DISTRIBUCION, razón social, RUT, giro, dirección, correo y web). Configurado en config.json → remitente_neumaticos.
+
+## Modelo de negocio (usuario, 28-12-2026)
+Nuestro negocio es **cotizar a proveedores y reenviar nuestra propia cotización (REDCHILE) a los clientes, logrando margen**. Flujo:
+1. Llega la solicitud del cliente (correo, WhatsApp o grupo Cotizapro).
+2. Pedir cotización a proveedores (Caren es proveedor de confianza), sin nombrar nunca al cliente.
+3. Elegir la mejor oferta (costo puesto en Copiapó) y negociar.
+4. Armar la cotización REDCHILE: costo del producto + 60% de margen, flete al costo, + IVA. Sin nombrar al proveedor. Validez no mayor que la del proveedor.
+5. Enviar al cliente. Si el cliente acepta (orden de compra), comprar al proveedor solo con el "check" del usuario.
+
+**Antes de enviar cualquier correo, confirmar si el destinatario es CLIENTE o PROVEEDOR.** A un proveedor nunca se le envía nuestra cotización de venta ni nuestros precios de venta. (Error del 28-12: se envió la cotización de venta a ventas@neumatic.cl, que era proveedor.)
